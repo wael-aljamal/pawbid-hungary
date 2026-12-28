@@ -28,15 +28,24 @@ A person may later hold more than one role, for example owner and trainer, but e
 
 ## Core flow
 
-1. Owner creates a profile and pet profile.
-2. Owner selects country, city and district.
-3. Owner posts service, pet details, timing, location preference and budget range.
-4. Matching professionals in or near the city receive the request.
-5. Professionals submit competing offers.
-6. Owner compares total price, included care, medicine or materials, extras, travel, experience, reviews and availability.
-7. Owner accepts one offer.
-8. Both sides confirm care instructions, cancellation terms and meeting details.
-9. After completion, both sides can review each other.
+1. Owner creates a real account.
+2. Owner completes the minimum profile: owner type, display name, country, city, languages, services, about of at least 30 characters, pet name, pet type, pet age, pet weight and temperament.
+3. Owner selects country, city and district.
+4. Owner posts service, pet details, timing, location preference and budget range.
+5. Matching professionals in or near the city receive the request.
+6. Professionals submit competing offers.
+7. Owner compares total price, included care, medicine or materials, extras, travel, experience, reviews and availability.
+8. Owner accepts one offer.
+9. Both sides confirm care instructions, cancellation terms and meeting details.
+10. After completion, both sides can review each other.
+
+## Minimum profile gate
+
+No request can be posted until the owner minimum profile is complete. No offer can be sent until the provider minimum profile is complete: provider type, display name, country, city, languages, services, about of at least 30 characters and experience years. The interface shows a checklist and progress meter. The portable API enforces the same gate server-side, and hosted Supabase Row Level Security enforces it in that mode.
+
+## Reviews
+
+Users can write a 1 to 5 star review with a title, body, provider and request or service context. The marketplace shows individual reviews and the average rating. Demo reviews are labelled. Real reviews require a real account when a backend is configured and sync to the database.
 
 ## Offer quality rules
 

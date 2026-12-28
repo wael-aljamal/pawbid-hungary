@@ -1,27 +1,37 @@
 # PawBid architecture
 
-## Current prototype
+## Architecture decision: portable first
 
-The repository currently contains a dependency-free static web app:
+PawBid must run on Wael own server without vendor lock-in. The primary production architecture is therefore:
 
-- `index.html` for semantic structure
-- `assets/styles.css` for responsive design and RTL support
-- `assets/app.js` for translations, demo data, filters, local profiles, requests and offers
-- GitHub Pages for hosting
+- Frontend: dependency-free static HTML, CSS and JavaScript in `index.html` and `assets/`
+- API: portable Node.js service in `server/`, one runtime dependency, `pg`
+- Database: standard PostgreSQL with versioned SQL migrations in `db/migrations/`
+- Seeds: `db/seeds.sql`
+- Deployment: Docker Compose with web, API and PostgreSQL services
+- Configuration: `.env` on the server, `.env.example` in Git with no secrets
+- Operations: Makefile, backup and restore scripts, healthchecks and GitHub Actions CI
 
-Prototype data is stored in `localStorage`. Demo requests are labelled. No account, password or payment data is collected.
+The frontend selects a backend in this order:
 
-## Production architecture
+1. `apiBaseUrl`: Wael own PawBid API. Preferred portable mode.
+2. `supabaseUrl` plus publishable client key: optional hosted Supabase mode.
+3. Neither configured: clearly labelled demo and local browser fallback.
 
-Recommended first production stack:
+Supabase is not the only path and must not become a dependency of the portable schema or API. Hosted SQL with `auth.users` and Row Level Security lives separately in `docs/schema.sql`. Portable migrations use standard PostgreSQL only.
 
-- Frontend: the current static app, later migrated only if complexity requires it
-- Authentication and database: Supabase Auth and Postgres, or an equivalent managed Postgres provider
-- File storage: private object storage for pet photos and credential documents
-- Notifications: email first, then push and optional SMS
-- Payments: a regulated payment provider only after legal and tax review
-- Admin: moderation, verification, dispute and city-launch tools
-- Analytics: privacy-respecting product analytics
+## Migration path
+
+GitHub Pages plus hosted Supabase can launch quickly. Moving to Wael server later means cloning this repository, starting Docker Compose, importing marketplace data, mapping users, asking users to reset passwords, setting `apiBaseUrl`, verifying the full flow and switching DNS. Full steps are in `docs/DEPLOYMENT.md`.
+
+## Components
+
+- `assets/app.js`: translations, demo data, filters, minimum-profile gates, reviews, local fallback, portable API client and optional Supabase client
+- `server/src/logic.mjs`: pure validation, profile gates, scrypt password hashing and JWT signing
+- `server/src/server.mjs`: HTTP API, authorization and database transactions
+- `server/src/db.mjs`: migration and seed runner
+- `db/migrations/`: append-only schema history
+- `compose.yaml`: web, API, PostgreSQL volume and healthchecks
 
 ## Data principles
 
@@ -36,7 +46,7 @@ Recommended first production stack:
 
 ## Security requirements
 
-- Row-level security for every user-owned record
+- API authorization for every user-owned record, plus Row Level Security in hosted Supabase mode
 - Server-side validation for prices, roles and state transitions
 - Rate limits and abuse detection
 - Audit log for verification, acceptance, cancellation and moderation
