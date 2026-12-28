@@ -93,8 +93,18 @@ assert.ok(demoReviews.every(review => review.demo === true));
 assert.equal(offerTotal({base:11900,extras:0,medicine:2000,travel:1000}), 14900);
 for (const request of demoRequests) {
   assert.ok(request.budgetMax >= request.budgetMin);
-  for (const offer of request.offers) assert.ok(offerTotal(offer) > 0);
+  for (const offer of request.offers) {
+    assert.ok(offerTotal(offer) > 0);
+    for (const code of ["en","hu","ar"]) assert.ok(offer.cancellation[code] && offer.cancellation[code].length >= 10, `demo offer cancellation in ${code}`);
+  }
 }
+for (const key of ["paymentNote","cancellationTerms","cancellationTermsPlaceholder","cancellationNotStated"]) {
+  for (const code of ["en","hu","ar"]) assert.ok(translations[code][key] && translations[code][key].trim(), `${code}.${key} exists`);
+}
+assert.doesNotMatch(js + html, /Verified identity|Profiles with proof|credentials stay visible|Reviews after real care/, "no unverified credential or review claims");
+assert.doesNotMatch(js + html, /★★★★★/, "no five star hero claim without real reviews");
+assert.match(js, /name="cancellation"[^>]*required/, "offer form requires cancellation terms");
+assert.match(js, /p_cancellation_terms:offer\.cancellation/, "hosted offer RPC sends cancellation terms");
 
 assert.equal(isBackendConfigured({apiBaseUrl:"",supabaseUrl:"",supabaseAnonKey:""}), false);
 assert.equal(backendMode({apiBaseUrl:"https://api.example.com",supabaseUrl:"https://example.supabase.co",supabaseAnonKey:"public-key-for-test-only"}), "api");

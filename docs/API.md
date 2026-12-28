@@ -47,8 +47,14 @@ Server-side gates:
 
 - Request creation requires a complete minimum owner profile.
 - Offer creation requires a complete minimum provider profile.
+- Every offer must include `cancellation` (cancellation and rescheduling terms, 10 to 300 characters after trimming). Without it `POST /api/offers` returns 400. The field is stored in `offers.cancellation_terms` and returned as `cancellation` on every offer.
 - Only the request owner can accept an offer.
-- Accepting creates or updates the booking snapshot.
+- Accepting requires an open request and a submitted offer from another user; it runs in one transaction, declines the other submitted offers and creates a booking in `pending_confirmation` (unique per request and offer).
+- Offers can be submitted or updated only while the request is open and the offer is still `submitted`; an accepted or declined offer is never reset by an upsert.
+- `POST /api/offers/:id/withdraw` withdraws the provider's own submitted offer.
+- `POST /api/requests/:id/cancel` cancels the owner's own open request and declines its submitted offers.
+- `POST /api/bookings/:id/confirm` (provider), `/complete` (owner, confirmed bookings only, also completes the request) and `/cancel` (participant, active bookings only).
+- `POST /api/bookings/:id/care` saves care instructions (participant, active booking, up to 2000 characters).
 
 ## Reviews
 
@@ -57,7 +63,13 @@ Server-side gates:
 - `PATCH /api/reviews/:id`
 - `DELETE /api/reviews/:id`
 
-Reviews require a signed-in user, provider name, rating 1 to 5, title and body of at least 20 characters. Only the author can update or delete a review.
+Reviews require a signed-in user, a `bookingId` of a completed booking the user took part in, rating 1 to 5, title and body of at least 20 characters. `provider_name`, `reviewer_name` and `request_id` are copied from the booking and offer on the server. One review per booking per reviewer. Only the author can update or delete a review.
+## Moderation
+- `POST /api/reports` with `targetType` (`request`, `offer`, `review`, `profile`), `targetId` and `reason` (5 to 1000 characters). Signed-in users only.
+## Errors and limits
+- Invalid or oversized JSON bodies return 400 or 413.
+- Missing rows return 404, state conflicts (already accepted, not open, not completed) return 409, and forbidden actions return 403.
+- Fixed-window rate limits protect register (10 per hour per IP) and login (20 per 15 minutes per IP); excess returns 429.
 
 ## Errors
 

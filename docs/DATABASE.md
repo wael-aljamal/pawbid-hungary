@@ -52,3 +52,11 @@ pg_restore --clean --if-exists -d "$DATABASE_URL" pawbid.dump
 For Docker Compose, use `make backup` and `make restore FILE=backups/name.dump`.
 
 User password hashes from the portable API cannot be imported into Supabase Auth as usable passwords. Moving between hosted Supabase Auth and self-hosted auth needs a password-reset flow for users. Marketplace data can be exported and imported with user ID mapping.
+
+## Patch 0003
+- `db/migrations/0003_state_machine.sql` (portable): triggers `pawbid_profile_complete`, `profiles_guard`, `requests_guard`, `offers_guard`, `bookings_guard`, `reviews_guard`; unique index `reviews_one_per_booking_reviewer`; `reports` table; `bookings.care_instructions`.
+- `docs/migrations/0003_state_machine_hosted.sql` (hosted Supabase): the same rules as RLS-safe triggers, column-level grants, `public_profiles` view, `reports` table and RPCs (`accept_offer`, `confirm_booking`, `complete_booking`, `cancel_booking`, `cancel_request`, `withdraw_offer`, `submit_offer`, `save_care_instructions`, `my_profile`). Run it after `schema.sql` in the Supabase SQL Editor.
+## Patch 0004
+- `db/migrations/0004_offer_terms.sql` (portable): trigger `offers_terms_guard` (`pawbid_offer_terms_guard`) requires `offers.cancellation_terms` to be 10 to 300 characters (trimmed) on every insert and on every update that changes the terms. Other updates, including accept, decline and withdraw, do not touch the terms.
+- `docs/migrations/0004_offer_terms_hosted.sql` (hosted Supabase, run after `0003_state_machine_hosted.sql`): an updated `pawbid_offers_guard` that rejects a direct insert or client update without cancellation terms (10 to 300 characters) and stores them trimmed, and an updated `submit_offer` RPC that requires `p_cancellation_terms`. Same signatures and grants as in 0003.
+- No table constraint, so offers created before this patch without terms stay valid and can still be accepted, declined or withdrawn. The frontend shows "Not stated by the provider" for them until the provider sends an updated offer.

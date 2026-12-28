@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PawBid is a Hungary-first, worldwide-ready marketplace where pet owners post requests and trusted local professionals send transparent competing offers.">
+  <meta name="description" content="PawBid is a Hungary-first, worldwide-ready marketplace where pet owners post requests and local professionals send transparent competing offers.">
   <meta name="theme-color" content="#123c33">
   <title>PawBid Hungary | Pet care offers without price surprises</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -64,7 +64,7 @@
       <div class="hero-panel" aria-label="Example competing offers">
         <svg class="hero-skyline" viewBox="0 0 640 180" aria-hidden="true" focusable="false"><path d="M0 150h70V82h28v68h34V58l28-24 28 24v92h42V92h30v58h48V42l22-18 22 18v108h54V78h30v72h44V96h34v54h126v30H0z"/><circle cx="540" cy="42" r="24"/><path d="M92 150c34-30 72-30 106 0M356 150c38-34 82-34 120 0"/></svg>
         <div class="hero-chip chip-city" data-i18n="heroChipCity">Budapest to Debrecen, city by city</div>
-        <div class="hero-chip chip-review"><span aria-hidden="true">★★★★★</span><span data-i18n="heroChipReview">Reviews after real care</span></div>
+        <div class="hero-chip chip-review"><span data-i18n="heroChipReview">Reviews only after completed care</span></div>
         <div class="request-preview">
           <div class="preview-head">
             <span class="pet-avatar dog" aria-hidden="true">M</span>
@@ -92,7 +92,7 @@
     <section class="trust-strip" aria-label="Trust principles">
       <article><strong data-i18n="trust1Title">Full price upfront</strong><span data-i18n="trust1Text">Base, extras, medicine and travel are shown separately.</span></article>
       <article><strong data-i18n="trust2Title">Local by city</strong><span data-i18n="trust2Text">Start in Hungary, expand city by city worldwide.</span></article>
-      <article><strong data-i18n="trust3Title">Profiles with proof</strong><span data-i18n="trust3Text">Experience, service area and credentials stay visible.</span></article>
+      <article><strong data-i18n="trust3Title">Profiles with full detail</strong><span data-i18n="trust3Text">Experience, service area and services offered stay visible.</span></article>
       <article><strong data-i18n="trust4Title">Owner chooses</strong><span data-i18n="trust4Text">No auction pressure. Compare quality, not only price.</span></article>
     </section>
 
@@ -144,9 +144,10 @@
       <ol class="steps">
         <li><span>1</span><strong data-i18n="step1Title">Create profiles</strong><p data-i18n="step1Text">Owner and pet, or a professional profile with city, services and experience.</p></li>
         <li><span>2</span><strong data-i18n="step2Title">Post the need</strong><p data-i18n="step2Text">Service, pet details, location, timing, home or clinic, and a budget range.</p></li>
-        <li><span>3</span><strong data-i18n="step3Title">Compare offers</strong><p data-i18n="step3Text">Professionals send base price, extras, medicine, travel, timing and a personal note.</p></li>
-        <li><span>4</span><strong data-i18n="step4Title">Choose with confidence</strong><p data-i18n="step4Text">Accept the best total offer, then confirm details and care instructions together.</p></li>
+        <li><span>3</span><strong data-i18n="step3Title">Compare offers</strong><p data-i18n="step3Text">Professionals send base price, extras, medicine, travel, timing, what is included and their cancellation terms.</p></li>
+        <li><span>4</span><strong data-i18n="step4Title">Choose with confidence</strong><p data-i18n="step4Text">Accept the best total offer, confirm details and care instructions together, then agree payment directly with the provider.</p></li>
       </ol>
+      <p class="form-note payment-note" data-i18n="paymentNote">PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.</p>
       <div class="quality-panel">
         <div>
           <p class="eyebrow dark" data-i18n="qualityEyebrow">Built for quality</p>
@@ -154,7 +155,7 @@
           <p data-i18n="qualityText">PawBid makes every provider explain what is included, what is optional, which medicine or material they use, and how much travel costs. Owners compare the complete offer.</p>
         </div>
         <ul>
-          <li data-i18n="quality1">Verified identity and professional credentials</li>
+          <li data-i18n="quality1">Experience, services and service area shown on every profile</li>
           <li data-i18n="quality2">Reviews only after a completed booking</li>
           <li data-i18n="quality3">Clear cancellation and rescheduling terms</li>
           <li data-i18n="quality4">Emergency cases directed to urgent veterinary care</li>
@@ -179,7 +180,7 @@
     <section class="section reviews-section" id="reviews">
       <div class="section-heading row-heading">
         <div>
-          <p class="eyebrow dark" data-i18n="reviewsEyebrow">Community proof</p>
+          <p class="eyebrow dark" data-i18n="reviewsEyebrow">From the community</p>
           <h2 data-i18n="reviewsTitle">Reviews from pet owners and providers</h2>
           <p data-i18n="reviewsLead">Write a review after care. Demo reviews are labelled, real reviews sync to the database when Supabase is configured.</p>
         </div>
@@ -285,15 +286,16 @@
 
   <dialog id="authDialog" class="dialog">
     <form class="dialog-shell" id="authForm">
-      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="authEyebrow">Real account</p><h2 data-i18n="authTitle">Sign in to PawBid</h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="authEyebrow">Real account</p><h2><span id="authTitleText" data-i18n="authTitle">Sign in to PawBid</span></h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="Close">×</button></div>
       <div class="auth-tabs" role="tablist" aria-label="Account">
         <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signIn">Sign in</button>
         <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="createAccount">Create account</button>
       </div>
       <div class="form-grid">
         <label class="full"><span data-i18n="email">Email</span><input name="email" type="email" required autocomplete="email"></label>
-        <label class="full"><span data-i18n="password">Password</span><input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <label class="full"><span data-i18n="password">Password</span><input name="password" type="password" required minlength="10" autocomplete="current-password"><small id="authPasswordHint" class="field-hint"></small></label>
       </div>
+      <div class="auth-links"><button type="button" class="auth-link" id="forgotPassword" data-i18n="forgotPassword">Forgot password?</button><button type="button" class="auth-link" id="resendConfirmation" data-i18n="resendConfirmation">Resend confirmation email</button></div>
       <p class="form-note" id="authNote" data-i18n="authNote">Accounts are handled by Supabase Auth when the backend is configured. PawBid never stores your password.</p>
       <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancelAuth" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit" id="authSubmit" data-i18n="signIn">Sign in</button></div>
     </form>

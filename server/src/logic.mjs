@@ -81,7 +81,8 @@ export function validateOffer(offer) {
     profileTypes.includes(o.profileType) && o.profileType !== "owner" &&
     Number(o.base) >= 0 && Number(o.extras || 0) >= 0 &&
     Number(o.medicine || 0) >= 0 && Number(o.travel || 0) >= 0 &&
-    cleanText(o.note).length >= 10
+    cleanText(o.note).length >= 10 &&
+    cleanText(o.cancellation).length >= 10 && cleanText(o.cancellation).length <= 300
   );
 }
 

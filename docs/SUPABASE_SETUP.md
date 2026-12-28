@@ -25,6 +25,9 @@ The schema enforces the minimum profile in the database:
 - Public visitors can read published profiles, open requests, submitted offers and published reviews.
 - Pets and bookings are private to their participants.
 
+## 2b. Apply patch 0003 (required)
+Patch 0004 adds one more file for the same SQL Editor: after `0003_state_machine_hosted.sql`, run [`migrations/0004_offer_terms_hosted.sql`](migrations/0004_offer_terms_hosted.sql). It makes cancellation and rescheduling terms required on offers (10 to 300 characters).
+After `schema.sql`, open a new query in **SQL Editor**, paste the complete contents of [`migrations/0003_state_machine_hosted.sql`](migrations/0003_state_machine_hosted.sql) and run it once. It adds the booking and review state machine, server-computed profile flags, the `public_profiles` view, column-level grants, the `reports` table and the booking RPCs. It replaces `supabase_data_api_grants.sql`. The frontend needs it for accept, confirm, complete, cancel, withdraw, care instructions and reviews.
 ## 3. Configure authentication
 
 In **Authentication** settings:

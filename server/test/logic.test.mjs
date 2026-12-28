@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   hashPassword, profileCompletion, signToken, validateEmail,
-  validatePassword, validateReview, verifyPassword, verifyToken
+  validateOffer, validatePassword, validateReview, verifyPassword, verifyToken
 } from "../src/logic.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -57,11 +57,19 @@ test("review validation", () => {
 
 test("portable migrations and seeds exist without vendor auth dependency", () => {
   const files = fs.readdirSync(path.join(root,"db/migrations")).sort();
-  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql"]);
+  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql","0003_state_machine.sql","0004_offer_terms.sql"]);
   const sql = files.map(file => fs.readFileSync(path.join(root,"db/migrations",file),"utf8")).join("\n");
   assert.match(sql, /create table if not exists users/);
   assert.match(sql, /create table if not exists reviews/);
   assert.doesNotMatch(sql, /auth\.users/);
   assert.doesNotMatch(sql, /enable row level security/i);
   assert.equal(fs.existsSync(path.join(root,"db/seeds.sql")), true);
+});
+test("offer validation requires cancellation terms", () => {
+  const base = { provider: "Dr Test", profileType: "vet", base: 10000, extras: 0, medicine: 0, travel: 0, note: "Vaccine and examination included at home." };
+  assert.equal(validateOffer({ ...base, cancellation: "Free cancellation up to 24 hours before." }), true);
+  assert.equal(validateOffer(base), false);
+  assert.equal(validateOffer({ ...base, cancellation: "none" }), false);
+  assert.equal(validateOffer({ ...base, cancellation: "x".repeat(301) }), false);
+  assert.equal(validateOffer({ ...base, cancellation: "   Free cancellation up to 24 hours.   " }), true);
 });
