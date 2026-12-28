@@ -202,10 +202,120 @@ const demoRequests = [
   }
 ];
 
+const extraTranslations = {
+  en:{
+    navReviews:"Reviews",signIn:"Sign in",signOut:"Sign out",createAccount:"Create account",email:"Email",password:"Password",authEyebrow:"Real account",authTitle:"Sign in to PawBid",
+    authNote:"Accounts use the configured PawBid API or hosted Supabase Auth. PawBid never stores your password in the browser.",
+    backendLive:"Real backend connected. Accounts, profiles, requests, offers and reviews sync to the database.",
+    backendDemo:"Demo mode: no backend is configured, so data stays in this browser and demo content is labelled.",
+    backendError:"Backend connection needs attention. Demo and local data remain available.",
+    signedInAs:"Signed in",guestMode:"Guest demo",authRequired:"Create or sign in to a real account first.",authWelcome:"Welcome. Your account is ready.",authCheckEmail:"Account created. Check your email to confirm, then sign in.",authSignedOut:"Signed out.",authFailed:"Account action failed. Check the details and try again.",
+    minimumProfile:"Minimum profile",profileComplete:"Minimum profile complete",profileIncomplete:"Complete your minimum profile first.",providerProfileIncomplete:"Complete your provider minimum profile before sending an offer.",
+    checkType:"Correct profile type",checkName:"Display name",checkCountry:"Country",checkCity:"City",checkLanguages:"Languages",checkServices:"Services",checkAbout:"About, at least 30 characters",checkExperience:"Experience years",checkPetName:"Pet name",checkPetType:"Pet type",checkPetAge:"Pet age",checkPetWeight:"Pet weight",checkTemperament:"Pet temperament",
+    petAge:"Pet age, years",petWeight:"Pet weight, kg",petTemperament:"Pet temperament",
+    reviewsEyebrow:"Community proof",reviewsTitle:"Reviews from pet owners and providers",reviewsLead:"Write a review after care. Demo reviews are labelled, real reviews sync to the database when a backend is configured.",
+    writeReview:"Write a review",yourName:"Your name",providerName:"Provider or business",reviewContext:"Request or service context",rating:"Rating",reviewTitle:"Review title",reviewBody:"Your review",publishReview:"Publish review",
+    reviewNote:"Be specific and fair. Mention price clarity, timing, communication and how your pet was treated.",noReviewsTitle:"No reviews yet.",noReviewsText:"The first honest review helps the whole city choose better.",
+    reviewPublished:"Review published.",reviewInvalid:"Add your name, provider, a 1 to 5 rating, a title and at least 20 characters of review text.",averageRating:"average rating",reviewsCount:"reviews",myReviews:"My reviews",noMyReviews:"No reviews written yet.",
+    heroChipCity:"Budapest to Debrecen, city by city",heroChipReview:"Reviews after real care",realRequest:"Real request",localRequest:"Local demo request",synced:"Synced",profileSynced:"Profile saved and synced.",requestSynced:"Request published and synced.",offerSynced:"Offer sent and synced."
+  },
+  hu:{
+    navReviews:"Értékelések",signIn:"Bejelentkezés",signOut:"Kijelentkezés",createAccount:"Fiók létrehozása",email:"Email",password:"Jelszó",authEyebrow:"Valódi fiók",authTitle:"Bejelentkezés a PawBidbe",
+    authNote:"A fiókokat a Supabase Auth kezeli, ha a háttérrendszer be van állítva. A PawBid soha nem tárolja a jelszavadat.",
+    backendLive:"Valódi háttérrendszer csatlakoztatva. A fiókok, profilok, kérések, ajánlatok és értékelések szinkronizálnak a Supabase-be.",
+    backendDemo:"Demó mód: a Supabase még nincs beállítva, ezért az adatok ebben a böngészőben maradnak, a demótartalom jelölve van.",
+    backendError:"A háttérrendszer kapcsolatát ellenőrizni kell. A demó és helyi adatok elérhetők maradnak.",
+    signedInAs:"Bejelentkezve",guestMode:"Vendég demó",authRequired:"Először hozz létre valódi fiókot vagy jelentkezz be.",authWelcome:"Üdvözlünk. A fiókod kész.",authCheckEmail:"Fiók létrehozva. Erősítsd meg emailben, majd jelentkezz be.",authSignedOut:"Kijelentkezve.",authFailed:"A fiókművelet nem sikerült. Ellenőrizd az adatokat, és próbáld újra.",
+    minimumProfile:"Minimumprofil",profileComplete:"A minimumprofil kész",profileIncomplete:"Először töltsd ki a minimumprofilodat.",providerProfileIncomplete:"Ajánlat küldése előtt töltsd ki a szolgáltatói minimumprofilodat.",
+    checkType:"Megfelelő profiltípus",checkName:"Megjelenített név",checkCountry:"Ország",checkCity:"Város",checkLanguages:"Nyelvek",checkServices:"Szolgáltatások",checkAbout:"Bemutatkozás, legalább 30 karakter",checkExperience:"Tapasztalati évek",checkPetName:"Állat neve",checkPetType:"Állat típusa",checkPetAge:"Állat életkora",checkPetWeight:"Állat súlya",checkTemperament:"Állat vérmérséklete",
+    petAge:"Állat életkora, év",petWeight:"Állat súlya, kg",petTemperament:"Állat vérmérséklete",
+    reviewsEyebrow:"Közösségi bizonyíték",reviewsTitle:"Gazdik és szolgáltatók értékelései",reviewsLead:"Írj értékelést a gondozás után. A demóértékelések jelölve vannak, a valódi értékelések szinkronizálnak az adatbázisba, ha a Supabase be van állítva.",
+    writeReview:"Értékelés írása",yourName:"Neved",providerName:"Szolgáltató vagy vállalkozás",reviewContext:"Kérés vagy szolgáltatás",rating:"Értékelés",reviewTitle:"Értékelés címe",reviewBody:"Értékelésed",publishReview:"Értékelés közzététele",
+    reviewNote:"Légy konkrét és igazságos. Írj az ár átláthatóságáról, időzítésről, kommunikációról és arról, hogyan bántak a kedvenceddel.",noReviewsTitle:"Még nincs értékelés.",noReviewsText:"Az első őszinte értékelés segít az egész városnak jobban választani.",
+    reviewPublished:"Értékelés közzétéve.",reviewInvalid:"Add meg a neved, a szolgáltatót, 1 és 5 közötti értékelést, címet és legalább 20 karakteres szöveget.",averageRating:"átlagos értékelés",reviewsCount:"értékelés",myReviews:"Értékeléseim",noMyReviews:"Még nem írtál értékelést.",
+    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelések valódi gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva."
+  },
+  ar:{
+    navReviews:"التقييمات",signIn:"تسجيل الدخول",signOut:"تسجيل الخروج",createAccount:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",authEyebrow:"حساب حقيقي",authTitle:"تسجيل الدخول إلى PawBid",
+    authNote:"تدار الحسابات بواسطة Supabase Auth عند إعداد الخلفية. لا يخزن PawBid كلمة مرورك أبدا.",
+    backendLive:"الخلفية الحقيقية متصلة. تتزامن الحسابات والملفات والطلبات والعروض والتقييمات مع Supabase.",
+    backendDemo:"وضع تجريبي: لم يتم إعداد Supabase بعد، لذا تبقى البيانات في هذا المتصفح والمحتوى التجريبي موسوم.",
+    backendError:"يحتاج اتصال الخلفية إلى انتباه. تبقى البيانات التجريبية والمحلية متاحة.",
+    signedInAs:"مسجل الدخول",guestMode:"تجريبي كضيف",authRequired:"أنشئ حسابا حقيقيا أو سجل الدخول أولا.",authWelcome:"مرحبا. حسابك جاهز.",authCheckEmail:"تم إنشاء الحساب. تحقق من بريدك للتأكيد ثم سجل الدخول.",authSignedOut:"تم تسجيل الخروج.",authFailed:"فشل إجراء الحساب. تحقق من التفاصيل وحاول مجددا.",
+    minimumProfile:"الحد الأدنى للملف",profileComplete:"اكتمل الحد الأدنى للملف",profileIncomplete:"أكمل الحد الأدنى لملفك أولا.",providerProfileIncomplete:"أكمل الحد الأدنى لملف مقدم الخدمة قبل إرسال عرض.",
+    checkType:"نوع ملف صحيح",checkName:"اسم العرض",checkCountry:"الدولة",checkCity:"المدينة",checkLanguages:"اللغات",checkServices:"الخدمات",checkAbout:"نبذة لا تقل عن 30 حرفا",checkExperience:"سنوات الخبرة",checkPetName:"اسم الحيوان",checkPetType:"نوع الحيوان",checkPetAge:"عمر الحيوان",checkPetWeight:"وزن الحيوان",checkTemperament:"مزاج الحيوان",
+    petAge:"عمر الحيوان، سنوات",petWeight:"وزن الحيوان، كغ",petTemperament:"مزاج الحيوان",
+    reviewsEyebrow:"إثبات المجتمع",reviewsTitle:"تقييمات من أصحاب الحيوانات ومقدمي الخدمة",reviewsLead:"اكتب تقييما بعد الرعاية. التقييمات التجريبية موسومة، والتقييمات الحقيقية تتزامن مع قاعدة البيانات عند إعداد Supabase.",
+    writeReview:"اكتب تقييما",yourName:"اسمك",providerName:"مقدم الخدمة أو النشاط",reviewContext:"سياق الطلب أو الخدمة",rating:"التقييم",reviewTitle:"عنوان التقييم",reviewBody:"تقييمك",publishReview:"انشر التقييم",
+    reviewNote:"كن محددا وعادلا. اذكر وضوح السعر والتوقيت والتواصل وكيف عومل حيوانك.",noReviewsTitle:"لا تقييمات بعد.",noReviewsText:"أول تقييم صادق يساعد المدينة كلها على الاختيار بشكل أفضل.",
+    reviewPublished:"تم نشر التقييم.",reviewInvalid:"أضف اسمك ومقدم الخدمة وتقييما من 1 إلى 5 وعنوانا ونصا لا يقل عن 20 حرفا.",averageRating:"متوسط التقييم",reviewsCount:"تقييمات",myReviews:"تقييماتي",noMyReviews:"لم تكتب تقييمات بعد.",
+    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات بعد رعاية حقيقية",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته."
+  }
+};
+Object.keys(extraTranslations).forEach(code => Object.assign(translations[code], extraTranslations[code]));
+
+const demoReviews = [
+  {id:"demo-review-1",demo:true,reviewerName:"Demo owner",providerName:"Dr. Anna K.",context:"Budapest vaccination",rating:5,title:{en:"Clear total, calm visit",hu:"Világos teljes ár, nyugodt látogatás",ar:"سعر كامل واضح وزيارة هادئة"},body:{en:"Demo review. The vaccine, travel and total were clear before I accepted, and my dog stayed relaxed at home.",hu:"Demóértékelés. Az oltóanyag, kiszállás és teljes ár elfogadás előtt világos volt, a kutyám nyugodt maradt otthon.",ar:"تقييم تجريبي. كان اللقاح والتنقل والسعر الكامل واضحا قبل القبول، وبقي كلبي مرتاحا في المنزل."},createdAt:"2026-12-28T08:00:00+01:00"},
+  {id:"demo-review-2",demo:true,reviewerName:"Demo owner",providerName:"Soft Paws Studio",context:"Debrecen cat grooming",rating:5,title:{en:"Gentle with a shy cat",hu:"Kíméletes egy félénk macskával",ar:"لطيف مع قطة خجولة"},body:{en:"Demo review. Cat-only timing, products and extras were explained in the offer, with no surprise at payment.",hu:"Demóértékelés. A macskás idősáv, termékek és extrák szerepeltek az ajánlatban, fizetésnél nem volt meglepetés.",ar:"تقييم تجريبي. شرح توقيت القطط فقط والمنتجات والإضافات في العرض، ولم تكن هناك مفاجأة عند الدفع."},createdAt:"2026-12-27T18:00:00+01:00"}
+];
+
+function backendMode(config) {
+  if (config && typeof config.apiBaseUrl === "string" && /^https?:\/\//.test(config.apiBaseUrl.trim())) return "api";
+  if (config && typeof config.supabaseUrl === "string" && config.supabaseUrl.startsWith("https://") && typeof config.supabaseAnonKey === "string" && config.supabaseAnonKey.trim().length >= 20) return "supabase";
+  return "demo";
+}
+function isBackendConfigured(config) { return backendMode(config) !== "demo"; }
+function cleanText(value) { return String(value ?? "").trim(); }
+function profileCompletion(profile, mode) {
+  const p = profile || {};
+  const providerMode = mode === "provider" || (mode !== "owner" && p.type && p.type !== "owner");
+  const checks = [
+    ["checkType", providerMode ? Boolean(p.type && p.type !== "owner") : p.type === "owner"],
+    ["checkName", cleanText(p.name).length >= 2],
+    ["checkCountry", Boolean(cleanText(p.country))],
+    ["checkCity", cleanText(p.city).length >= 2],
+    ["checkLanguages", cleanText(p.languages).length >= 2],
+    ["checkServices", cleanText(p.services).length >= 3],
+    ["checkAbout", cleanText(p.about).length >= 30]
+  ];
+  if (providerMode) {
+    checks.push(["checkExperience", p.experience !== "" && p.experience !== null && p.experience !== undefined && Number(p.experience) >= 0]);
+  } else {
+    checks.push(
+      ["checkPetName", cleanText(p.petName).length >= 1],
+      ["checkPetType", Boolean(cleanText(p.petType))],
+      ["checkPetAge", p.petAge !== "" && p.petAge !== null && p.petAge !== undefined && Number(p.petAge) >= 0],
+      ["checkPetWeight", Number(p.petWeight) > 0],
+      ["checkTemperament", cleanText(p.petTemperament).length >= 3]
+    );
+  }
+  const done = checks.filter(([,ok]) => ok).length;
+  return {complete:done === checks.length, percent:Math.round((done / checks.length) * 100), checks, missing:checks.filter(([,ok]) => !ok).map(([key]) => key)};
+}
+function validateReview(review) {
+  const r = review || {};
+  const rating = Number(r.rating);
+  return Boolean(cleanText(r.reviewerName).length >= 2 && cleanText(r.providerName).length >= 2 && Number.isInteger(rating) && rating >= 1 && rating <= 5 && cleanText(r.title).length >= 3 && cleanText(r.body).length >= 20);
+}
+function averageRating(reviews) {
+  const valid = (reviews || []).filter(review => Number(review.rating) >= 1 && Number(review.rating) <= 5);
+  if (!valid.length) return 0;
+  return Math.round((valid.reduce((sum,review) => sum + Number(review.rating),0) / valid.length) * 10) / 10;
+}
+
 let language = localStorage.getItem(LANGUAGE_KEY) || "en";
 if (!translations[language]) language = "en";
 let state = loadState();
 let selectedRequestId = null;
+let authMode = "signin";
+let supabaseClient = null;
+let apiToken = localStorage.getItem("pawbid-api-token") || "";
+let authSession = null;
+let backendStatus = "demo";
+let remoteRequests = [];
+let remoteOffers = [];
+let remoteReviews = [];
+let remoteProfileId = null;
 
 function loadState() {
   try {
@@ -214,10 +324,11 @@ function loadState() {
       profile: parsed.profile || null,
       requests: Array.isArray(parsed.requests) ? parsed.requests : [],
       offers: Array.isArray(parsed.offers) ? parsed.offers : [],
+      reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
       accepted: parsed.accepted || {}
     };
   } catch {
-    return {profile:null,requests:[],offers:[],accepted:{}};
+    return {profile:null,requests:[],offers:[],reviews:[],accepted:{}};
   }
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -247,7 +358,7 @@ function escapeHtml(value) {
 }
 function allRequests() {
   const userOffersByRequest = {};
-  state.offers.forEach(offer => {
+  [...remoteOffers, ...state.offers].forEach(offer => {
     if (!userOffersByRequest[offer.requestId]) userOffersByRequest[offer.requestId] = [];
     userOffersByRequest[offer.requestId].push(offer);
   });
@@ -263,7 +374,13 @@ function allRequests() {
     status: state.accepted[request.id] ? "accepted" : request.status,
     acceptedOfferId: state.accepted[request.id] || null
   }));
-  return [...userRequests, ...mergedDemo];
+  const remote = remoteRequests.map(request => ({
+    ...request,
+    offers:userOffersByRequest[request.id] || [],
+    status: state.accepted[request.id] ? "accepted" : request.status,
+    acceptedOfferId: state.accepted[request.id] || request.acceptedOfferId || null
+  }));
+  return [...remote, ...userRequests, ...mergedDemo];
 }
 function setOptions(select, options, includeAllLabel) {
   const current = select.value;
@@ -304,6 +421,7 @@ function populateControls() {
   setOptions(document.querySelector("#requestService"), serviceOptions);
   setOptions(document.querySelector("#requestCountry"), countryOptions);
   setOptions(document.querySelector("#requestLocation"), locationOptions);
+  setOptions(document.querySelector("#profilePetType"), petOptions);
   document.querySelector("#profileCountry").value = state.profile?.country || "HU";
   document.querySelector("#requestCountry").value = "HU";
   document.querySelector("#cityOptions").innerHTML = cityOptions.map(city => `<option value="${escapeHtml(city)}"></option>`).join("");
@@ -312,6 +430,8 @@ function populateControls() {
   document.querySelector("[name='about']").placeholder = t("aboutPlaceholder");
   document.querySelector("[name='title']").placeholder = t("titlePlaceholder");
   document.querySelector("[name='details']").placeholder = t("detailsPlaceholder");
+  const reviewBody = document.querySelector("#reviewForm [name='body']");
+  if (reviewBody) reviewBody.placeholder = t("reviewNote");
 }
 function applyLanguage() {
   document.documentElement.lang = language;
@@ -323,7 +443,10 @@ function applyLanguage() {
   populateControls();
   renderProfiles();
   renderRequests();
+  renderReviews();
   renderDashboard();
+  renderAuthState();
+  updateProfileProgress();
   if (selectedRequestId && document.querySelector("#detailDialog").open) renderDetail(selectedRequestId);
 }
 function renderProfiles() {
@@ -372,7 +495,7 @@ function renderRequests() {
           <h3>${escapeHtml(localized(request.title))}</h3>
           <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(request.city)}${request.district ? `, ${escapeHtml(request.district)}` : ""} · ${escapeHtml(countryLabel(request.country))}</div>
         </div>
-        <span class="badge ${request.status === "accepted" ? "badge-accepted" : request.demo ? "badge-demo" : "badge-open"}">${request.status === "accepted" ? t("accepted") : request.demo ? t("demo") : t("open")}</span>
+        <span class="badge ${request.status === "accepted" ? "badge-accepted" : request.demo ? "badge-demo" : "badge-open"}">${request.status === "accepted" ? t("accepted") : request.demo ? t("demo") : request.remote ? t("realRequest") : t("open")}</span>
       </div>
       <p class="request-details">${escapeHtml(localized(request.details))}</p>
       <div class="tag-row">
@@ -394,8 +517,9 @@ function renderRequests() {
 }
 function renderDashboard() {
   const profileBox = document.querySelector("#dashboardProfile");
+  const completion = profileCompletion(state.profile, state.profile?.type === "owner" ? "owner" : "provider");
   profileBox.innerHTML = state.profile ? `
-    <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml(state.profile.city)}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small></div>` :
+    <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml(state.profile.city)}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small></div>` :
     `<p class="dashboard-empty">${t("noProfile")}</p><button class="button button-primary button-small" data-open-profile>${t("createProfile")}</button>`;
 
   document.querySelector("#dashboardRequests").innerHTML = state.requests.length ? state.requests.map(request => `
@@ -405,25 +529,65 @@ function renderDashboard() {
   document.querySelector("#dashboardOffers").innerHTML = state.offers.length ? state.offers.map(offer => `
     <div class="dashboard-item"><strong>${escapeHtml(offer.provider)}</strong><small>${money(offerTotal(offer))} · ${escapeHtml(offer.available || "")}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noOffers")}</p>`;
+  document.querySelector("#dashboardReviews").innerHTML = state.reviews.length ? state.reviews.map(review => `
+    <div class="dashboard-item"><strong>${escapeHtml(review.title)}</strong><small>${"★".repeat(Number(review.rating))} · ${escapeHtml(review.providerName)}</small></div>`).join("") :
+    `<p class="dashboard-empty">${t("noMyReviews")}</p>`;
   bindOpenButtons();
 }
 function openProfile(type) {
   const dialog = document.querySelector("#profileDialog");
-  if (type) document.querySelector("#profileType").value = type;
+  const form = document.querySelector("#profileForm");
   if (state.profile) {
-    const form = document.querySelector("#profileForm");
     Object.entries(state.profile).forEach(([key,value]) => {
-      if (form.elements[key]) form.elements[key].value = value || "";
+      if (form.elements[key]) form.elements[key].value = value ?? "";
     });
   }
+  if (type) document.querySelector("#profileType").value = type;
+  updateProfileProgress();
   if (!dialog.open) dialog.showModal();
 }
-function openRequest() {
-  const dialog = document.querySelector("#requestDialog");
-  if (state.profile) {
-    document.querySelector("#requestCountry").value = state.profile.country || "HU";
-    document.querySelector("#requestCity").value = state.profile.city || "";
+function profileFromForm() {
+  const data = Object.fromEntries(new FormData(document.querySelector("#profileForm")).entries());
+  return {
+    type:data.type || "owner", name:cleanText(data.name), country:data.country || "HU", city:cleanText(data.city),
+    languages:cleanText(data.languages), experience:data.experience === "" ? "" : Number(data.experience || 0),
+    services:cleanText(data.services), about:cleanText(data.about), petName:cleanText(data.petName), petType:data.petType || "dog",
+    petAge:data.petAge === "" ? "" : Number(data.petAge), petWeight:data.petWeight === "" ? "" : Number(data.petWeight),
+    petTemperament:cleanText(data.petTemperament)
+  };
+}
+function updateProfileProgress() {
+  const list = document.querySelector("#profileChecklist");
+  if (!list) return;
+  const profile = document.querySelector("#profileDialog")?.open || state.profile ? profileFromForm() : state.profile;
+  const result = profileCompletion(profile, profile?.type === "owner" ? "owner" : "provider");
+  document.querySelector("#profileProgressText").textContent = `${result.percent}%`;
+  const bar = document.querySelector("#profileProgressBar");
+  bar.setAttribute("aria-valuenow", String(result.percent));
+  bar.querySelector("span").style.width = `${result.percent}%`;
+  list.innerHTML = result.checks.map(([key,ok]) => `<li class="${ok ? "done" : "missing"}"><span aria-hidden="true">${ok ? "✓" : "○"}</span>${t(key)}</li>`).join("");
+}
+function requireMinimumProfile(mode) {
+  if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) {
+    showToast(t("authRequired"));
+    openAuth("signin");
+    return false;
   }
+  const result = profileCompletion(state.profile, mode);
+  if (!result.complete) {
+    showToast(mode === "provider" ? t("providerProfileIncomplete") : t("profileIncomplete"));
+    openProfile(mode === "provider" ? (state.profile?.type && state.profile.type !== "owner" ? state.profile.type : "vet") : "owner");
+    return false;
+  }
+  return true;
+}
+function openRequest() {
+  if (!requireMinimumProfile("owner")) return;
+  const dialog = document.querySelector("#requestDialog");
+  document.querySelector("#requestCountry").value = state.profile.country || "HU";
+  document.querySelector("#requestCity").value = state.profile.city || "";
+  document.querySelector("#requestForm [name='petName']").value = state.profile.petName || "";
+  document.querySelector("#requestPetType").value = state.profile.petType || "dog";
   if (!dialog.open) dialog.showModal();
 }
 function openDetail(id) {
@@ -484,18 +648,25 @@ function renderDetail(id) {
       <div class="dialog-actions"><button class="button button-primary" type="submit">${t("submitOffer")}</button></div>
     </form>`;
   document.querySelectorAll("[data-accept-offer]").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       state.accepted[request.id] = button.dataset.acceptOffer;
       saveState();
+      if (backendMode(window.PAWBID_CONFIG) === "api" && authSession && request.remote) {
+        try { await apiRequest(`/api/requests/${request.id}/accept`, {method:"POST", body:{offerId:button.dataset.acceptOffer}}); request.acceptedOfferId = button.dataset.acceptOffer; } catch (error) { console.error(error); }
+      } else if (supabaseClient && authSession && request.remote) {
+        const {error} = await supabaseClient.from("requests").update({status:"accepted",accepted_offer_id:button.dataset.acceptOffer}).eq("id",request.id);
+        if (!error) await supabaseClient.from("offers").update({status:"accepted"}).eq("id",button.dataset.acceptOffer);
+      }
       renderRequests();
       renderDetail(request.id);
       showToast(t("offerAccepted"));
     });
   });
-  document.querySelector("#offerForm").addEventListener("submit", event => {
+  document.querySelector("#offerForm").addEventListener("submit", async event => {
     event.preventDefault();
+    if (!requireMinimumProfile("provider")) return;
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-    state.offers.push({
+    const offer = {
       id:`offer-${Date.now()}`,
       requestId:request.id,
       provider:data.provider.trim(),
@@ -508,13 +679,216 @@ function renderDetail(id) {
       available:data.available.trim(),
       note:data.note.trim(),
       createdAt:new Date().toISOString()
-    });
+    };
+    let synced = false;
+    try { synced = await syncOfferToSupabase(offer, request); } catch (error) { console.error(error); }
+    if (!synced) state.offers.push(offer);
     saveState();
     renderRequests();
     renderDashboard();
     renderDetail(request.id);
-    showToast(t("offerSent"));
+    showToast(synced ? t("offerSynced") : t("offerSent"));
   });
+}
+function allReviews() { return [...remoteReviews, ...state.reviews, ...demoReviews]; }
+function stars(rating) {
+  const value = Math.max(0, Math.min(5, Math.round(Number(rating || 0))));
+  return `<span class="stars" aria-label="${value} / 5">${"★".repeat(value)}<span class="stars-empty">${"★".repeat(5 - value)}</span></span>`;
+}
+function renderReviews() {
+  const grid = document.querySelector("#reviewGrid");
+  if (!grid) return;
+  const reviews = allReviews();
+  const average = averageRating(reviews);
+  document.querySelector("#ratingSummary").innerHTML = reviews.length ? `<strong>${average.toFixed(1)}</strong>${stars(average)}<span>${reviews.length} ${t("reviewsCount")} · ${t("averageRating")}</span>` : "";
+  document.querySelector("#reviewEmpty").hidden = reviews.length !== 0;
+  grid.innerHTML = reviews.map(review => `
+    <article class="review-card">
+      <div class="review-head"><span class="pet-avatar" aria-hidden="true">${escapeHtml(cleanText(review.reviewerName).slice(0,1).toUpperCase() || "P")}</span>
+      <div><strong>${escapeHtml(review.reviewerName)}</strong><small>${escapeHtml(review.providerName)}${review.context ? ` · ${escapeHtml(localized(review.context))}` : ""}</small></div>
+      <span class="badge ${review.demo ? "badge-demo" : "badge-open"}">${review.demo ? t("demo") : t("synced")}</span></div>
+      ${stars(review.rating)}<h3>${escapeHtml(localized(review.title))}</h3><p>${escapeHtml(localized(review.body))}</p>
+    </article>`).join("");
+}
+function renderAuthState() {
+  const status = document.querySelector("#authStatus");
+  const button = document.querySelector("#authButton");
+  const banner = document.querySelector("#backendBanner");
+  if (!status || !button || !banner) return;
+  const configured = isBackendConfigured(window.PAWBID_CONFIG);
+  status.textContent = authSession?.user?.email ? `${t("signedInAs")}: ${authSession.user.email}` : configured ? t("signIn") : t("guestMode");
+  button.textContent = authSession ? t("signOut") : t("signIn");
+  banner.textContent = backendStatus === "live" ? t("backendLive") : backendStatus === "error" ? t("backendError") : t("backendDemo");
+  banner.dataset.status = backendStatus;
+}
+function openAuth(mode) {
+  authMode = mode || authMode;
+  document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === authMode));
+  document.querySelector("#authSubmit").textContent = authMode === "signup" ? t("createAccount") : t("signIn");
+  const dialog = document.querySelector("#authDialog");
+  if (!dialog.open) dialog.showModal();
+}
+
+async function apiRequest(path, options = {}) {
+  const base = window.PAWBID_CONFIG.apiBaseUrl.replace(/\/$/, "");
+  const response = await fetch(`${base}${path}`, {
+    method: options.method || "GET",
+    headers: {"content-type":"application/json", ...(apiToken ? {authorization:`Bearer ${apiToken}`} : {})},
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `API ${response.status}`);
+  return data;
+}
+async function syncProfileToApi() {
+  if (!apiToken || !state.profile) return false;
+  const data = await apiRequest("/api/profiles/me", {method:"PUT", body:state.profile});
+  remoteProfileId = data.profile?.id || null;
+  return true;
+}
+async function loadApiProfile() {
+  if (!apiToken) return;
+  const data = await apiRequest("/api/profiles/me");
+  if (data.profile) { state.profile = {...data.profile, experience:data.profile.experience ?? "", petAge:data.profile.petAge ?? "", petWeight:data.profile.petWeight ?? ""}; remoteProfileId = data.profile.id; saveState(); }
+}
+async function loadApiData() {
+  const [requests,offers,reviews] = await Promise.all([apiRequest("/api/requests"),apiRequest("/api/offers"),apiRequest("/api/reviews")]);
+  remoteRequests = (requests.requests || []).map(row => ({...row,remote:true,demo:false,offers:[]}));
+  remoteOffers = (offers.offers || []).map(row => ({...row,remote:true}));
+  remoteReviews = (reviews.reviews || []).map(row => ({...row,remote:true,demo:false}));
+}
+async function syncProfileToSupabase() {
+  if (backendMode(window.PAWBID_CONFIG) === "api") return syncProfileToApi();
+  if (!supabaseClient || !authSession || !state.profile) return false;
+  const profile = state.profile;
+  const payload = {
+    user_id:authSession.user.id, profile_type:profile.type, display_name:profile.name, country_code:profile.country,
+    city_name:profile.city, languages:profile.languages.split(",").map(item => item.trim()).filter(Boolean),
+    experience_years:profile.experience === "" ? null : Number(profile.experience),
+    services:profile.services.split(",").map(item => item.trim()).filter(Boolean), about:profile.about,
+    pet_name:profile.petName || null, pet_type:profile.petType || null,
+    pet_age_years:profile.petAge === "" ? null : Number(profile.petAge),
+    pet_weight_kg:profile.petWeight === "" ? null : Number(profile.petWeight),
+    pet_temperament:profile.petTemperament || null,
+    minimum_complete:profileCompletion(profile, profile.type === "owner" ? "owner" : "provider").complete
+  };
+  const {data,error} = await supabaseClient.from("profiles").upsert(payload,{onConflict:"user_id,profile_type"}).select("id").single();
+  if (error) throw error;
+  remoteProfileId = data.id;
+  return true;
+}
+async function loadRemoteProfile() {
+  if (backendMode(window.PAWBID_CONFIG) === "api") return loadApiProfile();
+  if (!supabaseClient || !authSession) return;
+  const {data,error} = await supabaseClient.from("profiles").select("*").eq("user_id",authSession.user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+  if (error || !data) return;
+  remoteProfileId = data.id;
+  state.profile = {type:data.profile_type,name:data.display_name,country:data.country_code,city:data.city_name,languages:(data.languages || []).join(", "),experience:data.experience_years ?? "",services:(data.services || []).join(", "),about:data.about || "",petName:data.pet_name || "",petType:data.pet_type || "dog",petAge:data.pet_age_years ?? "",petWeight:data.pet_weight_kg ?? "",petTemperament:data.pet_temperament || ""};
+  saveState();
+}
+function mapRemoteRequest(row) {
+  return {id:row.id,remote:true,demo:false,owner:row.owner_name || "Owner",title:row.title,details:row.details,petName:row.pet_name,petType:row.pet_type,service:row.service,country:row.country_code,city:row.city_name,district:row.district || "",date:row.preferred_date || "",locationType:row.location_type,budgetMin:Number(row.budget_min_ft),budgetMax:Number(row.budget_max_ft),status:row.status,acceptedOfferId:row.accepted_offer_id,createdAt:row.created_at,offers:[]};
+}
+function mapRemoteOffer(row) {
+  return {id:row.id,remote:true,requestId:row.request_id,provider:row.provider_name,profileType:row.profile_type,experience:row.experience_years || 0,base:Number(row.base_ft),extras:Number(row.extras_ft),medicine:Number(row.medicine_ft),travel:Number(row.travel_ft),available:row.available_text || "",note:row.included_text,createdAt:row.created_at};
+}
+function mapRemoteReview(row) {
+  return {id:row.id,remote:true,demo:false,reviewerName:row.reviewer_name,providerName:row.provider_name,context:row.context || "",rating:row.rating,title:row.title,body:row.body,createdAt:row.created_at};
+}
+async function loadRemoteData() {
+  if (backendMode(window.PAWBID_CONFIG) === "api") return loadApiData();
+  if (!supabaseClient) return;
+  const [requests,offers,reviews] = await Promise.all([
+    supabaseClient.from("requests").select("*").order("created_at",{ascending:false}).limit(100),
+    supabaseClient.from("offers").select("*").order("created_at",{ascending:false}).limit(300),
+    supabaseClient.from("reviews").select("*").order("created_at",{ascending:false}).limit(100)
+  ]);
+  if (requests.error || offers.error || reviews.error) throw requests.error || offers.error || reviews.error;
+  remoteRequests = (requests.data || []).map(mapRemoteRequest);
+  remoteOffers = (offers.data || []).map(mapRemoteOffer);
+  remoteReviews = (reviews.data || []).map(mapRemoteReview);
+}
+async function initBackend() {
+  const mode = backendMode(window.PAWBID_CONFIG);
+  if (mode === "demo" || (mode === "supabase" && !window.supabase?.createClient)) {
+    backendStatus = "demo";
+    renderAuthState();
+    return;
+  }
+  try {
+    if (mode === "api") {
+      if (apiToken) {
+        try { const me = await apiRequest("/api/auth/me"); authSession = {user:me.user}; await loadRemoteProfile(); }
+        catch { apiToken = ""; localStorage.removeItem("pawbid-api-token"); authSession = null; }
+      }
+      await loadRemoteData();
+      backendStatus = "live";
+      populateControls(); renderRequests(); renderReviews(); renderDashboard(); renderAuthState();
+      return;
+    }
+    supabaseClient = window.supabase.createClient(window.PAWBID_CONFIG.supabaseUrl, window.PAWBID_CONFIG.supabaseAnonKey);
+    const {data,error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    authSession = data.session;
+    supabaseClient.auth.onAuthStateChange(async (_event,session) => {
+      authSession = session;
+      if (session) await loadRemoteProfile();
+      renderAuthState(); renderDashboard(); updateProfileProgress();
+    });
+    await loadRemoteData();
+    if (authSession) await loadRemoteProfile();
+    backendStatus = "live";
+  } catch (error) {
+    console.error("PawBid backend init failed", error);
+    backendStatus = "error";
+  }
+  populateControls(); renderRequests(); renderReviews(); renderDashboard(); renderAuthState();
+}
+async function syncRequestToSupabase(request) {
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    if (!authSession) return false;
+    await syncProfileToApi();
+    const data = await apiRequest("/api/requests", {method:"POST", body:request});
+    remoteRequests.unshift({...data.request,remote:true,demo:false,offers:[]});
+    return data.request.id;
+  }
+  if (!supabaseClient || !authSession) return false;
+  await syncProfileToSupabase();
+  const payload = {owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,owner_name:state.profile.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF",status:"open"};
+  const {data,error} = await supabaseClient.from("requests").insert(payload).select("*").single();
+  if (error) throw error;
+  remoteRequests.unshift(mapRemoteRequest(data));
+  return data.id;
+}
+async function syncOfferToSupabase(offer, request) {
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    if (!authSession || !request.remote) return false;
+    await syncProfileToApi();
+    const data = await apiRequest("/api/offers", {method:"POST", body:{...offer,requestId:request.id}});
+    remoteOffers.unshift({...data.offer,remote:true});
+    return true;
+  }
+  if (!supabaseClient || !authSession || !request.remote) return false;
+  await syncProfileToSupabase();
+  const payload = {request_id:request.id,provider_profile_id:remoteProfileId,provider_user_id:authSession.user.id,provider_name:offer.provider,profile_type:offer.profileType,experience_years:offer.experience,base_ft:offer.base,extras_ft:offer.extras,medicine_ft:offer.medicine,travel_ft:offer.travel,available_text:offer.available || null,included_text:offer.note,currency:"HUF",status:"submitted"};
+  const {data,error} = await supabaseClient.from("offers").insert(payload).select("*").single();
+  if (error) throw error;
+  remoteOffers.unshift(mapRemoteOffer(data));
+  return true;
+}
+async function syncReviewToSupabase(review) {
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    if (!authSession) return false;
+    const data = await apiRequest("/api/reviews", {method:"POST", body:review});
+    remoteReviews.unshift({...data.review,remote:true,demo:false});
+    return true;
+  }
+  if (!supabaseClient || !authSession) return false;
+  const payload = {reviewer_user_id:authSession.user.id,reviewer_profile_id:remoteProfileId,reviewer_name:review.reviewerName,provider_name:review.providerName,context:review.context || null,rating:Number(review.rating),title:review.title,body:review.body};
+  const {data,error} = await supabaseClient.from("reviews").insert(payload).select("*").single();
+  if (error) throw error;
+  remoteReviews.unshift(mapRemoteReview(data));
+  return true;
 }
 function showToast(message) {
   const toast = document.querySelector("#toast");
@@ -553,66 +927,141 @@ document.querySelector("#heroSearch").addEventListener("submit", event => {
   document.querySelector(`#${id}`).addEventListener("input", renderRequests);
   document.querySelector(`#${id}`).addEventListener("change", renderRequests);
 });
-document.querySelector("#profileForm").addEventListener("submit", event => {
+document.querySelector("#profileForm").addEventListener("input", updateProfileProgress);
+document.querySelector("#profileForm").addEventListener("change", updateProfileProgress);
+document.querySelector("#profileForm").addEventListener("submit", async event => {
   const submitter = event.submitter;
   if (submitter && submitter.value === "cancel") return;
-  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-  state.profile = {
-    type:data.type,
-    name:data.name.trim(),
-    country:data.country,
-    city:data.city.trim(),
-    languages:data.languages.trim(),
-    experience:Number(data.experience || 0),
-    services:data.services.trim(),
-    about:data.about.trim()
-  };
+  state.profile = profileFromForm();
   saveState();
+  let synced = false;
+  try { synced = await syncProfileToSupabase(); } catch (error) { console.error(error); }
   renderDashboard();
   populateControls();
-  showToast(t("profileSaved"));
+  updateProfileProgress();
+  const result = profileCompletion(state.profile, state.profile.type === "owner" ? "owner" : "provider");
+  showToast(result.complete ? (synced ? t("profileSynced") : t("profileComplete")) : `${t("minimumProfile")}: ${result.percent}%`);
 });
-document.querySelector("#requestForm").addEventListener("submit", event => {
+document.querySelector("#requestForm").addEventListener("submit", async event => {
   const submitter = event.submitter;
   if (submitter && submitter.value === "cancel") return;
+  if (!requireMinimumProfile("owner")) { event.preventDefault(); return; }
   const data = Object.fromEntries(new FormData(event.currentTarget).entries());
   if (Number(data.budgetMax) < Number(data.budgetMin)) {
     event.preventDefault();
     showToast(t("invalidBudget"));
     return;
   }
-  state.requests.unshift({
-    id:`request-${Date.now()}`,
-    demo:false,
-    owner:state.profile?.name || "Owner",
-    title:data.title.trim(),
-    petName:data.petName.trim(),
-    petType:data.petType,
-    service:data.service,
-    country:data.country,
-    city:data.city.trim(),
-    district:data.district.trim(),
-    date:data.date,
-    locationType:data.locationType,
-    budgetMin:Number(data.budgetMin),
-    budgetMax:Number(data.budgetMax),
-    details:data.details.trim(),
-    createdAt:new Date().toISOString(),
-    status:"open"
-  });
+  const request = {
+    id:`request-${Date.now()}`, demo:false, owner:state.profile.name, title:data.title.trim(), petName:data.petName.trim(),
+    petType:data.petType, service:data.service, country:data.country, city:data.city.trim(), district:data.district.trim(),
+    date:data.date, locationType:data.locationType, budgetMin:Number(data.budgetMin), budgetMax:Number(data.budgetMax),
+    details:data.details.trim(), createdAt:new Date().toISOString(), status:"open"
+  };
+  let synced = false;
+  try { synced = Boolean(await syncRequestToSupabase(request)); } catch (error) { console.error(error); }
+  if (!synced) state.requests.unshift(request);
   saveState();
   event.currentTarget.reset();
   populateControls();
   renderRequests();
   renderDashboard();
-  showToast(t("requestPublished"));
+  showToast(synced ? t("requestSynced") : t("requestPublished"));
   document.querySelector("#marketplace").scrollIntoView({behavior:"smooth"});
+});
+document.querySelector("#authButton").addEventListener("click", async () => {
+  if (authSession && backendMode(window.PAWBID_CONFIG) === "api") {
+    try { await apiRequest("/api/auth/logout", {method:"POST"}); } catch {}
+    apiToken = ""; localStorage.removeItem("pawbid-api-token");
+    authSession = null; remoteProfileId = null; renderAuthState(); showToast(t("authSignedOut"));
+  } else if (authSession && supabaseClient) {
+    await supabaseClient.auth.signOut();
+    authSession = null;
+    remoteProfileId = null;
+    renderAuthState();
+    showToast(t("authSignedOut"));
+  } else if (isBackendConfigured(window.PAWBID_CONFIG)) {
+    openAuth("signin");
+  } else {
+    showToast(t("backendDemo"));
+    openAuth("signin");
+  }
+});
+document.querySelectorAll("[data-auth-mode]").forEach(button => button.addEventListener("click", () => openAuth(button.dataset.authMode)));
+document.querySelector("#closeAuth").addEventListener("click", () => document.querySelector("#authDialog").close());
+document.querySelector("#cancelAuth").addEventListener("click", () => document.querySelector("#authDialog").close());
+document.querySelector("#authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    try {
+      const result = await apiRequest(authMode === "signup" ? "/api/auth/register" : "/api/auth/login", {method:"POST", body:{email:data.email,password:data.password}});
+      apiToken = result.token; localStorage.setItem("pawbid-api-token", apiToken);
+      authSession = {user:result.user};
+      document.querySelector("#authDialog").close();
+      await loadRemoteProfile();
+      if (state.profile) await syncProfileToApi();
+      showToast(t("authWelcome"));
+      renderAuthState(); renderDashboard();
+    } catch (error) { console.error(error); showToast(t("authFailed")); }
+    return;
+  }
+  if (!supabaseClient) { showToast(t("backendDemo")); return; }
+  try {
+    const result = authMode === "signup"
+      ? await supabaseClient.auth.signUp({email:data.email,password:data.password})
+      : await supabaseClient.auth.signInWithPassword({email:data.email,password:data.password});
+    if (result.error) throw result.error;
+    authSession = result.data.session;
+    document.querySelector("#authDialog").close();
+    if (authSession) {
+      await loadRemoteProfile();
+      if (state.profile) await syncProfileToSupabase();
+      showToast(t("authWelcome"));
+    } else {
+      showToast(t("authCheckEmail"));
+    }
+    renderAuthState(); renderDashboard();
+  } catch (error) {
+    console.error(error);
+    showToast(t("authFailed"));
+  }
+});
+document.querySelectorAll("#starInput button").forEach(button => {
+  button.addEventListener("click", () => {
+    const rating = Number(button.dataset.rating);
+    document.querySelector("#reviewRating").value = rating;
+    document.querySelectorAll("#starInput button").forEach(item => item.classList.toggle("active", Number(item.dataset.rating) <= rating));
+  });
+});
+document.querySelectorAll("#starInput button").forEach(item => item.classList.toggle("active", Number(item.dataset.rating) <= 5));
+document.querySelector("#reviewForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) { showToast(t("authRequired")); openAuth("signin"); return; }
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  const review = {
+    id:`review-${Date.now()}`, demo:false, reviewerName:cleanText(data.reviewerName || state.profile?.name),
+    providerName:cleanText(data.providerName), context:cleanText(data.context), rating:Number(data.rating),
+    title:cleanText(data.title), body:cleanText(data.body), createdAt:new Date().toISOString()
+  };
+  if (!validateReview(review)) { showToast(t("reviewInvalid")); return; }
+  let synced = false;
+  try { synced = await syncReviewToSupabase(review); } catch (error) { console.error(error); }
+  if (!synced) state.reviews.unshift(review);
+  saveState();
+  event.currentTarget.reset();
+  document.querySelector("#reviewRating").value = 5;
+  document.querySelectorAll("#starInput button").forEach(item => item.classList.add("active"));
+  renderReviews();
+  renderDashboard();
+  showToast(t("reviewPublished"));
 });
 document.querySelector("#closeDetail").addEventListener("click", () => document.querySelector("#detailDialog").close());
 document.querySelector("#year").textContent = new Date().getFullYear();
 bindOpenButtons();
 applyLanguage();
+initBackend();
 
 if (typeof module !== "undefined") {
-  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, offerTotal};
+  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews, offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating};
 }
