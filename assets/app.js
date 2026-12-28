@@ -598,7 +598,7 @@ function renderDashboard() {
       `<p class="dashboard-empty">${t("noPets")}</p>`) + `
       <form id="addPetForm" class="add-pet-form">
         <label><span>${t("petName")}</span><input name="name" required maxlength="80"></label>
-        <label><span>${t("petType")}</span><select name="petType">${petTypes.map(([id,,names]) => `<option value="${id}">${escapeHtml(localized(names))}</option>`).join("")}</select></label>
+        <label><span>${t("petType")}</span><select name="petType">${petTypes.map(([id,names]) => `<option value="${id}">${escapeHtml(localized(names))}</option>`).join("")}</select></label>
         <button class="button button-primary button-small" type="submit">${t("addPet")}</button>
       </form>`;
     const petForm = petsBox.querySelector("#addPetForm");
@@ -923,8 +923,9 @@ function renderReviews() {
   const grid = document.querySelector("#reviewGrid");
   if (!grid) return;
   const reviews = allReviews();
-  const average = averageRating(reviews);
-  document.querySelector("#ratingSummary").innerHTML = reviews.length ? `<strong>${average.toFixed(1)}</strong>${stars(average)}<span>${reviews.length} ${t("reviewsCount")} · ${t("averageRating")}</span>` : "";
+  const realReviews = reviews.filter(review => !review.demo);
+  const average = averageRating(realReviews);
+  document.querySelector("#ratingSummary").innerHTML = realReviews.length ? `<strong>${average.toFixed(1)}</strong>${stars(average)}<span>${realReviews.length} ${t("reviewsCount")} · ${t("averageRating")}</span>` : "";
   document.querySelector("#reviewEmpty").hidden = reviews.length !== 0;
   const gate = document.querySelector("#reviewGateNote");
   const gateButton = document.querySelector("#reviewSignIn");
