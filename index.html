@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PawBid is a Hungary-first, worldwide-ready marketplace where pet owners post requests and trusted local professionals send transparent competing offers.">
+  <meta name="theme-color" content="#123c33">
+  <title>PawBid Hungary | Pet care offers without price surprises</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="PawBid home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M20 29c-5 0-9-5-9-11s4-10 8-9 8 6 8 12-3 8-7 8Zm24 0c-4 0-7-3-7-8s3-11 8-12 8 3 8 9-4 11-9 11ZM32 31c8 0 17 8 17 16 0 6-5 9-11 8-4-1-8-1-12 0-6 1-11-2-11-8 0-8 9-16 17-16Z"/></svg></span>
+      <span><strong>PawBid</strong><small data-i18n="brandTag">Hungary first, worldwide ready</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#marketplace" data-i18n="navMarketplace">Marketplace</a>
+      <a href="#profiles" data-i18n="navProfiles">Profiles</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#dashboard" data-i18n="navDashboard">My dashboard</a>
+    </nav>
+    <div class="header-actions">
+      <label class="language-picker">
+        <span class="sr-only" data-i18n="language">Language</span>
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hu">Magyar</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
+      <button class="button button-primary button-small" data-open-profile data-i18n="join">Join free</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="heroEyebrow">Now launching in Hungary</span></p>
+        <h1 data-i18n="heroTitle">Post what your pet needs. Compare real offers. Know the full price first.</h1>
+        <p class="hero-lead" data-i18n="heroLead">Owners create a pet profile and request. Vets, trainers, groomers, breeders and sitters in their city compete with transparent prices, extras and experience.</p>
+        <form class="hero-search" id="heroSearch">
+          <label><span data-i18n="city">City</span><select id="heroCity"></select></label>
+          <label><span data-i18n="service">Service</span><select id="heroService"></select></label>
+          <label><span data-i18n="pet">Pet</span><select id="heroPet"></select></label>
+          <button class="button button-primary" type="submit" data-i18n="searchOffers">Find requests</button>
+        </form>
+        <div class="hero-actions">
+          <button class="button button-light" data-open-request data-i18n="postRequest">Post a request</button>
+          <button class="button button-ghost-light" data-open-profile data-i18n="createProfile">Create my profile</button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>7</dt><dd data-i18n="statProfiles">profile types</dd></div>
+          <div><dt>3</dt><dd data-i18n="statLanguages">languages</dd></div>
+          <div><dt>0 Ft</dt><dd data-i18n="statHidden">hidden price surprises</dd></div>
+        </dl>
+      </div>
+      <div class="hero-panel" aria-label="Example competing offers">
+        <div class="request-preview">
+          <div class="preview-head">
+            <span class="pet-avatar dog" aria-hidden="true">M</span>
+            <div><strong data-i18n="previewTitle">Annual vaccination for Mokka</strong><small>Budapest XI · <span data-i18n="previewHome">Home visit preferred</span></small></div>
+            <span class="badge badge-demo" data-i18n="demo">Demo</span>
+          </div>
+          <div class="offer-preview best">
+            <div><strong>Dr. Anna K.</strong><small data-i18n="previewVet">Veterinarian · 9 years</small></div>
+            <div class="price"><strong>14 900 Ft</strong><small data-i18n="totalPrice">total price</small></div>
+          </div>
+          <div class="offer-preview">
+            <div><strong>PetHome Budapest</strong><small data-i18n="previewClinic">Mobile clinic · 6 years</small></div>
+            <div class="price"><strong>16 500 Ft</strong><small data-i18n="totalPrice">total price</small></div>
+          </div>
+          <div class="price-breakdown">
+            <span><span data-i18n="base">Base</span> 11 900 Ft</span><span>+</span>
+            <span><span data-i18n="vaccine">Vaccine</span> 2 000 Ft</span><span>+</span>
+            <span><span data-i18n="travel">Travel</span> 1 000 Ft</span>
+          </div>
+          <p class="preview-note" data-i18n="previewNote">Every offer separates the base price, medicine or materials, extras and travel before you accept.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Trust principles">
+      <article><strong data-i18n="trust1Title">Full price upfront</strong><span data-i18n="trust1Text">Base, extras, medicine and travel are shown separately.</span></article>
+      <article><strong data-i18n="trust2Title">Local by city</strong><span data-i18n="trust2Text">Start in Hungary, expand city by city worldwide.</span></article>
+      <article><strong data-i18n="trust3Title">Profiles with proof</strong><span data-i18n="trust3Text">Experience, service area and credentials stay visible.</span></article>
+      <article><strong data-i18n="trust4Title">Owner chooses</strong><span data-i18n="trust4Text">No auction pressure. Compare quality, not only price.</span></article>
+    </section>
+
+    <section class="section" id="profiles">
+      <div class="section-heading">
+        <p class="eyebrow dark" data-i18n="profilesEyebrow">One account, the right profile</p>
+        <h2 data-i18n="profilesTitle">Who are you on PawBid?</h2>
+        <p data-i18n="profilesLead">Choose a profile type, your country and city, then the services you need or offer. Hungary is the launch market, not a limit.</p>
+      </div>
+      <div class="profile-grid" id="profileGrid"></div>
+    </section>
+
+    <section class="section marketplace-section" id="marketplace">
+      <div class="section-heading row-heading">
+        <div>
+          <p class="eyebrow dark" data-i18n="marketEyebrow">Live marketplace prototype</p>
+          <h2 data-i18n="marketTitle">Open pet-care requests</h2>
+          <p data-i18n="marketLead">Demo requests show the complete flow. Your new requests and offers are saved in this browser until the production backend is connected.</p>
+        </div>
+        <button class="button button-primary" data-open-request data-i18n="postRequest">Post a request</button>
+      </div>
+
+      <form class="filters" id="filters">
+        <label class="search-field"><span data-i18n="search">Search</span><input id="filterSearch" type="search" autocomplete="off"></label>
+        <label><span data-i18n="country">Country</span><select id="filterCountry"></select></label>
+        <label><span data-i18n="city">City</span><select id="filterCity"></select></label>
+        <label><span data-i18n="service">Service</span><select id="filterService"></select></label>
+        <label><span data-i18n="pet">Pet</span><select id="filterPet"></select></label>
+        <label><span data-i18n="sort">Sort</span><select id="filterSort">
+          <option value="newest" data-i18n="sortNewest">Newest first</option>
+          <option value="budgetHigh" data-i18n="sortBudgetHigh">Highest budget</option>
+          <option value="budgetLow" data-i18n="sortBudgetLow">Lowest budget</option>
+          <option value="offers" data-i18n="sortOffers">Most offers</option>
+        </select></label>
+      </form>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="request-grid" id="requestGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <strong data-i18n="emptyTitle">No requests match these filters yet.</strong>
+        <span data-i18n="emptyText">Try another city, or post the first request there.</span>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="section-heading">
+        <p class="eyebrow dark" data-i18n="howEyebrow">Simple, transparent, local</p>
+        <h2 data-i18n="howTitle">From request to booked care in four steps</h2>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><strong data-i18n="step1Title">Create profiles</strong><p data-i18n="step1Text">Owner and pet, or a professional profile with city, services and experience.</p></li>
+        <li><span>2</span><strong data-i18n="step2Title">Post the need</strong><p data-i18n="step2Text">Service, pet details, location, timing, home or clinic, and a budget range.</p></li>
+        <li><span>3</span><strong data-i18n="step3Title">Compare offers</strong><p data-i18n="step3Text">Professionals send base price, extras, medicine, travel, timing and a personal note.</p></li>
+        <li><span>4</span><strong data-i18n="step4Title">Choose with confidence</strong><p data-i18n="step4Text">Accept the best total offer, then confirm details and care instructions together.</p></li>
+      </ol>
+      <div class="quality-panel">
+        <div>
+          <p class="eyebrow dark" data-i18n="qualityEyebrow">Built for quality</p>
+          <h3 data-i18n="qualityTitle">The cheapest offer should not hide the real cost.</h3>
+          <p data-i18n="qualityText">PawBid makes every provider explain what is included, what is optional, which medicine or material they use, and how much travel costs. Owners compare the complete offer.</p>
+        </div>
+        <ul>
+          <li data-i18n="quality1">Verified identity and professional credentials</li>
+          <li data-i18n="quality2">Reviews only after a completed booking</li>
+          <li data-i18n="quality3">Clear cancellation and rescheduling terms</li>
+          <li data-i18n="quality4">Emergency cases directed to urgent veterinary care</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <p class="eyebrow dark" data-i18n="dashboardEyebrow">Your local prototype data</p>
+        <h2 data-i18n="dashboardTitle">My dashboard</h2>
+        <p data-i18n="dashboardLead">Profiles, requests and offers you create here stay on this device. Production accounts will sync securely across devices.</p>
+      </div>
+      <div class="dashboard-grid">
+        <article class="dashboard-card"><h3 data-i18n="myProfile">My profile</h3><div id="dashboardProfile"></div></article>
+        <article class="dashboard-card"><h3 data-i18n="myRequests">My requests</h3><div id="dashboardRequests"></div></article>
+        <article class="dashboard-card"><h3 data-i18n="myOffers">My offers</h3><div id="dashboardOffers"></div></article>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <p class="eyebrow" data-i18n="ctaEyebrow">Hungary launch</p>
+        <h2 data-i18n="ctaTitle">Help build the fairest pet-care marketplace in your city.</h2>
+        <p data-i18n="ctaText">Start with Budapest, Debrecen, Szeged, Győr, Pécs and every Hungarian city. The same profile and city system can grow worldwide.</p>
+      </div>
+      <button class="button button-light" data-open-profile data-i18n="createProfile">Create my profile</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PawBid</strong><p data-i18n="footerText">Transparent pet-care offers, city by city.</p></div>
+    <nav aria-label="Footer">
+      <a href="#marketplace" data-i18n="navMarketplace">Marketplace</a>
+      <a href="#profiles" data-i18n="navProfiles">Profiles</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="docs/PRODUCT.md">Product spec</a>
+      <a href="docs/ARCHITECTURE.md">Architecture</a>
+    </nav>
+    <small><span data-i18n="footerDemo">Prototype data is clearly marked as demo.</span> © <span id="year"></span> PawBid</small>
+  </footer>
+
+  <dialog id="profileDialog" class="dialog">
+    <form method="dialog" class="dialog-shell" id="profileForm">
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="profileFormEyebrow">Create profile</p><h2 data-i18n="profileFormTitle">Tell PawBid who you are</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label><span data-i18n="profileType">Profile type</span><select name="type" id="profileType" required></select></label>
+        <label><span data-i18n="displayName">Display name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+        <label><span data-i18n="country">Country</span><select name="country" id="profileCountry" required></select></label>
+        <label><span data-i18n="city">City</span><input name="city" id="profileCity" list="cityOptions" required maxlength="80" autocomplete="address-level2"></label>
+        <label><span data-i18n="languagesSpoken">Languages spoken</span><input name="languages" maxlength="120" placeholder="English, Magyar, العربية"></label>
+        <label><span data-i18n="experienceYears">Experience, years</span><input name="experience" type="number" min="0" max="70" step="1"></label>
+        <label class="full"><span data-i18n="servicesOffered">Services needed or offered</span><input name="services" maxlength="180"></label>
+        <label class="full"><span data-i18n="about">About</span><textarea name="about" rows="4" maxlength="700"></textarea></label>
+      </div>
+      <p class="form-note" data-i18n="profileFormNote">This prototype saves the profile only in your browser. No password or payment data is collected.</p>
+      <div class="dialog-actions"><button class="button button-secondary" value="cancel" formnovalidate data-i18n="cancel">Cancel</button><button class="button button-primary" value="default" data-i18n="saveProfile">Save profile</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="requestDialog" class="dialog">
+    <form method="dialog" class="dialog-shell" id="requestForm">
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestFormEyebrow">New request</p><h2 data-i18n="requestFormTitle">What does your pet need?</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="full"><span data-i18n="requestTitle">Request title</span><input name="title" required maxlength="110"></label>
+        <label><span data-i18n="petName">Pet name</span><input name="petName" required maxlength="50"></label>
+        <label><span data-i18n="petType">Pet type</span><select name="petType" id="requestPetType" required></select></label>
+        <label><span data-i18n="service">Service</span><select name="service" id="requestService" required></select></label>
+        <label><span data-i18n="country">Country</span><select name="country" id="requestCountry" required></select></label>
+        <label><span data-i18n="city">City</span><input name="city" id="requestCity" list="cityOptions" required maxlength="80"></label>
+        <label><span data-i18n="district">District or area</span><input name="district" maxlength="80"></label>
+        <label><span data-i18n="preferredDate">Preferred date</span><input name="date" type="date"></label>
+        <label><span data-i18n="locationType">Location</span><select name="locationType" id="requestLocation"></select></label>
+        <label><span data-i18n="budgetMin">Budget from, Ft</span><input name="budgetMin" type="number" min="0" step="100" required></label>
+        <label><span data-i18n="budgetMax">Budget to, Ft</span><input name="budgetMax" type="number" min="0" step="100" required></label>
+        <label class="full"><span data-i18n="details">Details professionals should know</span><textarea name="details" rows="5" maxlength="1000" required></textarea></label>
+      </div>
+      <p class="form-note" data-i18n="requestFormNote">Do not post an emergency here. Contact an emergency veterinarian immediately for urgent symptoms.</p>
+      <div class="dialog-actions"><button class="button button-secondary" value="cancel" formnovalidate data-i18n="cancel">Cancel</button><button class="button button-primary" value="default" data-i18n="publishRequest">Publish request</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="dialog dialog-wide">
+    <div class="dialog-shell">
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestDetails">Request details</p><h2 id="detailTitle"></h2></div><button class="icon-button" id="closeDetail" aria-label="Close">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <datalist id="cityOptions"></datalist>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
