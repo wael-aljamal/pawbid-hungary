@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Frontend validation
+        run: |
+          node --check assets/app.js
+          node --check assets/config.js
+          node tests/validate.mjs
+      - name: API logic tests
+        run: npm --prefix server test
+      - name: Docker build validation
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+          JWT_SECRET: ci-only-secret-with-at-least-32-characters
+        run: docker compose build
