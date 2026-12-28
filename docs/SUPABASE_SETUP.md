@@ -1,6 +1,6 @@
 # Supabase setup for PawBid
 
-Hosted Supabase is optional. The portable own-server path in `SELF_HOSTING.md` is primary. A free Supabase project has been created for hosted mode: ref `iwozmbzwyeccmcjhwrxh`, region `eu-west-1`, URL `https://iwozmbzwyeccmcjhwrxh.supabase.co`. The public publishable client key is already in `assets/config.js`. SQL still must be run before real hosted use.
+Hosted Supabase is optional. The portable own-server path in `SELF_HOSTING.md` is primary. A free Supabase project has been created for hosted mode: ref `iwozmbzwyeccmcjhwrxh`, region `eu-west-1`, URL `https://iwozmbzwyeccmcjhwrxh.supabase.co`. The public publishable client key is already in `assets/config.js`. The one canonical `schema.sql` must be run before real hosted use.
 
 ## 1. Open the project
 
@@ -8,26 +8,54 @@ Hosted Supabase is optional. The portable own-server path in `SELF_HOSTING.md` i
 2. Keep the database password in a password manager. Never commit it.
 3. Confirm region `eu-west-1`.
 
-## 2. Create tables and security policies
+## 2. Create the database from one schema
 
 1. Open **SQL Editor**.
 2. Create a new query.
-3. Paste the complete contents of [`schema.sql`](schema.sql).
-4. Run it once.
-5. Confirm these tables exist: `countries`, `cities`, `profiles`, `pets`, `requests`, `offers`, `bookings`, `reviews`.
+3. Paste the complete contents of [`schema.sql`](schema.sql). This one file is the final state after 0001, 0002, 0003 and 0004.
+4. Run it once. Do not run any file in `docs/migrations/` or `supabase_data_api_grants.sql` on a fresh or reset test database.
+5. Confirm these tables exist: `countries`, `cities`, `profiles`, `pets`, `requests`, `offers`, `bookings`, `reviews`, `reports`, plus view `public_profiles`.
 6. Confirm Row Level Security is enabled on every table.
 
 The schema enforces the minimum profile in the database:
 
 - A request can be inserted only by an authenticated owner whose owner profile has `minimum_complete = true`.
 - An offer can be inserted only by an authenticated provider whose provider profile has `minimum_complete = true`.
-- Reviews can be inserted, updated and deleted only by their author.
+- Reviews require a completed booking, only booking participants can review, and each participant can review once.
+- Offers require cancellation and rescheduling terms of 10 to 300 characters.
+- Booking status changes go through RPCs: accept, confirm, complete, cancel, withdraw and care instructions.
+- PawBid takes no payment yet. Owner and provider agree payment directly and confirm the total before care starts.
 - Public visitors can read published profiles, open requests, submitted offers and published reviews.
 - Pets and bookings are private to their participants.
 
-## 2b. Apply patch 0003 (required)
-Patch 0004 adds one more file for the same SQL Editor: after `0003_state_machine_hosted.sql`, run [`migrations/0004_offer_terms_hosted.sql`](migrations/0004_offer_terms_hosted.sql). It makes cancellation and rescheduling terms required on offers (10 to 300 characters).
-After `schema.sql`, open a new query in **SQL Editor**, paste the complete contents of [`migrations/0003_state_machine_hosted.sql`](migrations/0003_state_machine_hosted.sql) and run it once. It adds the booking and review state machine, server-computed profile flags, the `public_profiles` view, column-level grants, the `reports` table and the booking RPCs. It replaces `supabase_data_api_grants.sql`. The frontend needs it for accept, confirm, complete, cancel, withdraw, care instructions and reviews.
+## Test reset from scratch
+
+This is a test project, so do not stack migration files on the hosted database. Reset the public PawBid objects, then run the one canonical schema.
+
+1. In **SQL Editor**, run this reset query once. It deletes PawBid marketplace data in `public`, but does not delete Supabase Auth users:
+
+```sql
+begin;
+drop view if exists public.public_profiles cascade;
+drop function if exists public.accept_offer(uuid, uuid) cascade;
+drop function if exists public.confirm_booking(uuid) cascade;
+drop function if exists public.complete_booking(uuid) cascade;
+drop function if exists public.cancel_booking(uuid) cascade;
+drop function if exists public.cancel_request(uuid) cascade;
+drop function if exists public.withdraw_offer(uuid) cascade;
+drop function if exists public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) cascade;
+drop function if exists public.save_care_instructions(uuid, text) cascade;
+drop function if exists public.my_profile() cascade;
+drop table if exists public.reports, public.reviews, public.bookings, public.offers,
+  public.requests, public.pets, public.profiles, public.cities, public.countries cascade;
+commit;
+```
+
+2. Open a new query, paste the complete contents of [`schema.sql`](schema.sql), and run it once.
+3. Do not run `docs/migrations/*` or `supabase_data_api_grants.sql` after it. Those are historical production-upgrade records only.
+4. Existing Auth users remain and must recreate their PawBid profiles. Delete test Auth users separately in the dashboard only if a completely clean account test is wanted.
+5. Confirm tables `countries`, `cities`, `profiles`, `pets`, `requests`, `offers`, `bookings`, `reviews`, `reports`, view `public_profiles`, and RLS enabled on every table.
+
 ## 3. Configure authentication
 
 In **Authentication** settings:

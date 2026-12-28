@@ -65,7 +65,8 @@ make test
 index.html                 Static frontend
 assets/                    CSS, JavaScript and public browser config
 server/                    Portable Node API and tests
-db/migrations/             Versioned standard PostgreSQL migrations
+db/schema.sql              One canonical fresh portable PostgreSQL schema
+db/migrations/             Historical production-upgrade migrations
 db/seeds.sql               Countries and Hungarian cities
 docs/                      Product, architecture, API and operations docs
 compose.yaml               Web, API and PostgreSQL for own server
@@ -77,7 +78,7 @@ scripts/                   Backup, restore and dev scripts
 
 ## Hosted option
 
-GitHub Pages plus Supabase is supported as an optional hosted mode. The current public Supabase URL and publishable client key are in `assets/config.js`. Run `docs/schema.sql` in Supabase before real use. Never add a service-role key or database password to this repository.
+GitHub Pages plus Supabase is supported as an optional hosted mode. The current public Supabase URL and publishable client key are in `assets/config.js`. Run the one canonical `docs/schema.sql` in Supabase before real use. Do not stack hosted migration files on a fresh or reset test database. Never add a service-role key or database password to this repository.
 
 Next production layers are email verification, password reset, provider verification, messaging, notifications, moderation, payments or deposits, and country-specific legal and veterinary rules.
 

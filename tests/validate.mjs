@@ -8,6 +8,7 @@ const js = fs.readFileSync(new URL("../assets/app.js", import.meta.url), "utf8")
 const config = fs.readFileSync(new URL("../assets/config.js", import.meta.url), "utf8");
 const schema = fs.readFileSync(new URL("../docs/schema.sql", import.meta.url), "utf8");
 const setup = fs.readFileSync(new URL("../docs/SUPABASE_SETUP.md", import.meta.url), "utf8");
+const portableSchema = fs.readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8");
 
 assert.match(html, /lang="en"/);
 assert.match(html, /id="languageSelect"/);
@@ -33,6 +34,17 @@ assert.match(schema, /minimum_complete = true/);
 assert.match(schema, /rating between 1 and 5/);
 assert.match(schema, /reviews_insert_own/);
 assert.match(setup, /Never put the service-role key/);
+for (const needle of ["public.reports","public_profiles","care_instructions","cancellation_terms text not null","reviews_one_per_booking_reviewer","function public.accept_offer","function public.submit_offer","function public.save_care_instructions","agree payment directly","grant select, insert on public.reports"]) {
+  assert.ok(schema.includes(needle), `hosted canonical schema includes ${needle}`);
+}
+assert.equal((schema.match(/create or replace function public\.submit_offer/g) || []).length, 1);
+assert.equal((schema.match(/create or replace function public\.pawbid_offers_guard/g) || []).length, 1);
+assert.match(setup, /Test reset from scratch/);
+assert.match(setup, /Do not run `docs\/migrations\/\*`/);
+for (const needle of ["create table if not exists users","create table if not exists sessions","create table if not exists reports","care_instructions","cancellation_terms text not null","reviews_one_per_booking_reviewer","agree payment directly","insert into countries"]) {
+  assert.ok(portableSchema.includes(needle), `portable canonical schema includes ${needle}`);
+}
+assert.doesNotMatch(portableSchema, /auth\.users|enable row level security/);
 
 function elementStub() {
   return {
@@ -136,7 +148,7 @@ assert.equal(validateReview({reviewerName:"Owner",providerName:"Dr Test",rating:
 assert.equal(averageRating([{rating:5},{rating:4},{rating:4}]), 4.3);
 assert.equal(averageRating([]), 0);
 
-for (const file of ["db/migrations/0001_initial.sql","db/migrations/0002_reviews_bookings.sql","db/seeds.sql","server/src/server.mjs","compose.yaml",".env.example","docs/SELF_HOSTING.md","docs/DATABASE.md","docs/API.md","docs/DEPLOYMENT.md","docs/BACKUP_RESTORE.md","docs/SECURITY.md"]) {
+for (const file of ["db/schema.sql","db/migrations/0001_initial.sql","db/migrations/0002_reviews_bookings.sql","db/migrations/0003_state_machine.sql","db/migrations/0004_offer_terms.sql","db/seeds.sql","server/src/server.mjs","compose.yaml",".env.example","docs/SELF_HOSTING.md","docs/DATABASE.md","docs/API.md","docs/DEPLOYMENT.md","docs/BACKUP_RESTORE.md","docs/SECURITY.md"]) {
   assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), `${file} must exist`);
 }
 const portableSql = fs.readFileSync(new URL("../db/migrations/0001_initial.sql", import.meta.url), "utf8");

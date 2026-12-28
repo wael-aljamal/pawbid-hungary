@@ -2,36 +2,33 @@
 
 The portable database is standard PostgreSQL. It does not require Supabase or any hosted vendor.
 
-## Structure
+## One fresh schema
+
+- `schema.sql`: canonical fresh-install schema, final state after 0001 to 0004, including countries, cities, users, sessions, profiles, pets, requests, offers, bookings, reviews, reports, guards and reference seeds.
+- For a fresh or reset test database, run `schema.sql` only. Do not stack the migration files.
+- Hosted Supabase equivalent: `../docs/schema.sql`, run alone after the reset sequence in `../docs/SUPABASE_SETUP.md`.
+
+## Historical migrations
 
 - `migrations/0001_initial.sql`: countries, cities, users, sessions, profiles, pets, requests and offers.
 - `migrations/0002_reviews_bookings.sql`: bookings and reviews.
-- `seeds.sql`: countries and Hungarian launch cities. Safe to run repeatedly.
+- `migrations/0003_state_machine.sql`: profile, request, offer, booking and review guards, reports and care instructions.
+- `migrations/0004_offer_terms.sql`: required cancellation terms trigger.
+- `seeds.sql`: countries and Hungarian launch cities. Also included in `schema.sql`.
 
-## Migration rules
+Migrations are for upgrading an existing production database. Never edit a migration after it has run on a real database. A new production change adds the next numbered migration and updates `schema.sql` in the same change.
 
-1. Never edit a migration after it has run on a real database.
-2. Add the next numbered file, for example `0003_messages.sql`.
-3. Keep migrations standard PostgreSQL where practical.
-4. Test every migration on a copy of production data before deployment.
-5. Back up before every production migration.
-
-The API migration runner creates `schema_migrations` and records each applied filename once.
+The API migration runner creates `schema_migrations` and records each applied filename once. It remains the production-upgrade path; a database created from `schema.sql` should not then run 0001 to 0004.
 
 ## Commands
 
-With Docker Compose:
+With Docker Compose, production-upgrade path:
 
 ```bash
 docker compose run --rm api npm run migrate
 docker compose run --rm api npm run seed
 ```
 
-With a local PostgreSQL connection string:
-
-```bash
-DATABASE_URL=postgres://pawbid:change-me@localhost:5432/pawbid npm --prefix server run migrate
-DATABASE_URL=postgres://pawbid:change-me@localhost:5432/pawbid npm --prefix server run seed
-```
+Fresh own-server database: run `db/schema.sql` once with `psql "$DATABASE_URL" -f db/schema.sql`, then start the API without applying 0001 to 0004.
 
 Do not commit a real `DATABASE_URL`, password or production dump.

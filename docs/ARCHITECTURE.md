@@ -18,7 +18,7 @@ The frontend selects a backend in this order:
 2. `supabaseUrl` plus publishable client key: optional hosted Supabase mode.
 3. Neither configured: clearly labelled demo and local browser fallback.
 
-Supabase is not the only path and must not become a dependency of the portable schema or API. Hosted SQL with `auth.users` and Row Level Security lives separately in `docs/schema.sql`. Portable migrations use standard PostgreSQL only.
+Supabase is not the only path and must not become a dependency of the portable schema or API. Hosted SQL with `auth.users` and Row Level Security lives separately in `docs/schema.sql`. Portable `db/schema.sql` uses standard PostgreSQL only. Migration files are historical production upgrades.
 
 ## Migration path
 
@@ -30,7 +30,8 @@ GitHub Pages plus hosted Supabase can launch quickly. Moving to Wael server late
 - `server/src/logic.mjs`: pure validation, profile gates, scrypt password hashing and JWT signing
 - `server/src/server.mjs`: HTTP API, authorization and database transactions
 - `server/src/db.mjs`: migration and seed runner
-- `db/migrations/`: append-only schema history
+- `db/schema.sql`: canonical fresh portable schema
+- `db/migrations/`: append-only production-upgrade history
 - `compose.yaml`: web, API, PostgreSQL volume and healthchecks
 
 ## Data principles

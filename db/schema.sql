@@ -1,0 +1,356 @@
+-- PawBid canonical portable PostgreSQL schema.
+-- ONE fresh-install schema for a new own-server database: final state after
+-- 0001 + 0002 + 0003 + 0004, plus reference seeds.
+-- Standard PostgreSQL only. No hosted vendor auth, RLS or vendor-specific SQL.
+-- Existing production databases use db/migrations/* in order instead; those files are
+-- historical upgrade records and must not be edited after production use.
+-- Includes countries, cities, users, sessions, profiles, pets, requests, offers, bookings,
+-- reviews and reports, with booking/review gates and required cancellation terms.
+-- PawBid takes no payment in this schema: owner and provider agree payment directly and
+-- confirm the accepted total before care starts.
+
+create extension if not exists pgcrypto;
+
+create table if not exists countries (
+  code char(2) primary key,
+  name_en text not null,
+  name_hu text,
+  name_ar text,
+  default_currency char(3) not null default 'HUF',
+  active boolean not null default false
+);
+
+create table if not exists cities (
+  id uuid primary key default gen_random_uuid(),
+  country_code char(2) not null references countries(code),
+  name text not null,
+  timezone text not null default 'Europe/Budapest',
+  active boolean not null default false,
+  unique (country_code, name)
+);
+
+create table if not exists users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (position('@' in email) > 1),
+  password_hash text not null,
+  email_verified_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  token_hash text not null unique,
+  expires_at timestamptz not null,
+  revoked_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists profiles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  profile_type text not null check (profile_type in ('owner','vet','trainer','groomer','breeder','sitter','walker')),
+  display_name text not null check (char_length(trim(display_name)) >= 2),
+  country_code char(2) not null references countries(code),
+  city_id uuid references cities(id),
+  city_name text not null check (char_length(trim(city_name)) >= 2),
+  languages text[] not null default '{}',
+  experience_years integer check (experience_years is null or experience_years between 0 and 70),
+  services text[] not null default '{}',
+  about text check (about is null or char_length(about) <= 2000),
+  pet_name text,
+  pet_type text check (pet_type is null or pet_type in ('dog','cat','rabbit','bird','small','other')),
+  pet_age_years numeric(5,1) check (pet_age_years is null or pet_age_years between 0 and 40),
+  pet_weight_kg numeric(6,1) check (pet_weight_kg is null or pet_weight_kg > 0),
+  pet_temperament text,
+  minimum_complete boolean not null default false,
+  verification_status text not null default 'unverified' check (verification_status in ('unverified','pending','verified','rejected')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (user_id, profile_type)
+);
+
+create table if not exists pets (
+  id uuid primary key default gen_random_uuid(),
+  owner_profile_id uuid not null references profiles(id) on delete cascade,
+  owner_user_id uuid not null references users(id) on delete cascade,
+  name text not null,
+  pet_type text not null check (pet_type in ('dog','cat','rabbit','bird','small','other')),
+  breed text,
+  age_years numeric(5,1) check (age_years is null or age_years between 0 and 40),
+  weight_kg numeric(6,1) check (weight_kg is null or weight_kg > 0),
+  temperament text,
+  medical_notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists requests (
+  id uuid primary key default gen_random_uuid(),
+  owner_profile_id uuid references profiles(id) on delete set null,
+  owner_user_id uuid not null references users(id) on delete cascade,
+  pet_id uuid references pets(id) on delete set null,
+  owner_name text not null,
+  pet_name text not null,
+  pet_type text not null check (pet_type in ('dog','cat','rabbit','bird','small','other')),
+  service text not null,
+  title text not null check (char_length(trim(title)) >= 3),
+  details text not null check (char_length(trim(details)) >= 10),
+  country_code char(2) not null references countries(code),
+  city_id uuid references cities(id),
+  city_name text not null,
+  district text,
+  location_type text not null check (location_type in ('home','provider','either','online')),
+  preferred_date date,
+  budget_min_ft bigint not null check (budget_min_ft >= 0),
+  budget_max_ft bigint not null check (budget_max_ft >= budget_min_ft),
+  currency char(3) not null default 'HUF',
+  status text not null default 'open' check (status in ('draft','open','accepted','scheduled','completed','cancelled','expired','disputed')),
+  accepted_offer_id uuid,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  expires_at timestamptz
+);
+
+create table if not exists offers (
+  id uuid primary key default gen_random_uuid(),
+  request_id uuid not null references requests(id) on delete cascade,
+  provider_profile_id uuid references profiles(id) on delete set null,
+  provider_user_id uuid not null references users(id) on delete cascade,
+  provider_name text not null,
+  profile_type text not null check (profile_type in ('vet','trainer','groomer','breeder','sitter','walker')),
+  experience_years integer check (experience_years is null or experience_years between 0 and 70),
+  base_ft bigint not null check (base_ft >= 0),
+  extras_ft bigint not null default 0 check (extras_ft >= 0),
+  medicine_ft bigint not null default 0 check (medicine_ft >= 0),
+  travel_ft bigint not null default 0 check (travel_ft >= 0),
+  total_ft bigint generated always as (base_ft + extras_ft + medicine_ft + travel_ft) stored,
+  currency char(3) not null default 'HUF',
+  available_text text,
+  available_at timestamptz,
+  included_text text not null check (char_length(trim(included_text)) >= 10),
+  excluded_text text,
+  medicine_or_material text,
+  cancellation_terms text not null check (char_length(btrim(cancellation_terms)) between 10 and 300),
+  status text not null default 'submitted' check (status in ('draft','submitted','accepted','declined','withdrawn','expired')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (request_id, provider_user_id)
+);
+
+alter table requests drop constraint if exists requests_accepted_offer_fk;
+alter table requests add constraint requests_accepted_offer_fk
+  foreign key (accepted_offer_id) references offers(id) on delete set null;
+
+create index if not exists sessions_user_idx on sessions(user_id, expires_at);
+create index if not exists profiles_user_idx on profiles(user_id);
+create index if not exists profiles_city_type_idx on profiles(country_code, city_name, profile_type);
+create index if not exists pets_owner_idx on pets(owner_user_id);
+create index if not exists requests_status_city_idx on requests(status, country_code, city_name, service);
+create index if not exists requests_owner_idx on requests(owner_user_id, created_at desc);
+create index if not exists offers_request_idx on offers(request_id, total_ft);
+create index if not exists offers_provider_idx on offers(provider_user_id, created_at desc);
+
+create table if not exists bookings (
+  id uuid primary key default gen_random_uuid(),
+  request_id uuid not null unique references requests(id) on delete cascade,
+  offer_id uuid not null unique references offers(id) on delete cascade,
+  owner_user_id uuid not null references users(id) on delete cascade,
+  provider_user_id uuid not null references users(id) on delete cascade,
+  status text not null default 'pending_confirmation' check (status in ('pending_confirmation','confirmed','in_progress','completed','cancelled_by_owner','cancelled_by_provider','no_show','disputed')),
+  scheduled_at timestamptz,
+  accepted_total_ft bigint not null check (accepted_total_ft >= 0),
+  currency char(3) not null default 'HUF',
+  care_instructions text check (care_instructions is null or char_length(care_instructions) <= 2000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  completed_at timestamptz
+);
+
+create table if not exists reviews (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references bookings(id) on delete cascade,
+  request_id uuid references requests(id) on delete set null,
+  reviewer_user_id uuid not null references users(id) on delete cascade,
+  reviewer_profile_id uuid references profiles(id) on delete set null,
+  reviewed_profile_id uuid references profiles(id) on delete set null,
+  reviewer_name text not null check (char_length(trim(reviewer_name)) >= 2),
+  provider_name text not null check (char_length(trim(provider_name)) >= 2),
+  context text,
+  rating integer not null check (rating between 1 and 5),
+  title text not null check (char_length(trim(title)) >= 3),
+  body text not null check (char_length(trim(body)) >= 20),
+  status text not null default 'published' check (status in ('published','hidden','reported')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+
+create table if not exists reports (
+  id uuid primary key default gen_random_uuid(),
+  reporter_user_id uuid not null references users(id) on delete cascade,
+  target_type text not null check (target_type in ('request','offer','review','profile')),
+  target_id uuid not null,
+  reason text not null check (char_length(btrim(reason)) between 5 and 1000),
+  status text not null default 'open' check (status in ('open','reviewing','actioned','dismissed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (reporter_user_id, target_type, target_id)
+);
+
+create index if not exists bookings_owner_idx on bookings(owner_user_id, created_at desc);
+create index if not exists bookings_provider_idx on bookings(provider_user_id, created_at desc);
+create index if not exists reviews_provider_idx on reviews(provider_name, created_at desc);
+create index if not exists reviews_reviewer_idx on reviews(reviewer_user_id, created_at desc);
+
+-- State-machine guards
+-- 1. Profiles: minimum_complete is always computed here, never trusted from input.
+create or replace function pawbid_profile_complete(p public.profiles) returns boolean
+language sql immutable as $$
+  select case when p.profile_type = 'owner' then
+    coalesce(char_length(btrim(p.display_name)), 0) >= 2
+    and char_length(btrim(p.city_name)) >= 2
+    and coalesce(char_length(btrim(array_to_string(p.languages, ','))), 0) >= 2
+    and coalesce(char_length(btrim(array_to_string(p.services, ','))), 0) >= 3
+    and coalesce(char_length(btrim(p.about)), 0) >= 30
+    and coalesce(char_length(btrim(p.pet_name)), 0) >= 1
+    and p.pet_type is not null
+    and p.pet_age_years is not null and p.pet_age_years >= 0
+    and p.pet_weight_kg is not null and p.pet_weight_kg > 0
+    and coalesce(char_length(btrim(p.pet_temperament)), 0) >= 3
+  else
+    coalesce(char_length(btrim(p.display_name)), 0) >= 2
+    and char_length(btrim(p.city_name)) >= 2
+    and coalesce(char_length(btrim(array_to_string(p.languages, ','))), 0) >= 2
+    and coalesce(char_length(btrim(array_to_string(p.services, ','))), 0) >= 3
+    and coalesce(char_length(btrim(p.about)), 0) >= 30
+    and p.experience_years is not null and p.experience_years >= 0
+  end;
+$$;
+
+create or replace function pawbid_profiles_guard() returns trigger language plpgsql as $$
+begin
+  if tg_op = 'INSERT' then
+    new.verification_status := 'unverified';
+  else
+    new.verification_status := old.verification_status;
+  end if;
+  new.minimum_complete := pawbid_profile_complete(new);
+  return new;
+end;
+$$;
+drop trigger if exists profiles_guard on profiles;
+create trigger profiles_guard before insert or update on profiles for each row execute function pawbid_profiles_guard();
+
+-- 2. Requests: new requests always start open with no accepted offer.
+create or replace function pawbid_requests_guard() returns trigger language plpgsql as $$
+begin
+  if tg_op = 'INSERT' then
+    new.status := 'open';
+    new.accepted_offer_id := null;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists requests_guard on requests;
+create trigger requests_guard before insert on requests for each row execute function pawbid_requests_guard();
+
+-- 3. Offers: new offers always start submitted.
+create or replace function pawbid_offers_guard() returns trigger language plpgsql as $$
+begin
+  if tg_op = 'INSERT' then
+    new.status := 'submitted';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists offers_guard on offers;
+create trigger offers_guard before insert on offers for each row execute function pawbid_offers_guard();
+
+-- 4. Bookings: only created by accepting an offer, always pending confirmation.
+create or replace function pawbid_bookings_guard() returns trigger language plpgsql as $$
+begin
+  if tg_op = 'INSERT' then
+    new.status := 'pending_confirmation';
+    new.completed_at := null;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists bookings_guard on bookings;
+create trigger bookings_guard before insert on bookings for each row execute function pawbid_bookings_guard();
+
+-- 5. Reviews: only the two parties of a completed booking, once each.
+create or replace function pawbid_reviews_guard() returns trigger language plpgsql as $$
+declare b public.bookings;
+begin
+  if new.booking_id is null then
+    raise exception 'A review needs a completed booking' using errcode = '23514';
+  end if;
+  select * into b from bookings where id = new.booking_id;
+  if not found then
+    raise exception 'Booking not found' using errcode = '23503';
+  end if;
+  if b.status <> 'completed' then
+    raise exception 'Reviews are only allowed after the booking is completed' using errcode = '23514';
+  end if;
+  if new.reviewer_user_id not in (b.owner_user_id, b.provider_user_id) then
+    raise exception 'Only booking participants can review' using errcode = '42501';
+  end if;
+  if tg_op = 'INSERT' then
+    new.request_id := b.request_id;
+    new.status := 'published';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists reviews_guard on reviews;
+create trigger reviews_guard before insert on reviews for each row execute function pawbid_reviews_guard();
+create unique index if not exists reviews_one_per_booking_reviewer on reviews(booking_id, reviewer_user_id);
+
+-- Required cancellation and rescheduling terms
+create or replace function pawbid_offer_terms_guard() returns trigger language plpgsql as $$
+begin
+  if tg_op = 'INSERT' or new.cancellation_terms is distinct from old.cancellation_terms then
+    if new.cancellation_terms is null or char_length(btrim(new.cancellation_terms)) < 10 or char_length(btrim(new.cancellation_terms)) > 300 then
+      raise exception 'Cancellation and rescheduling terms are required (10 to 300 characters)' using errcode = '23514';
+    end if;
+    new.cancellation_terms := btrim(new.cancellation_terms);
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists offers_terms_guard on offers;
+create trigger offers_terms_guard before insert or update on offers for each row execute function pawbid_offer_terms_guard();
+
+-- Reference seeds
+insert into countries (code,name_en,name_hu,name_ar,default_currency,active) values
+  ('HU','Hungary','Magyarország','المجر','HUF',true),
+  ('AT','Austria','Ausztria','النمسا','EUR',false),
+  ('DE','Germany','Németország','ألمانيا','EUR',false),
+  ('SK','Slovakia','Szlovákia','سلوفاكيا','EUR',false),
+  ('RO','Romania','Románia','رومانيا','RON',false),
+  ('RS','Serbia','Szerbia','صربيا','RSD',false),
+  ('HR','Croatia','Horvátország','كرواتيا','EUR',false),
+  ('UA','Ukraine','Ukrajna','أوكرانيا','UAH',false),
+  ('SY','Syria','Szíria','سوريا','SYP',false),
+  ('AE','United Arab Emirates','Egyesült Arab Emírségek','الإمارات','AED',false),
+  ('GB','United Kingdom','Egyesült Királyság','المملكة المتحدة','GBP',false),
+  ('US','United States','Egyesült Államok','الولايات المتحدة','USD',false)
+on conflict (code) do update set
+  name_en=excluded.name_en,name_hu=excluded.name_hu,name_ar=excluded.name_ar,
+  default_currency=excluded.default_currency,active=excluded.active;
+
+insert into cities (country_code,name,timezone,active) values
+  ('HU','Budapest','Europe/Budapest',true),('HU','Debrecen','Europe/Budapest',true),
+  ('HU','Szeged','Europe/Budapest',true),('HU','Miskolc','Europe/Budapest',true),
+  ('HU','Pécs','Europe/Budapest',true),('HU','Győr','Europe/Budapest',true),
+  ('HU','Nyíregyháza','Europe/Budapest',true),('HU','Kecskemét','Europe/Budapest',true),
+  ('HU','Székesfehérvár','Europe/Budapest',true),('HU','Szombathely','Europe/Budapest',true),
+  ('HU','Érd','Europe/Budapest',true),('HU','Szolnok','Europe/Budapest',true),
+  ('HU','Tatabánya','Europe/Budapest',true),('HU','Kaposvár','Europe/Budapest',true),
+  ('HU','Veszprém','Europe/Budapest',true),('HU','Békéscsaba','Europe/Budapest',true),
+  ('HU','Zalaegerszeg','Europe/Budapest',true),('HU','Sopron','Europe/Budapest',true),
+  ('HU','Eger','Europe/Budapest',true),('HU','Szentendre','Europe/Budapest',true)
+on conflict (country_code,name) do update set timezone=excluded.timezone,active=excluded.active;
