@@ -16,7 +16,7 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M20 29c-5 0-9-5-9-11s4-10 8-9 8 6 8 12-3 8-7 8Zm24 0c-4 0-7-3-7-8s3-11 8-12 8 3 8 9-4 11-9 11ZM32 31c8 0 17 8 17 16 0 6-5 9-11 8-4-1-8-1-12 0-6 1-11-2-11-8 0-8 9-16 17-16Z"/></svg></span>
       <span><strong>PawBid</strong><small data-i18n="brandTag">Hungary first, worldwide ready</small></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
+    <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="mainNav">
       <a href="#marketplace" data-i18n="navMarketplace">Marketplace</a>
       <a href="#profiles" data-i18n="navProfiles">Profiles</a>
       <a href="#how" data-i18n="navHow">How it works</a>
@@ -26,7 +26,7 @@
     <div class="header-actions">
       <label class="language-picker">
         <span class="sr-only" data-i18n="language">Language</span>
-        <select id="languageSelect" aria-label="Language">
+        <select id="languageSelect" aria-label="Language" data-i18n-aria="changeLanguage">
           <option value="en">English</option>
           <option value="hu">Magyar</option>
           <option value="ar">العربية</option>
@@ -34,7 +34,7 @@
       </label>
       <span class="auth-status" id="authStatus" aria-live="polite"></span>
       <button class="button button-secondary button-small" id="authButton" type="button" data-i18n="signIn">Sign in</button>
-      <button class="button button-primary button-small" data-open-profile data-i18n="join">Join free</button>
+      <button class="button button-primary button-small" data-open-signup data-i18n="join">Join free</button>
     </div>
   </header>
   <div class="backend-banner" id="backendBanner" role="status"></div>
@@ -110,7 +110,7 @@
         <div>
           <p class="eyebrow dark" data-i18n="marketEyebrow">Marketplace</p>
           <h2 data-i18n="marketTitle">Open pet-care requests</h2>
-          <p data-i18n="marketLead">Demo requests are labelled. Real requests, offers and reviews sync when Supabase is configured.</p>
+          <p data-i18n="marketLead">Real requests from signed-in owners. Labelled demo examples are separate below.</p>
         </div>
         <button class="button button-primary" data-open-request data-i18n="postRequest">Post a request</button>
       </div>
@@ -133,6 +133,11 @@
       <div class="empty-state" id="emptyState" hidden>
         <strong data-i18n="emptyTitle">No requests match these filters yet.</strong>
         <span data-i18n="emptyText">Try another city, or post the first request there.</span>
+      </div>
+      <div class="demo-examples">
+        <h3 data-i18n="demoExamplesTitle">Demo examples</h3>
+        <p data-i18n="demoExamplesLead">These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.</p>
+        <div class="request-grid" id="demoGrid"></div>
       </div>
     </section>
 
@@ -167,7 +172,7 @@
       <div class="section-heading">
         <p class="eyebrow dark" data-i18n="dashboardEyebrow">Your account data</p>
         <h2 data-i18n="dashboardTitle">My dashboard</h2>
-        <p data-i18n="dashboardLead">Your profile, requests, offers and reviews sync across devices when Supabase is configured. Demo mode stays on this device.</p>
+        <p data-i18n="dashboardLead">Signed-in data syncs across devices. Anything saved while signed out stays on this device until you sign in.</p>
       </div>
       <div class="dashboard-grid">
         <article class="dashboard-card"><h3 data-i18n="myProfile">My profile</h3><div id="dashboardProfile"></div></article>
@@ -183,13 +188,15 @@
         <div>
           <p class="eyebrow dark" data-i18n="reviewsEyebrow">From the community</p>
           <h2 data-i18n="reviewsTitle">Reviews from pet owners and providers</h2>
-          <p data-i18n="reviewsLead">Write a review after care. Demo reviews are labelled, real reviews sync to the database when Supabase is configured.</p>
+          <p data-i18n="reviewsLead">Real reviews come only from completed bookings. Labelled demo reviews are examples.</p>
         </div>
         <div class="rating-summary" id="ratingSummary" aria-live="polite"></div>
       </div>
       <div class="reviews-layout">
         <form class="review-form" id="reviewForm">
           <h3 data-i18n="writeReview">Write a review</h3>
+          <p class="form-note" id="reviewGateNote" hidden></p>
+          <button class="button button-secondary" type="button" id="reviewSignIn" data-open-signin hidden data-i18n="signIn">Sign in</button>
           <label><span data-i18n="yourName">Your name</span><input name="reviewerName" required maxlength="80" autocomplete="name"></label>
           <label><span data-i18n="providerName">Provider or business</span><input name="providerName" required maxlength="90"></label>
           <label><span data-i18n="reviewContext">Request or service context</span><input name="context" maxlength="120"></label>
@@ -224,20 +231,20 @@
 
   <footer class="site-footer">
     <div><strong>PawBid</strong><p data-i18n="footerText">Transparent pet-care offers, city by city.</p></div>
-    <nav aria-label="Footer">
+    <nav aria-label="Footer" data-i18n-aria="footerNav">
       <a href="#marketplace" data-i18n="navMarketplace">Marketplace</a>
       <a href="#profiles" data-i18n="navProfiles">Profiles</a>
       <a href="#how" data-i18n="navHow">How it works</a>
       <a href="#reviews" data-i18n="navReviews">Reviews</a>
-      <a href="docs/PRODUCT.md">Product spec</a>
-      <a href="docs/ARCHITECTURE.md">Architecture</a>
+      <a href="docs/PRODUCT.md" data-i18n="productSpec">Product spec</a>
+      <a href="docs/ARCHITECTURE.md" data-i18n="architecture">Architecture</a>
     </nav>
-    <small><span data-i18n="footerDemo">Prototype data is clearly marked as demo.</span> © <span id="year"></span> PawBid</small>
+    <small><span data-i18n="footerDemo">Demo examples are clearly labelled and kept separate from real listings.</span> © <span id="year"></span> PawBid</small>
   </footer>
 
   <dialog id="profileDialog" class="dialog">
     <form method="dialog" class="dialog-shell" id="profileForm">
-      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="profileFormEyebrow">Create profile</p><h2 data-i18n="profileFormTitle">Tell PawBid who you are</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="profileFormEyebrow">Create profile</p><h2 data-i18n="profileFormTitle">Tell PawBid who you are</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close" data-i18n-aria="close">×</button></div>
       <div class="profile-progress" aria-live="polite">
         <div class="progress-head"><strong data-i18n="minimumProfile">Minimum profile</strong><span id="profileProgressText">0%</span></div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="profileProgressBar"><span></span></div>
@@ -249,23 +256,23 @@
         <label><span data-i18n="country">Country</span><select name="country" id="profileCountry" required></select></label>
         <label><span data-i18n="city">City</span><input name="city" id="profileCity" list="cityOptions" required maxlength="80" autocomplete="address-level2"></label>
         <label><span data-i18n="languagesSpoken">Languages spoken</span><input name="languages" maxlength="120" placeholder="English, Magyar, العربية"></label>
-        <label><span data-i18n="experienceYears">Experience, years</span><input name="experience" type="number" min="0" max="70" step="1"></label>
+        <label class="provider-field"><span data-i18n="experienceYears">Experience, years</span><input name="experience" type="number" min="0" max="70" step="1"></label>
         <label class="full"><span data-i18n="servicesOffered">Services needed or offered</span><input name="services" maxlength="180"></label>
         <label class="full"><span data-i18n="about">About</span><textarea name="about" rows="4" maxlength="700"></textarea></label>
-        <label><span data-i18n="petName">Pet name</span><input name="petName" maxlength="50"></label>
-        <label><span data-i18n="petType">Pet type</span><select name="petType" id="profilePetType"></select></label>
-        <label><span data-i18n="petAge">Pet age, years</span><input name="petAge" type="number" min="0" max="40" step="0.1"></label>
-        <label><span data-i18n="petWeight">Pet weight, kg</span><input name="petWeight" type="number" min="0" max="200" step="0.1"></label>
-        <label class="full"><span data-i18n="petTemperament">Pet temperament</span><input name="petTemperament" maxlength="160"></label>
+        <label class="pet-field"><span data-i18n="petName">Pet name</span><input name="petName" maxlength="50"></label>
+        <label class="pet-field"><span data-i18n="petType">Pet type</span><select name="petType" id="profilePetType"></select></label>
+        <label class="pet-field"><span data-i18n="petAge">Pet age, years</span><input name="petAge" type="number" min="0" max="40" step="0.1"></label>
+        <label class="pet-field"><span data-i18n="petWeight">Pet weight, kg</span><input name="petWeight" type="number" min="0" max="200" step="0.1"></label>
+        <label class="full pet-field"><span data-i18n="petTemperament">Pet temperament</span><input name="petTemperament" maxlength="160"></label>
       </div>
-      <p class="form-note" data-i18n="profileFormNote">Complete the minimum profile before posting a request or sending an offer. Real profiles sync to Supabase when configured.</p>
+      <p class="form-note" data-i18n="profileFormNote">Complete the minimum profile before posting a request or sending an offer. Signed-in profiles sync to your account.</p>
       <div class="dialog-actions"><button class="button button-secondary" value="cancel" formnovalidate data-i18n="cancel">Cancel</button><button class="button button-primary" value="default" data-i18n="saveProfile">Save profile</button></div>
     </form>
   </dialog>
 
   <dialog id="requestDialog" class="dialog">
     <form method="dialog" class="dialog-shell" id="requestForm">
-      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestFormEyebrow">New request</p><h2 data-i18n="requestFormTitle">What does your pet need?</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestFormEyebrow">New request</p><h2 data-i18n="requestFormTitle">What does your pet need?</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close" data-i18n-aria="close">×</button></div>
       <div class="form-grid">
         <label class="full"><span data-i18n="requestTitle">Request title</span><input name="title" required maxlength="110"></label>
         <label><span data-i18n="petName">Pet name</span><input name="petName" required maxlength="50"></label>
@@ -287,24 +294,27 @@
 
   <dialog id="authDialog" class="dialog">
     <form class="dialog-shell" id="authForm">
-      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="authEyebrow">Real account</p><h2><span id="authTitleText" data-i18n="authTitle">Sign in to PawBid</span></h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="authEyebrow">Real account</p><h2><span id="authTitleText">Sign in to PawBid</span></h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="Close" data-i18n-aria="close">×</button></div>
       <div class="auth-tabs" role="tablist" aria-label="Account">
         <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signIn">Sign in</button>
         <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="createAccount">Create account</button>
       </div>
       <div class="form-grid">
+        <label class="full" id="signupNameField" hidden><span data-i18n="yourName">Your name</span><input name="name" maxlength="80" autocomplete="name"></label>
+        <label class="full" id="signupRoleField" hidden><span data-i18n="accountRole">I am joining as</span><select name="role" id="authRole"></select></label>
         <label class="full"><span data-i18n="email">Email</span><input name="email" type="email" required autocomplete="email"></label>
         <label class="full"><span data-i18n="password">Password</span><input name="password" type="password" required minlength="10" autocomplete="current-password"><small id="authPasswordHint" class="field-hint"></small></label>
       </div>
+      <label class="terms-field" id="signupTermsField" hidden><input type="checkbox" name="terms" id="authTerms"> <span data-i18n="termsAgree">I agree to use PawBid honestly, with real details and fair prices.</span></label>
       <div class="auth-links"><button type="button" class="auth-link" id="forgotPassword" data-i18n="forgotPassword">Forgot password?</button><button type="button" class="auth-link" id="resendConfirmation" data-i18n="resendConfirmation">Resend confirmation email</button></div>
-      <p class="form-note" id="authNote" data-i18n="authNote">Accounts are handled by Supabase Auth when the backend is configured. PawBid never stores your password.</p>
+      <p class="form-note" id="authNote" data-i18n="authNote">Your account keeps profiles, requests, offers and reviews synced. PawBid never stores your password in the browser.</p>
       <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancelAuth" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit" id="authSubmit" data-i18n="signIn">Sign in</button></div>
     </form>
   </dialog>
 
   <dialog id="detailDialog" class="dialog dialog-wide">
     <div class="dialog-shell">
-      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestDetails">Request details</p><h2 id="detailTitle"></h2></div><button class="icon-button" id="closeDetail" aria-label="Close">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="requestDetails">Request details</p><h2 id="detailTitle"></h2></div><button class="icon-button" id="closeDetail" aria-label="Close" data-i18n-aria="close">×</button></div>
       <div id="detailContent"></div>
     </div>
   </dialog>

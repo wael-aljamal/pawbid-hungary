@@ -69,22 +69,22 @@ const translations = {
     previewNote:"Every offer separates the base price, medicine or materials, extras and travel before you accept.",
     trust1Title:"Full price upfront",trust1Text:"Base, extras, medicine and travel are shown separately.",trust2Title:"Local by city",trust2Text:"Start in Hungary, expand city by city worldwide.",trust3Title:"Profiles with full detail",trust3Text:"Experience, service area and services offered stay visible.",trust4Title:"Owner chooses",trust4Text:"No auction pressure. Compare quality, not only price.",
     profilesEyebrow:"One account, the right profile",profilesTitle:"Who are you on PawBid?",profilesLead:"Choose a profile type, your country and city, then the services you need or offer. Hungary is the launch market, not a limit.",
-    marketEyebrow:"Live marketplace prototype",marketTitle:"Open pet-care requests",marketLead:"Demo requests show the complete flow. Your new requests and offers are saved in this browser until the production backend is connected.",
+    marketEyebrow:"Live marketplace",marketTitle:"Open pet-care requests",marketLead:"Real requests from signed-in owners. Labelled demo examples are separate below.",
     search:"Search",country:"Country",sort:"Sort",sortNewest:"Newest first",sortBudgetHigh:"Highest budget",sortBudgetLow:"Lowest budget",sortOffers:"Most offers",
-    emptyTitle:"No requests match these filters yet.",emptyText:"Try another city, or post the first request there.",
+    emptyTitle:"No real requests match these filters yet.",emptyText:"Try another city, or sign in and post the first real request there. Demo examples are below.",
     howEyebrow:"Simple, transparent, local",howTitle:"From request to booked care in four steps",
     step1Title:"Create profiles",step1Text:"Owner and pet, or a professional profile with city, services and experience.",step2Title:"Post the need",step2Text:"Service, pet details, location, timing, home or clinic, and a budget range.",step3Title:"Compare offers",step3Text:"Professionals send base price, extras, medicine, travel, timing, what is included and their cancellation terms.",step4Title:"Choose with confidence",step4Text:"Accept the best total offer, confirm details and care instructions together, then agree payment directly with the provider.",
     qualityEyebrow:"Built for quality",qualityTitle:"The cheapest offer should not hide the real cost.",qualityText:"PawBid makes every provider explain what is included, what is optional, which medicine or material they use, and how much travel costs. Owners compare the complete offer.",
     quality1:"Experience, services and service area shown on every profile",quality2:"Reviews only after a completed booking",quality3:"Clear cancellation and rescheduling terms",quality4:"Emergency cases directed to urgent veterinary care",
-    dashboardEyebrow:"Your local prototype data",dashboardTitle:"My dashboard",dashboardLead:"Profiles, requests and offers you create here stay on this device. Production accounts will sync securely across devices.",myProfile:"My profile",myRequests:"My requests",myOffers:"My offers",
+    dashboardEyebrow:"Your PawBid data",dashboardTitle:"My dashboard",dashboardLead:"Signed-in data syncs across devices. Anything saved while signed out stays on this device until you sign in.",myProfile:"My profile",myRequests:"My requests",myOffers:"My offers",
     ctaEyebrow:"Hungary launch",ctaTitle:"Help build the fairest pet-care marketplace in your city.",ctaText:"Start with Budapest, Debrecen, Szeged, Győr, Pécs and every Hungarian city. The same profile and city system can grow worldwide.",
-    footerText:"Transparent pet-care offers, city by city.",footerDemo:"Prototype data is clearly marked as demo.",
+    footerText:"Transparent pet-care offers, city by city.",footerDemo:"Demo examples are clearly labelled and kept separate from real listings.",
     profileFormEyebrow:"Create profile",profileFormTitle:"Tell PawBid who you are",profileType:"Profile type",displayName:"Display name",languagesSpoken:"Languages spoken",experienceYears:"Experience, years",servicesOffered:"Services needed or offered",about:"About",
-    profileFormNote:"This prototype saves the profile only in your browser. No password or payment data is collected.",cancel:"Cancel",saveProfile:"Save profile",
+    profileFormNote:"Complete the minimum profile before posting a request or sending an offer. Signed-in profiles sync to your account.",cancel:"Cancel",saveProfile:"Save profile",
     requestFormEyebrow:"New request",requestFormTitle:"What does your pet need?",requestTitle:"Request title",petName:"Pet name",petType:"Pet type",district:"District or area",preferredDate:"Preferred date",locationType:"Location",budgetMin:"Budget from, Ft",budgetMax:"Budget to, Ft",details:"Details professionals should know",
     requestFormNote:"Do not post an emergency here. Contact an emergency veterinarian immediately for urgent symptoms.",publishRequest:"Publish request",requestDetails:"Request details",
     allCities:"All cities",allServices:"All services",allPets:"All pets",allCountries:"All countries",budget:"Budget",offers:"offers",offer:"offer",viewOffers:"View offers",open:"Open",accepted:"Accepted",home:"Home",provider:"Provider",either:"Either",online:"Online",
-    results:"requests found",result:"request found",noProfile:"No profile yet. Create one to start.",noRequests:"No requests created yet.",noOffers:"No offers sent yet.",profileSaved:"Profile saved in this browser.",requestPublished:"Request published in the prototype.",offerSent:"Offer sent and saved.",offerAccepted:"Offer accepted. The request is now marked as accepted.",
+    results:"requests found",result:"request found",noProfile:"No profile yet. Create one to start.",noRequests:"No requests created yet.",noOffers:"No offers sent yet.",profileSaved:"Profile saved on this device.",requestPublished:"Request saved on this device.",offerSent:"Offer sent and saved.",offerAccepted:"Offer accepted. The request is now marked as accepted.",
     compareOffers:"Compare offers",noOffersYet:"No offers yet. Professionals in this city can send the first transparent offer.",sendOffer:"Send an offer",providerName:"Your name or business",basePrice:"Base price, Ft",extrasPrice:"Extras, Ft",medicinePrice:"Medicine or materials, Ft",travelPrice:"Travel, Ft",available:"Available date or time",offerNote:"What is included?",submitOffer:"Submit offer",
     yearsExperience:"years experience",included:"Included",optionalExtras:"Extras",medicineMaterials:"Medicine or materials",acceptOffer:"Accept this offer",acceptedOffer:"Accepted offer",demoRequest:"Demo request",yourRequest:"Your request",
     searchPlaceholder:"Vaccination, grooming, Budapest...",servicesPlaceholder:"Vaccination, home visits, puppy training",aboutPlaceholder:"Experience, approach, service area and anything owners should know.",
@@ -92,29 +92,29 @@ const translations = {
     invalidBudget:"The maximum budget must be equal to or higher than the minimum.",close:"Close"
   },
   hu:{
-    skip:"Ugrás a tartalomhoz",brandTag:"Először Magyarország, világszerte bővíthető",navMarketplace:"Piactér",navProfiles:"Profilok",navHow:"Így működik",navDashboard:"Irányítópultom",language:"Nyelv",join:"Ingyenes csatlakozás",
+    skip:"Ugrás a tartalomhoz",brandTag:"Először Magyarország, világszerte bővíthető",navMarketplace:"Piactér",navProfiles:"Profilok",navHow:"Így működik",navDashboard:"Irányítópultom",language:"Nyelv",join:"Csatlakozás",
     heroEyebrow:"Most indul Magyarországon",heroTitle:"Írd le, mire van szüksége a kedvencednek. Hasonlíts össze valódi ajánlatokat. Ismerd a teljes árat előre.",heroLead:"A gazdik állatprofilt és kérést hoznak létre. A városuk állatorvosai, kiképzői, kozmetikusai, tenyésztői és felügyelői átlátható árakkal, extrákkal és tapasztalattal versenyeznek.",
     city:"Város",service:"Szolgáltatás",pet:"Állat",searchOffers:"Kérések keresése",postRequest:"Kérés feladása",createProfile:"Profil létrehozása",statProfiles:"profiltípus",statLanguages:"nyelv",statHidden:"rejtett ármeglepetés",
     previewTitle:"Mokka éves oltása",previewHome:"Házhoz menés előnyben",demo:"Demó",previewVet:"Állatorvos · 9 év",previewClinic:"Mobil rendelő · 6 év",totalPrice:"teljes ár",base:"Alap",vaccine:"Oltóanyag",travel:"Kiszállás",
     previewNote:"Minden ajánlat külön mutatja az alapárat, a gyógyszert vagy anyagot, az extrákat és a kiszállást, mielőtt elfogadod.",
     trust1Title:"Teljes ár előre",trust1Text:"Az alap, az extrák, a gyógyszer és a kiszállás külön szerepel.",trust2Title:"Városonként helyi",trust2Text:"Magyarországon indul, városonként bővül világszerte.",trust3Title:"Részletes profilok",trust3Text:"A tapasztalat, a szolgáltatási terület és a kínált szolgáltatások láthatók.",trust4Title:"A gazdi dönt",trust4Text:"Nincs aukciós nyomás. A minőséget hasonlítsd össze, ne csak az árat.",
     profilesEyebrow:"Egy fiók, a megfelelő profil",profilesTitle:"Ki vagy a PawBiden?",profilesLead:"Válassz profiltípust, országot és várost, majd a szükséges vagy kínált szolgáltatásokat. Magyarország az induló piac, nem korlát.",
-    marketEyebrow:"Élő piactér-prototípus",marketTitle:"Nyitott állatgondozási kérések",marketLead:"A demókérések bemutatják a teljes folyamatot. Az új kéréseid és ajánlataid ebben a böngészőben mentődnek, amíg az éles háttérrendszer elkészül.",
+    marketEyebrow:"Élő piactér",marketTitle:"Nyitott állatgondozási kérések",marketLead:"Valódi kérések bejelentkezett gazdiktól. A jelölt demópéldák külön, lent találhatók.",
     search:"Keresés",country:"Ország",sort:"Rendezés",sortNewest:"Legújabb elöl",sortBudgetHigh:"Legnagyobb keret",sortBudgetLow:"Legkisebb keret",sortOffers:"Legtöbb ajánlat",
     emptyTitle:"Még nincs a szűrőknek megfelelő kérés.",emptyText:"Próbálj másik várost, vagy add fel ott az első kérést.",
     howEyebrow:"Egyszerű, átlátható, helyi",howTitle:"Kéréstől a lefoglalt gondozásig négy lépésben",
     step1Title:"Profilok létrehozása",step1Text:"Gazdi és állat, vagy szakmai profil várossal, szolgáltatásokkal és tapasztalattal.",step2Title:"Igény feladása",step2Text:"Szolgáltatás, állat adatai, hely, időpont, otthon vagy rendelő, és keret.",step3Title:"Ajánlatok összehasonlítása",step3Text:"A szakemberek alapárat, extrákat, gyógyszert, kiszállást, időpontot, a benne foglaltakat és a lemondási feltételeiket küldenek.",step4Title:"Magabiztos választás",step4Text:"Fogadd el a legjobb teljes ajánlatot, egyeztesd a részleteket és a gondozási utasításokat, majd a fizetésben közvetlenül a szolgáltatóval állapodj meg.",
     qualityEyebrow:"Minőségre építve",qualityTitle:"A legolcsóbb ajánlat ne rejtse el a valódi költséget.",qualityText:"A PawBid minden szolgáltatóval elmagyaráztatja, mi van benne, mi opcionális, milyen gyógyszert vagy anyagot használ, és mennyibe kerül a kiszállás. A gazdik a teljes ajánlatot hasonlítják össze.",
     quality1:"A tapasztalat, a szolgáltatások és a szolgáltatási terület minden profilban látható",quality2:"Értékelés csak teljesített foglalás után",quality3:"Világos lemondási és időpont-módosítási feltételek",quality4:"Sürgős esetek azonnali állatorvosi ellátáshoz irányítva",
-    dashboardEyebrow:"Helyi prototípusadataid",dashboardTitle:"Irányítópultom",dashboardLead:"Az itt létrehozott profilok, kérések és ajánlatok ezen az eszközön maradnak. Az éles fiókok biztonságosan szinkronizálnak majd.",myProfile:"Profilom",myRequests:"Kéréseim",myOffers:"Ajánlataim",
+    dashboardEyebrow:"PawBid adataid",dashboardTitle:"Irányítópultom",dashboardLead:"A bejelentkezett adatok eszközök között szinkronizálnak. A kijelentkezve mentett adatok ezen az eszközön maradnak, amíg be nem jelentkezel.",myProfile:"Profilom",myRequests:"Kéréseim",myOffers:"Ajánlataim",
     ctaEyebrow:"Magyarországi indulás",ctaTitle:"Segíts felépíteni a legigazságosabb állatgondozási piacteret a városodban.",ctaText:"Induljunk Budapesttel, Debrecennel, Szegeddel, Győrrel, Péccsel és minden magyar várossal. Ugyanez a profil- és városrendszer világszerte nőhet.",
-    footerText:"Átlátható állatgondozási ajánlatok, városonként.",footerDemo:"A prototípusadatok egyértelműen demóként vannak jelölve.",
+    footerText:"Átlátható állatgondozási ajánlatok, városonként.",footerDemo:"A demópéldák egyértelműen jelölve vannak, és külön állnak a valódi hirdetésektől.",
     profileFormEyebrow:"Profil létrehozása",profileFormTitle:"Mondd el, ki vagy",profileType:"Profiltípus",displayName:"Megjelenített név",languagesSpoken:"Beszélt nyelvek",experienceYears:"Tapasztalat, év",servicesOffered:"Szükséges vagy kínált szolgáltatások",about:"Bemutatkozás",
-    profileFormNote:"Ez a prototípus csak a böngésződben menti a profilt. Nem gyűjt jelszót vagy fizetési adatot.",cancel:"Mégse",saveProfile:"Profil mentése",
+    profileFormNote:"Kérés feladása vagy ajánlat küldése előtt töltsd ki a minimumprofilt. A bejelentkezett profil szinkronizál a fiókoddal.",cancel:"Mégse",saveProfile:"Profil mentése",
     requestFormEyebrow:"Új kérés",requestFormTitle:"Mire van szüksége a kedvencednek?",requestTitle:"Kérés címe",petName:"Állat neve",petType:"Állat típusa",district:"Kerület vagy környék",preferredDate:"Előnyben részesített dátum",locationType:"Helyszín",budgetMin:"Keret ettől, Ft",budgetMax:"Keret eddig, Ft",details:"Részletek a szakembereknek",
     requestFormNote:"Sürgős esetet ne ide írj. Sürgős tüneteknél azonnal fordulj ügyeletes állatorvoshoz.",publishRequest:"Kérés közzététele",requestDetails:"Kérés részletei",
     allCities:"Minden város",allServices:"Minden szolgáltatás",allPets:"Minden állat",allCountries:"Minden ország",budget:"Keret",offers:"ajánlat",offer:"ajánlat",viewOffers:"Ajánlatok megtekintése",open:"Nyitott",accepted:"Elfogadva",home:"Otthon",provider:"Szolgáltatónál",either:"Mindkettő",online:"Online",
-    results:"kérés található",result:"kérés található",noProfile:"Még nincs profilod. Hozz létre egyet a kezdéshez.",noRequests:"Még nem hoztál létre kérést.",noOffers:"Még nem küldtél ajánlatot.",profileSaved:"A profil mentve ebben a böngészőben.",requestPublished:"A kérés közzétéve a prototípusban.",offerSent:"Az ajánlat elküldve és mentve.",offerAccepted:"Ajánlat elfogadva. A kérés most elfogadottként szerepel.",
+    results:"kérés található",result:"kérés található",noProfile:"Még nincs profilod. Hozz létre egyet a kezdéshez.",noRequests:"Még nem hoztál létre kérést.",noOffers:"Még nem küldtél ajánlatot.",profileSaved:"A profil mentve ezen az eszközön.",requestPublished:"A kérés mentve ezen az eszközön.",offerSent:"Az ajánlat elküldve és mentve.",offerAccepted:"Ajánlat elfogadva. A kérés most elfogadottként szerepel.",
     compareOffers:"Ajánlatok összehasonlítása",noOffersYet:"Még nincs ajánlat. A város szakemberei elküldhetik az első átlátható ajánlatot.",sendOffer:"Ajánlat küldése",providerName:"Neved vagy vállalkozásod",basePrice:"Alapár, Ft",extrasPrice:"Extrák, Ft",medicinePrice:"Gyógyszer vagy anyag, Ft",travelPrice:"Kiszállás, Ft",available:"Elérhető dátum vagy idő",offerNote:"Mit tartalmaz?",submitOffer:"Ajánlat beküldése",
     yearsExperience:"év tapasztalat",included:"Tartalmazza",optionalExtras:"Extrák",medicineMaterials:"Gyógyszer vagy anyag",acceptOffer:"Ajánlat elfogadása",acceptedOffer:"Elfogadott ajánlat",demoRequest:"Demókérés",yourRequest:"Saját kérésed",
     searchPlaceholder:"Oltás, kozmetika, Budapest...",servicesPlaceholder:"Oltás, házhoz menés, kölyökképzés",aboutPlaceholder:"Tapasztalat, megközelítés, szolgáltatási terület és minden, amit a gazdiknak tudniuk kell.",
@@ -129,22 +129,22 @@ const translations = {
     previewNote:"يفصل كل عرض السعر الأساسي والدواء أو المواد والإضافات والتنقل قبل أن تقبل.",
     trust1Title:"السعر الكامل مقدما",trust1Text:"يظهر الأساسي والإضافات والدواء والتنقل بشكل منفصل.",trust2Title:"محلي حسب المدينة",trust2Text:"يبدأ في المجر ويتوسع مدينة بعد مدينة حول العالم.",trust3Title:"ملفات بتفاصيل كاملة",trust3Text:"تبقى الخبرة ومنطقة الخدمة والخدمات المقدمة ظاهرة.",trust4Title:"صاحب الحيوان يختار",trust4Text:"لا ضغط مزاد. قارن الجودة وليس السعر فقط.",
     profilesEyebrow:"حساب واحد، الملف الصحيح",profilesTitle:"من أنت على PawBid؟",profilesLead:"اختر نوع الملف والدولة والمدينة، ثم الخدمات التي تحتاجها أو تقدمها. المجر هي سوق الإطلاق وليست حدا.",
-    marketEyebrow:"نموذج سوق مباشر",marketTitle:"طلبات رعاية حيوانات مفتوحة",marketLead:"تظهر الطلبات التجريبية العملية كاملة. تحفظ طلباتك وعروضك الجديدة في هذا المتصفح حتى يتم ربط النظام الإنتاجي.",
+    marketEyebrow:"السوق المباشر",marketTitle:"طلبات رعاية حيوانات مفتوحة",marketLead:"طلبات حقيقية من أصحاب مسجلين. الأمثلة التجريبية الموسومة منفصلة في الأسفل.",
     search:"بحث",country:"الدولة",sort:"ترتيب",sortNewest:"الأحدث أولا",sortBudgetHigh:"أعلى ميزانية",sortBudgetLow:"أقل ميزانية",sortOffers:"أكثر العروض",
     emptyTitle:"لا توجد طلبات تطابق هذه المرشحات بعد.",emptyText:"جرب مدينة أخرى، أو انشر أول طلب هناك.",
     howEyebrow:"بسيط وشفاف ومحلي",howTitle:"من الطلب إلى الرعاية المحجوزة في أربع خطوات",
     step1Title:"أنشئ الملفات",step1Text:"صاحب الحيوان والحيوان، أو ملف مهني مع المدينة والخدمات والخبرة.",step2Title:"انشر الحاجة",step2Text:"الخدمة وتفاصيل الحيوان والموقع والوقت والمنزل أو العيادة ونطاق الميزانية.",step3Title:"قارن العروض",step3Text:"يرسل المهنيون السعر الأساسي والإضافات والدواء والتنقل والوقت وما يشمله العرض وشروط الإلغاء.",step4Title:"اختر بثقة",step4Text:"اقبل أفضل عرض كامل، وأكد التفاصيل وتعليمات الرعاية معا، ثم اتفق على الدفع مباشرة مع مقدم الخدمة.",
     qualityEyebrow:"مبني للجودة",qualityTitle:"يجب ألا يخفي أرخص عرض التكلفة الحقيقية.",qualityText:"يجعل PawBid كل مقدم خدمة يشرح ما هو مشمول وما هو اختياري والدواء أو المادة المستخدمة وتكلفة التنقل. يقارن أصحاب الحيوانات العرض الكامل.",
     quality1:"الخبرة والخدمات ومنطقة الخدمة ظاهرة في كل ملف",quality2:"تقييمات فقط بعد حجز مكتمل",quality3:"شروط إلغاء وتغيير موعد واضحة",quality4:"توجيه الحالات الطارئة إلى رعاية بيطرية عاجلة",
-    dashboardEyebrow:"بيانات النموذج المحلية",dashboardTitle:"لوحتي",dashboardLead:"تبقى الملفات والطلبات والعروض التي تنشئها هنا على هذا الجهاز. ستتزامن الحسابات الإنتاجية بأمان بين الأجهزة.",myProfile:"ملفي",myRequests:"طلباتي",myOffers:"عروضي",
+    dashboardEyebrow:"بياناتك على PawBid",dashboardTitle:"لوحتي",dashboardLead:"تتزامن بيانات المسجلين بين الأجهزة. أي شيء يحفظ أثناء تسجيل الخروج يبقى على هذا الجهاز حتى تسجل الدخول.",myProfile:"ملفي",myRequests:"طلباتي",myOffers:"عروضي",
     ctaEyebrow:"إطلاق المجر",ctaTitle:"ساعد في بناء أعدل سوق لرعاية الحيوانات في مدينتك.",ctaText:"ابدأ ببودابست وديبريتسن وسيغيد وغيور وبيتش وكل مدينة مجرية. يمكن لنظام الملفات والمدن نفسه أن ينمو حول العالم.",
-    footerText:"عروض رعاية حيوانات شفافة، مدينة بعد مدينة.",footerDemo:"بيانات النموذج موسومة بوضوح كتجريبية.",
+    footerText:"عروض رعاية حيوانات شفافة، مدينة بعد مدينة.",footerDemo:"الأمثلة التجريبية موسومة بوضوح ومنفصلة عن القوائم الحقيقية.",
     profileFormEyebrow:"إنشاء ملف",profileFormTitle:"أخبر PawBid من أنت",profileType:"نوع الملف",displayName:"اسم العرض",languagesSpoken:"اللغات المتحدثة",experienceYears:"الخبرة، سنوات",servicesOffered:"الخدمات المطلوبة أو المقدمة",about:"نبذة",
-    profileFormNote:"يحفظ هذا النموذج الملف في متصفحك فقط. لا يجمع كلمة مرور أو بيانات دفع.",cancel:"إلغاء",saveProfile:"احفظ الملف",
+    profileFormNote:"أكمل الحد الأدنى للملف قبل نشر طلب أو إرسال عرض. تتزامن ملفات المسجلين مع حسابك.",cancel:"إلغاء",saveProfile:"احفظ الملف",
     requestFormEyebrow:"طلب جديد",requestFormTitle:"ما الذي يحتاجه حيوانك الأليف؟",requestTitle:"عنوان الطلب",petName:"اسم الحيوان",petType:"نوع الحيوان",district:"الحي أو المنطقة",preferredDate:"التاريخ المفضل",locationType:"الموقع",budgetMin:"الميزانية من، فورنت",budgetMax:"الميزانية إلى، فورنت",details:"تفاصيل يجب أن يعرفها المهنيون",
     requestFormNote:"لا تنشر حالة طارئة هنا. اتصل بطبيب بيطري طارئ فورا للأعراض العاجلة.",publishRequest:"انشر الطلب",requestDetails:"تفاصيل الطلب",
     allCities:"كل المدن",allServices:"كل الخدمات",allPets:"كل الحيوانات",allCountries:"كل الدول",budget:"الميزانية",offers:"عروض",offer:"عرض",viewOffers:"عرض العروض",open:"مفتوح",accepted:"مقبول",home:"المنزل",provider:"عند مقدم الخدمة",either:"كلاهما",online:"عبر الإنترنت",
-    results:"طلبات موجودة",result:"طلب موجود",noProfile:"لا يوجد ملف بعد. أنشئ واحدا للبدء.",noRequests:"لم تنشئ طلبات بعد.",noOffers:"لم ترسل عروضا بعد.",profileSaved:"تم حفظ الملف في هذا المتصفح.",requestPublished:"تم نشر الطلب في النموذج.",offerSent:"تم إرسال العرض وحفظه.",offerAccepted:"تم قبول العرض. الطلب موسوم الآن كمقبول.",
+    results:"طلبات موجودة",result:"طلب موجود",noProfile:"لا يوجد ملف بعد. أنشئ واحدا للبدء.",noRequests:"لم تنشئ طلبات بعد.",noOffers:"لم ترسل عروضا بعد.",profileSaved:"تم حفظ الملف على هذا الجهاز.",requestPublished:"تم حفظ الطلب على هذا الجهاز.",offerSent:"تم إرسال العرض وحفظه.",offerAccepted:"تم قبول العرض. الطلب موسوم الآن كمقبول.",
     compareOffers:"قارن العروض",noOffersYet:"لا عروض بعد. يمكن لمهنيي هذه المدينة إرسال أول عرض شفاف.",sendOffer:"أرسل عرضا",providerName:"اسمك أو نشاطك",basePrice:"السعر الأساسي، فورنت",extrasPrice:"الإضافات، فورنت",medicinePrice:"الدواء أو المواد، فورنت",travelPrice:"التنقل، فورنت",available:"التاريخ أو الوقت المتاح",offerNote:"ما الذي يشمله؟",submitOffer:"أرسل العرض",
     yearsExperience:"سنوات خبرة",included:"مشمول",optionalExtras:"إضافات",medicineMaterials:"دواء أو مواد",acceptOffer:"اقبل هذا العرض",acceptedOffer:"العرض المقبول",demoRequest:"طلب تجريبي",yourRequest:"طلبك",
     searchPlaceholder:"لقاح، تصفيف، بودابست...",servicesPlaceholder:"لقاح، زيارات منزلية، تدريب جراء",aboutPlaceholder:"الخبرة والأسلوب ومنطقة الخدمة وكل ما يجب أن يعرفه أصحاب الحيوانات.",
@@ -204,7 +204,7 @@ const demoRequests = [
 const extraTranslations = {
   en:{
     navReviews:"Reviews",signIn:"Sign in",signOut:"Sign out",createAccount:"Create account",email:"Email",password:"Password",authEyebrow:"Real account",authTitle:"Sign in to PawBid",
-    authNote:"Accounts use the configured PawBid API or hosted Supabase Auth. PawBid never stores your password in the browser.",
+    authNote:"Your account keeps profiles, requests, offers and reviews synced. PawBid never stores your password in the browser.",
     backendLive:"Real backend connected. Accounts, profiles, requests, offers and reviews sync to the database.",
     backendDemo:"Demo mode: no backend is configured, so data stays in this browser and demo content is labelled.",
     backendError:"Backend connection needs attention. Demo and local data remain available.",
@@ -212,44 +212,44 @@ const extraTranslations = {
     minimumProfile:"Minimum profile",profileComplete:"Minimum profile complete",profileIncomplete:"Complete your minimum profile first.",providerProfileIncomplete:"Complete your provider minimum profile before sending an offer.",
     checkType:"Correct profile type",checkName:"Display name",checkCountry:"Country",checkCity:"City",checkLanguages:"Languages",checkServices:"Services",checkAbout:"About, at least 30 characters",checkExperience:"Experience years",checkPetName:"Pet name",checkPetType:"Pet type",checkPetAge:"Pet age",checkPetWeight:"Pet weight",checkTemperament:"Pet temperament",
     petAge:"Pet age, years",petWeight:"Pet weight, kg",petTemperament:"Pet temperament",
-    reviewsEyebrow:"From the community",reviewsTitle:"Reviews from pet owners and providers",reviewsLead:"Write a review after care. Demo reviews are labelled, real reviews sync to the database when a backend is configured.",
+    reviewsEyebrow:"From the community",reviewsTitle:"Reviews from pet owners and providers",reviewsLead:"Real reviews come only from completed bookings. Labelled demo reviews are examples.",
     writeReview:"Write a review",yourName:"Your name",providerName:"Provider or business",reviewContext:"Request or service context",rating:"Rating",reviewTitle:"Review title",reviewBody:"Your review",publishReview:"Publish review",
     reviewNote:"Be specific and fair. Mention price clarity, timing, communication and how your pet was treated.",noReviewsTitle:"No reviews yet.",noReviewsText:"The first honest review helps the whole city choose better.",
     reviewPublished:"Review published.",reviewInvalid:"Add your name, provider, a 1 to 5 rating, a title and at least 20 characters of review text.",averageRating:"average rating",reviewsCount:"reviews",myReviews:"My reviews",noMyReviews:"No reviews written yet.",
     heroChipCity:"Budapest to Debrecen, city by city",heroChipReview:"Reviews only after completed care",realRequest:"Real request",localRequest:"Local demo request",synced:"Synced",profileSynced:"Profile saved and synced.",requestSynced:"Request published and synced.",offerSynced:"Offer sent and synced."
-    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider"
+    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider",signupTitle:"Create your PawBid account",accountRole:"I am joining as",termsAgree:"I agree to use PawBid honestly, with real details and fair prices.",termsRequired:"Please agree to use PawBid honestly first.",demoExamplesTitle:"Demo examples",demoExamplesLead:"These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.",reviewGate:"Reviews open only after a completed booking, from that booking. Sign in to see your bookings.",productSpec:"Product spec",architecture:"Architecture",mainNav:"Main navigation",footerNav:"Footer",changeLanguage:"Change language"
   },
   hu:{
     navReviews:"Értékelések",signIn:"Bejelentkezés",signOut:"Kijelentkezés",createAccount:"Fiók létrehozása",email:"Email",password:"Jelszó",authEyebrow:"Valódi fiók",authTitle:"Bejelentkezés a PawBidbe",
-    authNote:"A fiókokat a Supabase Auth kezeli, ha a háttérrendszer be van állítva. A PawBid soha nem tárolja a jelszavadat.",
-    backendLive:"Valódi háttérrendszer csatlakoztatva. A fiókok, profilok, kérések, ajánlatok és értékelések szinkronizálnak a Supabase-be.",
-    backendDemo:"Demó mód: a Supabase még nincs beállítva, ezért az adatok ebben a böngészőben maradnak, a demótartalom jelölve van.",
+    authNote:"A fiókod szinkronban tartja a profilokat, kéréseket, ajánlatokat és értékeléseket. A PawBid sosem tárolja a jelszavadat a böngészőben.",
+    backendLive:"Valódi háttérrendszer csatlakoztatva. A fiókok, profilok, kérések, ajánlatok és értékelések szinkronizálnak az adatbázisba.",
+    backendDemo:"Demó mód: nincs háttérrendszer beállítva, ezért az adatok ebben a böngészőben maradnak, a demótartalom jelölve van.",
     backendError:"A háttérrendszer kapcsolatát ellenőrizni kell. A demó és helyi adatok elérhetők maradnak.",
     signedInAs:"Bejelentkezve",guestMode:"Vendég demó",authRequired:"Először hozz létre valódi fiókot vagy jelentkezz be.",authWelcome:"Üdvözlünk. A fiókod kész.",authCheckEmail:"Fiók létrehozva. Erősítsd meg emailben, majd jelentkezz be.",authSignedOut:"Kijelentkezve.",authFailed:"A fiókművelet nem sikerült. Ellenőrizd az adatokat, és próbáld újra.",
     minimumProfile:"Minimumprofil",profileComplete:"A minimumprofil kész",profileIncomplete:"Először töltsd ki a minimumprofilodat.",providerProfileIncomplete:"Ajánlat küldése előtt töltsd ki a szolgáltatói minimumprofilodat.",
     checkType:"Megfelelő profiltípus",checkName:"Megjelenített név",checkCountry:"Ország",checkCity:"Város",checkLanguages:"Nyelvek",checkServices:"Szolgáltatások",checkAbout:"Bemutatkozás, legalább 30 karakter",checkExperience:"Tapasztalati évek",checkPetName:"Állat neve",checkPetType:"Állat típusa",checkPetAge:"Állat életkora",checkPetWeight:"Állat súlya",checkTemperament:"Állat vérmérséklete",
     petAge:"Állat életkora, év",petWeight:"Állat súlya, kg",petTemperament:"Állat vérmérséklete",
-    reviewsEyebrow:"A közösségtől",reviewsTitle:"Gazdik és szolgáltatók értékelései",reviewsLead:"Írj értékelést a gondozás után. A demóértékelések jelölve vannak, a valódi értékelések szinkronizálnak az adatbázisba, ha a Supabase be van állítva.",
+    reviewsEyebrow:"A közösségtől",reviewsTitle:"Gazdik és szolgáltatók értékelései",reviewsLead:"Valódi értékelés csak befejezett foglalásból származik. A jelölt demóértékelések példák.",
     writeReview:"Értékelés írása",yourName:"Neved",providerName:"Szolgáltató vagy vállalkozás",reviewContext:"Kérés vagy szolgáltatás",rating:"Értékelés",reviewTitle:"Értékelés címe",reviewBody:"Értékelésed",publishReview:"Értékelés közzététele",
     reviewNote:"Légy konkrét és igazságos. Írj az ár átláthatóságáról, időzítésről, kommunikációról és arról, hogyan bántak a kedvenceddel.",noReviewsTitle:"Még nincs értékelés.",noReviewsText:"Az első őszinte értékelés segít az egész városnak jobban választani.",
     reviewPublished:"Értékelés közzétéve.",reviewInvalid:"Add meg a neved, a szolgáltatót, 1 és 5 közötti értékelést, címet és legalább 20 karakteres szöveget.",averageRating:"átlagos értékelés",reviewsCount:"értékelés",myReviews:"Értékeléseim",noMyReviews:"Még nem írtál értékelést.",
-    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg"
+    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg",signupTitle:"PawBid fiók létrehozása",accountRole:"Így csatlakozom",termsAgree:"Vállalom, hogy a PawBidet őszintén, valódi adatokkal és tisztességes árakkal használom.",termsRequired:"Először vállald az őszinte használatot.",demoExamplesTitle:"Demópéldák",demoExamplesLead:"Ezek a jelölt példák mutatják, hogyan néznek ki a kérések és a versengő ajánlatok. Nem valódi hirdetések, és sosem keverednek a fenti piactérrel.",reviewGate:"Értékelés csak befejezett foglalás után, abból a foglalásból nyílik. Jelentkezz be a foglalásaidhoz.",productSpec:"Termékleírás",architecture:"Architektúra",mainNav:"Fő navigáció",footerNav:"Lábléc",changeLanguage:"Nyelv váltása"
   },
   ar:{
     navReviews:"التقييمات",signIn:"تسجيل الدخول",signOut:"تسجيل الخروج",createAccount:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",authEyebrow:"حساب حقيقي",authTitle:"تسجيل الدخول إلى PawBid",
-    authNote:"تدار الحسابات بواسطة Supabase Auth عند إعداد الخلفية. لا يخزن PawBid كلمة مرورك أبدا.",
-    backendLive:"الخلفية الحقيقية متصلة. تتزامن الحسابات والملفات والطلبات والعروض والتقييمات مع Supabase.",
-    backendDemo:"وضع تجريبي: لم يتم إعداد Supabase بعد، لذا تبقى البيانات في هذا المتصفح والمحتوى التجريبي موسوم.",
+    authNote:"يبقي حسابك الملفات والطلبات والعروض والتقييمات متزامنة. لا يخزن PawBid كلمة مرورك في المتصفح أبدا.",
+    backendLive:"الخلفية الحقيقية متصلة. تتزامن الحسابات والملفات والطلبات والعروض والتقييمات مع قاعدة البيانات.",
+    backendDemo:"وضع تجريبي: لا خلفية معدة، لذا تبقى البيانات في هذا المتصفح والمحتوى التجريبي موسوم.",
     backendError:"يحتاج اتصال الخلفية إلى انتباه. تبقى البيانات التجريبية والمحلية متاحة.",
     signedInAs:"مسجل الدخول",guestMode:"تجريبي كضيف",authRequired:"أنشئ حسابا حقيقيا أو سجل الدخول أولا.",authWelcome:"مرحبا. حسابك جاهز.",authCheckEmail:"تم إنشاء الحساب. تحقق من بريدك للتأكيد ثم سجل الدخول.",authSignedOut:"تم تسجيل الخروج.",authFailed:"فشل إجراء الحساب. تحقق من التفاصيل وحاول مجددا.",
     minimumProfile:"الحد الأدنى للملف",profileComplete:"اكتمل الحد الأدنى للملف",profileIncomplete:"أكمل الحد الأدنى لملفك أولا.",providerProfileIncomplete:"أكمل الحد الأدنى لملف مقدم الخدمة قبل إرسال عرض.",
     checkType:"نوع ملف صحيح",checkName:"اسم العرض",checkCountry:"الدولة",checkCity:"المدينة",checkLanguages:"اللغات",checkServices:"الخدمات",checkAbout:"نبذة لا تقل عن 30 حرفا",checkExperience:"سنوات الخبرة",checkPetName:"اسم الحيوان",checkPetType:"نوع الحيوان",checkPetAge:"عمر الحيوان",checkPetWeight:"وزن الحيوان",checkTemperament:"مزاج الحيوان",
     petAge:"عمر الحيوان، سنوات",petWeight:"وزن الحيوان، كغ",petTemperament:"مزاج الحيوان",
-    reviewsEyebrow:"من المجتمع",reviewsTitle:"تقييمات من أصحاب الحيوانات ومقدمي الخدمة",reviewsLead:"اكتب تقييما بعد الرعاية. التقييمات التجريبية موسومة، والتقييمات الحقيقية تتزامن مع قاعدة البيانات عند إعداد Supabase.",
+    reviewsEyebrow:"من المجتمع",reviewsTitle:"تقييمات من أصحاب الحيوانات ومقدمي الخدمة",reviewsLead:"التقييمات الحقيقية تأتي فقط من حجوزات مكتملة. التقييمات التجريبية الموسومة أمثلة.",
     writeReview:"اكتب تقييما",yourName:"اسمك",providerName:"مقدم الخدمة أو النشاط",reviewContext:"سياق الطلب أو الخدمة",rating:"التقييم",reviewTitle:"عنوان التقييم",reviewBody:"تقييمك",publishReview:"انشر التقييم",
     reviewNote:"كن محددا وعادلا. اذكر وضوح السعر والتوقيت والتواصل وكيف عومل حيوانك.",noReviewsTitle:"لا تقييمات بعد.",noReviewsText:"أول تقييم صادق يساعد المدينة كلها على الاختيار بشكل أفضل.",
     reviewPublished:"تم نشر التقييم.",reviewInvalid:"أضف اسمك ومقدم الخدمة وتقييما من 1 إلى 5 وعنوانا ونصا لا يقل عن 20 حرفا.",averageRating:"متوسط التقييم",reviewsCount:"تقييمات",myReviews:"تقييماتي",noMyReviews:"لم تكتب تقييمات بعد.",
-    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة"
+    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة",signupTitle:"أنشئ حسابك على PawBid",accountRole:"أنضم بصفتي",termsAgree:"أوافق على استخدام PawBid بصدق، بتفاصيل حقيقية وأسعار عادلة.",termsRequired:"يرجى الموافقة أولا على الاستخدام الصادق.",demoExamplesTitle:"أمثلة تجريبية",demoExamplesLead:"تظهر هذه الأمثلة الموسومة شكل الطلبات والعروض المتنافسة. ليست قوائم حقيقية ولا تختلط أبدا بالسوق في الأعلى.",reviewGate:"يفتح التقييم فقط بعد حجز مكتمل، من ذلك الحجز. سجل الدخول لرؤية حجوزاتك.",productSpec:"مواصفات المنتج",architecture:"المعمارية",mainNav:"التنقل الرئيسي",footerNav:"التذييل",changeLanguage:"تغيير اللغة"
   }
 };
 Object.keys(extraTranslations).forEach(code => Object.assign(translations[code], extraTranslations[code]));
@@ -327,10 +327,12 @@ function loadState() {
       requests: Array.isArray(parsed.requests) ? parsed.requests : [],
       offers: Array.isArray(parsed.offers) ? parsed.offers : [],
       reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+      pets: Array.isArray(parsed.pets) ? parsed.pets : [],
+      declinedOffers: Array.isArray(parsed.declinedOffers) ? parsed.declinedOffers : [],
       accepted: parsed.accepted || {}
     };
   } catch {
-    return {profile:null,requests:[],offers:[],reviews:[],accepted:{}};
+    return {profile:null,requests:[],offers:[],reviews:[],pets:[],declinedOffers:[],accepted:{}};
   }
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -362,14 +364,14 @@ function demoMode() { return backendMode(window.PAWBID_CONFIG) === "demo"; }
 function currentUserId() { return authSession?.user?.id || null; }
 function allRequests() {
   const userOffersByRequest = {};
-  [...remoteOffers, ...(demoMode() ? state.offers : [])].forEach(offer => {
+  [...remoteOffers, ...state.offers].forEach(offer => {
     if (!userOffersByRequest[offer.requestId]) userOffersByRequest[offer.requestId] = [];
     userOffersByRequest[offer.requestId].push(offer);
   });
-  const local = demoMode() ? [...state.requests, ...demoRequests] : [];
+  const local = [...state.requests, ...demoRequests];
   const localMapped = local.map(request => ({
     ...request,
-    offers:[...(request.offers || []), ...(userOffersByRequest[request.id] || [])],
+    offers:[...(request.offers || []), ...(userOffersByRequest[request.id] || [])].filter(offer => !state.declinedOffers.includes(offer.id)),
     status: state.accepted[request.id] ? "accepted" : request.status,
     acceptedOfferId: state.accepted[request.id] || request.acceptedOfferId || null
   }));
@@ -421,6 +423,8 @@ function populateControls() {
   setOptions(document.querySelector("#requestCountry"), countryOptions);
   setOptions(document.querySelector("#requestLocation"), locationOptions);
   setOptions(document.querySelector("#profilePetType"), petOptions);
+  const authRole = document.querySelector("#authRole");
+  if (authRole) setOptions(authRole, profileOptions);
   document.querySelector("#profileCountry").value = state.profile?.country || "HU";
   document.querySelector("#requestCountry").value = "HU";
   document.querySelector("#cityOptions").innerHTML = cityOptions.map(city => `<option value="${escapeHtml(city)}"></option>`).join("");
@@ -439,9 +443,13 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(element => {
     element.textContent = t(element.dataset.i18n);
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+    element.setAttribute("aria-label", t(element.dataset.i18nAria));
+  });
   populateControls();
   renderProfiles();
   renderRequests();
+  renderDemoRequests();
   renderReviews();
   renderDashboard();
   renderAuthState();
@@ -456,7 +464,10 @@ function renderProfiles() {
       <p>${escapeHtml(localized(descriptions))}</p>
     </button>`).join("");
   document.querySelectorAll("[data-profile-type]").forEach(button => {
-    button.addEventListener("click", () => openProfile(button.dataset.profileType));
+    button.addEventListener("click", () => {
+      if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) openAuth("signup", button.dataset.profileType);
+      else openProfile(button.dataset.profileType);
+    });
   });
 }
 function filteredRequests() {
@@ -467,6 +478,7 @@ function filteredRequests() {
   const pet = document.querySelector("#filterPet").value;
   const sort = document.querySelector("#filterSort").value;
   let requests = allRequests().filter(request => {
+    if (isBackendConfigured(window.PAWBID_CONFIG) && !request.remote) return false;
     const haystack = [localized(request.title),localized(request.details),request.petName,request.city,request.district,labelFor(services,request.service),labelFor(petTypes,request.petType)].join(" ").toLowerCase();
     return (!query || haystack.includes(query)) &&
       (country === "all" || request.country === country) &&
@@ -514,6 +526,38 @@ function renderRequests() {
     button.addEventListener("click", () => openDetail(button.dataset.viewRequest));
   });
 }
+function renderDemoRequests() {
+  const grid = document.querySelector("#demoGrid");
+  if (!grid) return;
+  const demos = allRequests().filter(request => request.demo);
+  grid.innerHTML = demos.map(request => `
+    <article class="request-card demo-card">
+      <div class="request-card-head">
+        <span class="pet-avatar" aria-hidden="true">${escapeHtml((request.petName || "P").slice(0,1).toUpperCase())}</span>
+        <div>
+          <h3>${escapeHtml(localized(request.title))}</h3>
+          <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(request.city)}${request.district ? `, ${escapeHtml(request.district)}` : ""} · ${escapeHtml(countryLabel(request.country))}</div>
+        </div>
+        <span class="badge badge-demo">${t("demo")}</span>
+      </div>
+      <p class="request-details">${escapeHtml(localized(request.details))}</p>
+      <div class="tag-row">
+        <span class="tag">${escapeHtml(labelFor(services,request.service))}</span>
+        <span class="tag">${escapeHtml(labelFor(locationTypes,request.locationType))}</span>
+        ${request.date ? `<span class="tag">${escapeHtml(request.date)}</span>` : ""}
+      </div>
+      <div class="request-foot">
+        <div class="budget"><small>${t("budget")}</small><strong>${money(request.budgetMin)} - ${money(request.budgetMax)}</strong></div>
+        <div>
+          <div class="offers-count">${request.offers.length} ${request.offers.length === 1 ? t("offer") : t("offers")}</div>
+          <button class="button button-secondary button-small" type="button" data-view-request="${escapeHtml(request.id)}">${t("viewOffers")}</button>
+        </div>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll("[data-view-request]").forEach(button => {
+    button.addEventListener("click", () => openDetail(button.dataset.viewRequest));
+  });
+}
 function renderDashboard() {
   const profileBox = document.querySelector("#dashboardProfile");
   const completion = profileCompletion(state.profile, state.profile?.type === "owner" ? "owner" : "provider");
@@ -525,35 +569,47 @@ function renderDashboard() {
   // the signed-in user's own records from the database (requests they own, offers they sent, reviews they wrote).
   const demo = demoMode();
   const me = currentUserId();
-  const myRequests = demo ? state.requests : remoteRequests.filter(request => me && request.ownerUserId === me);
-  const myOffers = demo ? state.offers : remoteOffers.filter(offer => me && offer.providerUserId === me);
-  const myReviews = demo ? state.reviews : remoteReviews.filter(review => me && review.reviewerUserId === me);
+  const myRequests = demo || !me ? state.requests : remoteRequests.filter(request => request.ownerUserId === me);
+  const myOffers = demo || !me ? state.offers : remoteOffers.filter(offer => offer.providerUserId === me);
+  const myReviews = demo || !me ? state.reviews : remoteReviews.filter(review => review.reviewerUserId === me);
+  const signInCta = !demo && !me ? `<button class="button button-primary button-small" type="button" data-open-signin>${t("signIn")}</button>` : "";
   document.querySelector("#dashboardRequests").innerHTML = myRequests.length ? myRequests.map(request => `
     <div class="dashboard-item"><strong>${escapeHtml(localized(request.title))}</strong><small>${escapeHtml(request.city)} · ${money(request.budgetMin)} - ${money(request.budgetMax)}</small></div>`).join("") :
-    `<p class="dashboard-empty">${t("noRequests")}</p>`;
+    `<p class="dashboard-empty">${t("noRequests")}</p>${signInCta}`;
 
   document.querySelector("#dashboardOffers").innerHTML = myOffers.length ? myOffers.map(offer => `
     <div class="dashboard-item"><strong>${escapeHtml(offer.provider)}</strong><small>${money(offerTotal(offer))} · ${escapeHtml(offer.available || "")}</small></div>`).join("") :
-    `<p class="dashboard-empty">${t("noOffers")}</p>`;
+    `<p class="dashboard-empty">${t("noOffers")}</p>${signInCta}`;
   document.querySelector("#dashboardReviews").innerHTML = myReviews.length ? myReviews.map(review => `
     <div class="dashboard-item"><strong>${escapeHtml(review.title)}</strong><small>${"★".repeat(Number(review.rating))} · ${escapeHtml(review.providerName)}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noMyReviews")}</p>`;
   const petsBox = document.querySelector("#dashboardPets");
   if (petsBox) {
-    const myPets = demo ? (state.profile?.petName ? [{name:state.profile.petName,petType:state.profile.petType}] : []) : remotePets;
+    const profilePet = state.profile?.petName ? [{name:state.profile.petName,petType:state.profile.petType || "dog"}] : [];
+    const seenPets = new Set();
+    const myPets = [...remotePets, ...state.pets, ...profilePet].filter(pet => {
+      const key = `${cleanText(pet.name).toLowerCase()}|${pet.petType || pet.pet_type || "dog"}`;
+      if (seenPets.has(key)) return false;
+      seenPets.add(key);
+      return true;
+    });
     petsBox.innerHTML = (myPets.length ? myPets.map(pet => `
       <div class="dashboard-item"><strong>${escapeHtml(pet.name)}</strong><small>${escapeHtml(labelFor(petTypes,pet.petType || pet.pet_type || "dog"))}</small></div>`).join("") :
-      `<p class="dashboard-empty">${t("noPets")}</p>`) + (!demo && authSession ? `
+      `<p class="dashboard-empty">${t("noPets")}</p>`) + `
       <form id="addPetForm" class="add-pet-form">
         <label><span>${t("petName")}</span><input name="name" required maxlength="80"></label>
         <label><span>${t("petType")}</span><select name="petType">${petTypes.map(([id,,names]) => `<option value="${id}">${escapeHtml(localized(names))}</option>`).join("")}</select></label>
         <button class="button button-primary button-small" type="submit">${t("addPet")}</button>
-      </form>` : "");
+      </form>`;
     const petForm = petsBox.querySelector("#addPetForm");
     if (petForm) petForm.addEventListener("submit", async event => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-      try { await addPet(cleanText(data.name), data.petType); showToast(t("petSaved")); }
+      try {
+        if (!demoMode() && authSession) await addPet(cleanText(data.name), data.petType);
+        else { state.pets.push({name:cleanText(data.name),petType:data.petType}); saveState(); renderDashboard(); }
+        showToast(t("petSaved"));
+      }
       catch (error) { console.error(error); toastError(error); }
     });
   }
@@ -591,6 +647,9 @@ function updateProfileProgress() {
   bar.setAttribute("aria-valuenow", String(result.percent));
   bar.querySelector("span").style.width = `${result.percent}%`;
   list.innerHTML = result.checks.map(([key,ok]) => `<li class="${ok ? "done" : "missing"}"><span aria-hidden="true">${ok ? "✓" : "○"}</span>${t(key)}</li>`).join("");
+  const isOwnerType = (profile?.type || "owner") === "owner";
+  document.querySelectorAll(".pet-field").forEach(field => { field.hidden = !isOwnerType; });
+  document.querySelectorAll(".provider-field").forEach(field => { field.hidden = isOwnerType; });
 }
 function requireMinimumProfile(mode) {
   if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) {
@@ -744,10 +803,10 @@ function bindDetailHandlers(request) {
         catch (error) { console.error(error); toastError(error); }
         return;
       }
-      if (!isBackendConfigured(window.PAWBID_CONFIG)) {
+      if (!isBackendConfigured(window.PAWBID_CONFIG) || request.demo) {
         state.accepted[request.id] = button.dataset.acceptOffer;
         saveState();
-        renderRequests();
+        renderRequests(); renderDemoRequests();
         renderDetail(request.id);
         showToast(t("offerAccepted"));
       }
@@ -809,7 +868,14 @@ function bindDetailHandlers(request) {
   const offerForm = document.querySelector("#offerForm");
   if (offerForm) offerForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!requireMinimumProfile("provider")) return;
+    if (request.demo) {
+      const localResult = profileCompletion(state.profile, "provider");
+      if (!localResult.complete) {
+        showToast(t("providerProfileIncomplete"));
+        openProfile(state.profile?.type && state.profile.type !== "owner" ? state.profile.type : "vet");
+        return;
+      }
+    } else if (!requireMinimumProfile("provider")) return;
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
     const cancellation = cleanText(data.cancellation);
     if (cancellation.length < 10) { showToast(t("cancellationMissing")); return; }
@@ -828,10 +894,10 @@ function bindDetailHandlers(request) {
       cancellation,
       createdAt:new Date().toISOString()
     };
-    if (!isBackendConfigured(window.PAWBID_CONFIG)) {
+    if (!isBackendConfigured(window.PAWBID_CONFIG) || request.demo) {
       state.offers.push(offer);
       saveState();
-      renderRequests(); renderDashboard(); renderDetail(request.id);
+      renderRequests(); renderDemoRequests(); renderDashboard(); renderDetail(request.id);
       showToast(t("offerSent"));
       return;
     }
@@ -846,8 +912,8 @@ function bindDetailHandlers(request) {
   });
 }
 function allReviews() {
-  if (demoMode()) return [...demoReviews, ...state.reviews];
-  return remoteReviews;
+  if (demoMode()) return [...state.reviews, ...demoReviews];
+  return [...remoteReviews, ...demoReviews];
 }
 function stars(rating) {
   const value = Math.max(0, Math.min(5, Math.round(Number(rating || 0))));
@@ -860,6 +926,12 @@ function renderReviews() {
   const average = averageRating(reviews);
   document.querySelector("#ratingSummary").innerHTML = reviews.length ? `<strong>${average.toFixed(1)}</strong>${stars(average)}<span>${reviews.length} ${t("reviewsCount")} · ${t("averageRating")}</span>` : "";
   document.querySelector("#reviewEmpty").hidden = reviews.length !== 0;
+  const gate = document.querySelector("#reviewGateNote");
+  const gateButton = document.querySelector("#reviewSignIn");
+  const gated = isBackendConfigured(window.PAWBID_CONFIG);
+  if (gate) { gate.hidden = !gated; gate.textContent = t("reviewGate"); }
+  if (gateButton) gateButton.hidden = !gated || Boolean(authSession);
+  document.querySelectorAll("#reviewForm input, #reviewForm textarea, #reviewForm button[type='submit'], #starInput button").forEach(field => { field.disabled = gated; });
   grid.innerHTML = reviews.map(review => `
     <article class="review-card">
       <div class="review-head"><span class="pet-avatar" aria-hidden="true">${escapeHtml(cleanText(review.reviewerName).slice(0,1).toUpperCase() || "P")}</span>
@@ -874,14 +946,19 @@ function renderAuthState() {
   const banner = document.querySelector("#backendBanner");
   if (!status || !button || !banner) return;
   const configured = isBackendConfigured(window.PAWBID_CONFIG);
-  status.textContent = authSession?.user?.email ? `${t("signedInAs")}: ${authSession.user.email}` : configured ? t("signIn") : t("guestMode");
+  status.textContent = authSession?.user?.email ? `${t("signedInAs")}: ${authSession.user.email}` : configured ? "" : t("guestMode");
   button.textContent = authSession ? t("signOut") : t("signIn");
+  document.querySelectorAll("[data-open-signup]").forEach(joinButton => { joinButton.hidden = Boolean(authSession); });
   banner.textContent = backendStatus === "live" ? t("backendLive") : backendStatus === "error" ? t("backendError") : t("backendDemo");
   banner.dataset.status = backendStatus;
 }
 let passwordRecovery = false;
-function openAuth(mode) {
+function openAuth(mode, pendingType) {
   authMode = mode || authMode;
+  if (pendingType) localStorage.setItem("pawbid-pending-profile-type", pendingType);
+  const role = document.querySelector("#authRole");
+  const pending = pendingType || localStorage.getItem("pawbid-pending-profile-type");
+  if (role && pending) role.value = pending;
   document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === authMode));
   renderAuthMode();
   const dialog = document.querySelector("#authDialog");
@@ -891,7 +968,13 @@ function renderAuthMode() {
   const recovery = passwordRecovery;
   const signup = authMode === "signup" && !recovery;
   document.querySelector("#authSubmit").textContent = recovery ? t("savePassword") : signup ? t("createAccount") : t("signIn");
-  document.querySelector("#authTitleText").textContent = recovery ? t("resetTitle") : t("authTitle");
+  document.querySelector("#authTitleText").textContent = recovery ? t("resetTitle") : signup ? t("signupTitle") : t("authTitle");
+  ["#signupNameField","#signupRoleField","#signupTermsField"].forEach(selector => {
+    const field = document.querySelector(selector);
+    if (field) field.hidden = !signup;
+  });
+  const terms = document.querySelector("#authTerms");
+  if (terms) terms.required = signup;
   document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", !recovery && button.dataset.authMode === authMode));
   const tabs = document.querySelector(".auth-tabs");
   if (tabs) tabs.hidden = recovery;
@@ -900,7 +983,7 @@ function renderAuthMode() {
   passwordInput.setAttribute("autocomplete", recovery ? "new-password" : signup ? "new-password" : "current-password");
   document.querySelector("#authPasswordHint").textContent = t("passwordHint");
   document.querySelector("#forgotPassword").hidden = recovery || authMode === "signup" || backendMode(window.PAWBID_CONFIG) !== "supabase";
-  document.querySelector("#resendConfirmation").hidden = recovery || authMode !== "signup" || backendMode(window.PAWBID_CONFIG) !== "supabase";
+  document.querySelector("#resendConfirmation").hidden = recovery || backendMode(window.PAWBID_CONFIG) !== "supabase" || !localStorage.getItem("pawbid-confirmation-pending");
   document.querySelector("#authNote").textContent = t("authNote");
 }
 async function apiRequest(path, options = {}) {
@@ -1016,7 +1099,7 @@ async function loadRemoteData() {
 }
 async function refreshRemote() {
   try { await loadRemoteData(); } catch (error) { console.error(error); }
-  renderRequests(); renderReviews(); renderDashboard(); renderAuthState(); populateControls();
+  renderRequests(); renderDemoRequests(); renderReviews(); renderDashboard(); renderAuthState(); populateControls();
   const detailDialog = document.querySelector("#detailDialog");
   if (selectedRequestId && detailDialog.open) {
     // A cancelled request leaves the public list, so its detail view is closed instead of staying stale.
@@ -1137,7 +1220,8 @@ async function withdrawOffer(offer) {
 async function declineOffer(request, offerId) {
   if (!isBackendConfigured(window.PAWBID_CONFIG) || !request.remote) {
     state.offers = state.offers.filter(offer => offer.id !== offerId);
-    saveState(); renderRequests(); renderDashboard(); renderDetail(request.id);
+    if (!state.declinedOffers.includes(offerId)) state.declinedOffers.push(offerId);
+    saveState(); renderRequests(); renderDemoRequests(); renderDashboard(); renderDetail(request.id);
     return;
   }
   if (backendMode(window.PAWBID_CONFIG) === "api") {
@@ -1208,10 +1292,23 @@ function toastError(error) {
   showToast(error?.userFacing && error.message ? error.message : t("syncFailed"));
 }
 function bindOpenButtons() {
+  document.querySelectorAll("[data-open-signup]").forEach(button => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => openAuth("signup", localStorage.getItem("pawbid-pending-profile-type") || "owner"));
+  });
+  document.querySelectorAll("[data-open-signin]").forEach(button => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", () => openAuth("signin"));
+  });
   document.querySelectorAll("[data-open-profile]").forEach(button => {
     if (button.dataset.bound) return;
     button.dataset.bound = "1";
-    button.addEventListener("click", () => openProfile());
+    button.addEventListener("click", () => {
+      if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) openAuth("signup", "owner");
+      else openProfile();
+    });
   });
   document.querySelectorAll("[data-open-request]").forEach(button => {
     if (button.dataset.bound) return;
@@ -1243,6 +1340,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
   const submitter = event.submitter;
   if (submitter && submitter.value === "cancel") return;
   state.profile = profileFromForm();
+  saveState();
   const result = profileCompletion(state.profile, state.profile.type === "owner" ? "owner" : "provider");
   let synced = false;
   if (isBackendConfigured(window.PAWBID_CONFIG)) {
@@ -1309,6 +1407,18 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
   }
   document.querySelector("#marketplace").scrollIntoView({behavior:"smooth"});
 });
+function finishAuthProfile() {
+  localStorage.removeItem("pawbid-confirmation-pending");
+  const pendingType = localStorage.getItem("pawbid-pending-profile-type");
+  const pendingName = localStorage.getItem("pawbid-pending-profile-name");
+  if (!state.profile && pendingType) {
+    openProfile(pendingType);
+    if (pendingName) document.querySelector("#profileForm [name='name']").value = pendingName;
+    updateProfileProgress();
+  }
+  localStorage.removeItem("pawbid-pending-profile-type");
+  localStorage.removeItem("pawbid-pending-profile-name");
+}
 document.querySelector("#authButton").addEventListener("click", async () => {
   if (authSession && backendMode(window.PAWBID_CONFIG) === "api") {
     try { await apiRequest("/api/auth/logout", {method:"POST"}); } catch {}
@@ -1338,6 +1448,11 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
   const data = Object.fromEntries(new FormData(event.currentTarget).entries());
   const email = cleanText(data.email).toLowerCase();
   const password = String(data.password || "");
+  if (authMode === "signup" && !passwordRecovery) {
+    if (!data.terms) { showToast(t("termsRequired")); return; }
+    if (data.role) localStorage.setItem("pawbid-pending-profile-type", data.role);
+    if (cleanText(data.name)) localStorage.setItem("pawbid-pending-profile-name", cleanText(data.name));
+  }
   if (passwordRecovery) {
     if (!supabaseClient) { showToast(t("backendDemo")); return; }
     if (password.length < 10) { showToast(t("passwordTooShort")); return; }
@@ -1360,6 +1475,7 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
       if (state.profile) await syncProfileToApi();
       await refreshRemote();
       showToast(t("authWelcome"));
+      finishAuthProfile();
     } catch (error) { console.error(error); showToast(t("authFailed")); }
     return;
   }
@@ -1377,7 +1493,9 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
       if (state.profile) await syncProfileToSupabase();
       await refreshRemote();
       showToast(t("authWelcome"));
+      finishAuthProfile();
     } else {
+      localStorage.setItem("pawbid-confirmation-pending", email);
       showToast(t("authCheckEmail"));
     }
     renderAuthState(); renderDashboard();

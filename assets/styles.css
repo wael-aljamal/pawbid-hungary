@@ -257,3 +257,29 @@ body{background:linear-gradient(180deg,#fbfaf6 0,#f4f8f3 48%,#fbfaf6 100%)}
   [dir="rtl"] .language-picker select{padding:8px 8px 8px 20px}
   .header-actions .button-small{display:inline-flex;padding:7px 8px;font-size:.69rem;white-space:nowrap}
 }
+
+/* PawBid live-break fixes: header wrap, dialog single scroll, demo separation, signup fields */
+.site-header{flex-wrap:wrap;row-gap:10px}
+.header-actions{flex-wrap:wrap;justify-content:flex-end;margin-inline-start:auto;min-width:0}
+.header-actions .button{white-space:nowrap}
+.main-nav{flex-wrap:wrap}
+.dialog{max-height:calc(100vh - 28px);overflow:hidden}
+.dialog-shell{max-height:calc(100vh - 28px)}
+.demo-examples{margin-top:44px;border-top:1px dashed #b9cbc1;padding-top:30px}
+.demo-examples h3{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+.demo-examples>p{color:var(--muted);max-width:760px}
+.demo-card{background:#fffdf7}
+.terms-field{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;font-weight:650;color:#40534c;cursor:pointer}
+.terms-field input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+.terms-field[hidden],.form-grid label[hidden],.pet-field[hidden],.provider-field[hidden]{display:none}
+.add-pet-form{display:grid;gap:10px;margin-top:14px}
+.add-pet-form label{display:grid;gap:6px;font-size:.84rem;font-weight:800;color:#40534c}
+.add-pet-form input,.add-pet-form select{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff;color:var(--ink)}
+.review-form input:disabled,.review-form textarea:disabled,.review-form button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:1280px){.main-nav{display:none}}
+@media(max-width:1120px){.auth-status{display:none}.brand small{display:none}}
+@media(max-width:760px){
+  .site-header{padding:10px 12px}
+  .header-actions .button-small{padding:8px 10px;font-size:.74rem}
+  .language-picker select{max-width:88px}
+}
