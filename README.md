@@ -13,7 +13,7 @@ Pet owners create an owner and pet profile, post a service request in their city
 
 The owner chooses based on the complete offer, not a hidden final bill.
 
-## Current prototype
+## PawBid v2
 
 - English, Hungarian and Arabic interface
 - Arabic right-to-left layout
@@ -22,35 +22,76 @@ The owner chooses based on the complete offer, not a hidden final bill.
 - Marketplace search and filters by country, city, service, pet and budget
 - Demo requests clearly marked as demo
 - Create a profile, publish a request, send an offer and accept an offer
-- Local browser storage for prototype data
+- Real accounts through the portable PawBid API or hosted Supabase Auth
+- Minimum owner profile required before posting a request
+- Minimum provider profile required before sending an offer
+- Profile completion checklist and progress meter
+- Public reviews with 1 to 5 stars, average rating and review form
+- Sync for profiles, requests, offers and reviews when a backend is configured
+- Clearly labelled demo and local fallback when no backend is configured
 - Responsive, accessible static site for GitHub Pages
-- No password, payment or personal account data collected
+- Portable Node API and standard PostgreSQL for Wael own server, no vendor lock-in
 
-## Run locally
+## Run on Wael own server
 
-Open `index.html` directly, or serve the folder:
+Portable mode is the primary long-term path: static web, Node API and standard PostgreSQL in Docker Compose.
+
+```bash
+cp .env.example .env
+# Edit .env secrets and set apiBaseUrl in assets/config.js
+docker compose up --build -d
+curl http://localhost:8080/health
+```
+
+Open `http://localhost:8000`. Full steps: [Self-hosting](docs/SELF_HOSTING.md).
+
+## Run frontend only
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Then visit `http://localhost:8080`. With the current public config it uses hosted Supabase after `docs/schema.sql` has been run. Set `apiBaseUrl` to use Wael own API instead. Clear both backend settings for labelled demo mode.
 
 ## Test
 
 ```bash
-node tests/validate.mjs
+make test
 ```
 
-## Production direction
+## Repository structure
 
-The static prototype proves the marketplace flow. Production needs authenticated accounts, a database, provider verification, messaging, notifications, reviews, moderation, payments or deposits, and country-specific legal and veterinary rules.
+```text
+index.html                 Static frontend
+assets/                    CSS, JavaScript and public browser config
+server/                    Portable Node API and tests
+db/migrations/             Versioned standard PostgreSQL migrations
+db/seeds.sql               Countries and Hungarian cities
+docs/                      Product, architecture, API and operations docs
+compose.yaml               Web, API and PostgreSQL for own server
+Dockerfile.web             Static web image
+Dockerfile.api             API image
+scripts/                   Backup, restore and dev scripts
+.github/workflows/ci.yml   Tests and Docker build validation
+```
+
+## Hosted option
+
+GitHub Pages plus Supabase is supported as an optional hosted mode. The current public Supabase URL and publishable client key are in `assets/config.js`. Run `docs/schema.sql` in Supabase before real use. Never add a service-role key or database password to this repository.
+
+Next production layers are email verification, password reset, provider verification, messaging, notifications, moderation, payments or deposits, and country-specific legal and veterinary rules.
 
 See:
 
 - [Product specification](docs/PRODUCT.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Database schema draft](docs/schema.sql)
+- [Self-hosting](docs/SELF_HOSTING.md)
+- [Database](docs/DATABASE.md)
+- [API](docs/API.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Backup and restore](docs/BACKUP_RESTORE.md)
+- [Security](docs/SECURITY.md)
+- [Supabase setup](docs/SUPABASE_SETUP.md)
 
 ## Launch principle
 
