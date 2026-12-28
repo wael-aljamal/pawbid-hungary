@@ -62,3 +62,5 @@ User password hashes from the portable API cannot be imported into Supabase Auth
 - `docs/migrations/0004_offer_terms_hosted.sql` (historical hosted production upgrade): an updated `pawbid_offers_guard` that rejects a direct insert or client update without cancellation terms (10 to 300 characters) and stores them trimmed, and an updated `submit_offer` RPC that requires `p_cancellation_terms`. Same signatures and grants as in 0003.
 - Historical migrations had no table constraint, so pre-0004 offers without terms stayed valid. Canonical fresh schemas make `cancellation_terms` NOT NULL with a 10 to 300 character check.
 - Payment is agreed directly between owner and provider. PawBid does not take payment in either schema.
+## Provider-only booking confirmation
+- Provider-only `confirm_booking` and owner `decline_offer` are part of the canonical `docs/schema.sql`. Test databases reset from scratch and run that one schema only, no separate migration.

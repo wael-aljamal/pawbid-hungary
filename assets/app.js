@@ -15,8 +15,7 @@ const countries = [
   ["SY", {en:"Syria", hu:"Szíria", ar:"سوريا"}],
   ["AE", {en:"United Arab Emirates", hu:"Egyesült Arab Emírségek", ar:"الإمارات"}],
   ["GB", {en:"United Kingdom", hu:"Egyesült Királyság", ar:"المملكة المتحدة"}],
-  ["US", {en:"United States", hu:"Egyesült Államok", ar:"الولايات المتحدة"}],
-  ["OTHER", {en:"Other country", hu:"Más ország", ar:"دولة أخرى"}]
+  ["US", {en:"United States", hu:"Egyesült Államok", ar:"الولايات المتحدة"}]
 ];
 
 const hungarianCities = ["Budapest","Debrecen","Szeged","Miskolc","Pécs","Győr","Nyíregyháza","Kecskemét","Székesfehérvár","Szombathely","Érd","Szolnok","Tatabánya","Kaposvár","Veszprém","Békéscsaba","Zalaegerszeg","Sopron","Eger","Nagykanizsa","Dunakeszi","Hódmezővásárhely","Dunaújváros","Szigetszentmiklós","Cegléd","Baja","Salgótarján","Mosonmagyaróvár","Gödöllő","Vác","Pápa","Gyöngyös","Ajka","Ózd","Szekszárd","Esztergom","Hajdúböszörmény","Kiskunfélegyháza","Kazincbarcika","Orosháza","Szentendre","Szentes","Makó","Keszthely","Paks","Fót","Balatonfüred","Siófok"];
@@ -218,7 +217,7 @@ const extraTranslations = {
     reviewNote:"Be specific and fair. Mention price clarity, timing, communication and how your pet was treated.",noReviewsTitle:"No reviews yet.",noReviewsText:"The first honest review helps the whole city choose better.",
     reviewPublished:"Review published.",reviewInvalid:"Add your name, provider, a 1 to 5 rating, a title and at least 20 characters of review text.",averageRating:"average rating",reviewsCount:"reviews",myReviews:"My reviews",noMyReviews:"No reviews written yet.",
     heroChipCity:"Budapest to Debrecen, city by city",heroChipReview:"Reviews only after completed care",realRequest:"Real request",localRequest:"Local demo request",synced:"Synced",profileSynced:"Profile saved and synced.",requestSynced:"Request published and synced.",offerSynced:"Offer sent and synced."
-    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider"
+    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider"
   },
   hu:{
     navReviews:"Értékelések",signIn:"Bejelentkezés",signOut:"Kijelentkezés",createAccount:"Fiók létrehozása",email:"Email",password:"Jelszó",authEyebrow:"Valódi fiók",authTitle:"Bejelentkezés a PawBidbe",
@@ -234,7 +233,7 @@ const extraTranslations = {
     writeReview:"Értékelés írása",yourName:"Neved",providerName:"Szolgáltató vagy vállalkozás",reviewContext:"Kérés vagy szolgáltatás",rating:"Értékelés",reviewTitle:"Értékelés címe",reviewBody:"Értékelésed",publishReview:"Értékelés közzététele",
     reviewNote:"Légy konkrét és igazságos. Írj az ár átláthatóságáról, időzítésről, kommunikációról és arról, hogyan bántak a kedvenceddel.",noReviewsTitle:"Még nincs értékelés.",noReviewsText:"Az első őszinte értékelés segít az egész városnak jobban választani.",
     reviewPublished:"Értékelés közzétéve.",reviewInvalid:"Add meg a neved, a szolgáltatót, 1 és 5 közötti értékelést, címet és legalább 20 karakteres szöveget.",averageRating:"átlagos értékelés",reviewsCount:"értékelés",myReviews:"Értékeléseim",noMyReviews:"Még nem írtál értékelést.",
-    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg"
+    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg"
   },
   ar:{
     navReviews:"التقييمات",signIn:"تسجيل الدخول",signOut:"تسجيل الخروج",createAccount:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",authEyebrow:"حساب حقيقي",authTitle:"تسجيل الدخول إلى PawBid",
@@ -250,7 +249,7 @@ const extraTranslations = {
     writeReview:"اكتب تقييما",yourName:"اسمك",providerName:"مقدم الخدمة أو النشاط",reviewContext:"سياق الطلب أو الخدمة",rating:"التقييم",reviewTitle:"عنوان التقييم",reviewBody:"تقييمك",publishReview:"انشر التقييم",
     reviewNote:"كن محددا وعادلا. اذكر وضوح السعر والتوقيت والتواصل وكيف عومل حيوانك.",noReviewsTitle:"لا تقييمات بعد.",noReviewsText:"أول تقييم صادق يساعد المدينة كلها على الاختيار بشكل أفضل.",
     reviewPublished:"تم نشر التقييم.",reviewInvalid:"أضف اسمك ومقدم الخدمة وتقييما من 1 إلى 5 وعنوانا ونصا لا يقل عن 20 حرفا.",averageRating:"متوسط التقييم",reviewsCount:"تقييمات",myReviews:"تقييماتي",noMyReviews:"لم تكتب تقييمات بعد.",
-    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة"
+    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة"
   }
 };
 Object.keys(extraTranslations).forEach(code => Object.assign(translations[code], extraTranslations[code]));
@@ -317,6 +316,7 @@ let remoteRequests = [];
 let remoteOffers = [];
 let remoteReviews = [];
 let remoteBookings = [];
+let remotePets = [];
 let remoteProfileId = null;
 
 function loadState() {
@@ -494,7 +494,7 @@ function renderRequests() {
           <h3>${escapeHtml(localized(request.title))}</h3>
           <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(request.city)}${request.district ? `, ${escapeHtml(request.district)}` : ""} · ${escapeHtml(countryLabel(request.country))}</div>
         </div>
-        <span class="badge ${request.status === "accepted" ? "badge-accepted" : request.demo ? "badge-demo" : "badge-open"}">${request.status === "accepted" ? t("accepted") : request.demo ? t("demo") : request.remote ? t("realRequest") : t("open")}</span>
+        <span class="badge ${request.status === "accepted" || request.status === "completed" ? "badge-accepted" : request.demo ? "badge-demo" : "badge-open"}">${request.status === "accepted" ? t("accepted") : request.status === "completed" ? t("bookingCompleted") : request.demo ? t("demo") : request.remote ? t("realRequest") : t("open")}</span>
       </div>
       <p class="request-details">${escapeHtml(localized(request.details))}</p>
       <div class="tag-row">
@@ -521,16 +521,42 @@ function renderDashboard() {
     <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml(state.profile.city)}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small></div>` :
     `<p class="dashboard-empty">${t("noProfile")}</p><button class="button button-primary button-small" data-open-profile>${t("createProfile")}</button>`;
 
-  document.querySelector("#dashboardRequests").innerHTML = state.requests.length ? state.requests.map(request => `
+  // In demo mode the dashboard lists what this browser stored. With a real backend it lists
+  // the signed-in user's own records from the database (requests they own, offers they sent, reviews they wrote).
+  const demo = demoMode();
+  const me = currentUserId();
+  const myRequests = demo ? state.requests : remoteRequests.filter(request => me && request.ownerUserId === me);
+  const myOffers = demo ? state.offers : remoteOffers.filter(offer => me && offer.providerUserId === me);
+  const myReviews = demo ? state.reviews : remoteReviews.filter(review => me && review.reviewerUserId === me);
+  document.querySelector("#dashboardRequests").innerHTML = myRequests.length ? myRequests.map(request => `
     <div class="dashboard-item"><strong>${escapeHtml(localized(request.title))}</strong><small>${escapeHtml(request.city)} · ${money(request.budgetMin)} - ${money(request.budgetMax)}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noRequests")}</p>`;
 
-  document.querySelector("#dashboardOffers").innerHTML = state.offers.length ? state.offers.map(offer => `
+  document.querySelector("#dashboardOffers").innerHTML = myOffers.length ? myOffers.map(offer => `
     <div class="dashboard-item"><strong>${escapeHtml(offer.provider)}</strong><small>${money(offerTotal(offer))} · ${escapeHtml(offer.available || "")}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noOffers")}</p>`;
-  document.querySelector("#dashboardReviews").innerHTML = state.reviews.length ? state.reviews.map(review => `
+  document.querySelector("#dashboardReviews").innerHTML = myReviews.length ? myReviews.map(review => `
     <div class="dashboard-item"><strong>${escapeHtml(review.title)}</strong><small>${"★".repeat(Number(review.rating))} · ${escapeHtml(review.providerName)}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noMyReviews")}</p>`;
+  const petsBox = document.querySelector("#dashboardPets");
+  if (petsBox) {
+    const myPets = demo ? (state.profile?.petName ? [{name:state.profile.petName,petType:state.profile.petType}] : []) : remotePets;
+    petsBox.innerHTML = (myPets.length ? myPets.map(pet => `
+      <div class="dashboard-item"><strong>${escapeHtml(pet.name)}</strong><small>${escapeHtml(labelFor(petTypes,pet.petType || pet.pet_type || "dog"))}</small></div>`).join("") :
+      `<p class="dashboard-empty">${t("noPets")}</p>`) + (!demo && authSession ? `
+      <form id="addPetForm" class="add-pet-form">
+        <label><span>${t("petName")}</span><input name="name" required maxlength="80"></label>
+        <label><span>${t("petType")}</span><select name="petType">${petTypes.map(([id,,names]) => `<option value="${id}">${escapeHtml(localized(names))}</option>`).join("")}</select></label>
+        <button class="button button-primary button-small" type="submit">${t("addPet")}</button>
+      </form>` : "");
+    const petForm = petsBox.querySelector("#addPetForm");
+    if (petForm) petForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+      try { await addPet(cleanText(data.name), data.petType); showToast(t("petSaved")); }
+      catch (error) { console.error(error); toastError(error); }
+    });
+  }
   bindOpenButtons();
 }
 function openProfile(type) {
@@ -607,12 +633,14 @@ function renderDetail(id) {
   const isOwner = Boolean(me && request.ownerUserId === me);
   const isDemo = Boolean(request.demo) || !request.remote;
   const booking = bookingForRequest(request.id);
+  const isProvider = Boolean(me && booking && booking.providerUserId === me);
+  const canOffer = isDemo ? request.status === "open" : Boolean(me && !isOwner && request.status === "open");
   document.querySelector("#detailTitle").textContent = localized(request.title);
   const offers = [...request.offers].sort((a,b) => offerTotal(a) - offerTotal(b));
   const canReviewHere = !isDemo && booking && booking.status === "completed";
   document.querySelector("#detailContent").innerHTML = `
     <div class="detail-meta">
-      <span class="tag">${request.demo ? t("demoRequest") : t("yourRequest")}</span>
+      <span class="tag">${request.demo ? t("demoRequest") : isOwner ? t("yourRequest") : t("realRequest")}</span>
       <span class="tag">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}</span>
       <span class="tag">${escapeHtml(labelFor(services,request.service))}</span>
       <span class="tag">${escapeHtml(request.city)}, ${escapeHtml(countryLabel(request.country))}</span>
@@ -630,7 +658,7 @@ function renderDetail(id) {
       <h3>${t("bookings")}</h3>
       <p><span class="badge badge-accepted">${escapeHtml(bookingStatusLabel(booking.status))}</span> · ${money(booking.acceptedTotal)}</p>
       <div class="dialog-actions booking-actions">
-        ${booking.status === "pending_confirmation" ? `<button class="button button-primary button-small" type="button" data-booking-action="confirm" data-booking-id="${escapeHtml(booking.id)}">${t("confirmBooking")}</button>` : ""}
+        ${booking.status === "pending_confirmation" && isProvider ? `<button class="button button-primary button-small" type="button" data-booking-action="confirm" data-booking-id="${escapeHtml(booking.id)}">${t("confirmBooking")}</button>` : ""}
         ${booking.status === "confirmed" && isOwner ? `<button class="button button-primary button-small" type="button" data-booking-action="complete" data-booking-id="${escapeHtml(booking.id)}">${t("completeBooking")}</button>` : ""}
         ${["pending_confirmation","confirmed"].includes(booking.status) ? `<button class="button button-secondary button-small" type="button" data-booking-action="cancel" data-booking-id="${escapeHtml(booking.id)}">${t("cancelBooking")}</button>` : ""}
       </div>
@@ -648,7 +676,7 @@ function renderDetail(id) {
           <p class="offer-cancellation"><strong>${t("cancellationTerms")}:</strong> ${escapeHtml(offer.cancellation ? localized(offer.cancellation) : t("cancellationNotStated"))}</p>
         </div>
         <div class="offer-total"><small>${t("totalPrice")}</small><strong>${money(offerTotal(offer))}</strong>
-          ${request.acceptedOfferId === offer.id ? `<span class="badge badge-accepted">${t("acceptedOffer")}</span>` : (isOwner && request.status === "open" && !isDemo ? `<button class="button button-primary button-small" type="button" data-accept-offer="${escapeHtml(offer.id)}">${t("acceptOffer")}</button>` : "")}
+          ${request.acceptedOfferId === offer.id ? `<span class="badge badge-accepted">${t("acceptedOffer")}</span>` : (request.status === "open" && (isDemo || isOwner) && offer.status !== "declined" ? `<button class="button button-primary button-small" type="button" data-accept-offer="${escapeHtml(offer.id)}">${t("acceptOffer")}</button> <button class="button button-secondary button-small" type="button" data-decline-offer="${escapeHtml(offer.id)}">${t("declineOffer")}</button>` : "")}
           ${!isDemo && me && offer.providerUserId === me && offer.status === "submitted" ? `<button class="button button-secondary button-small" type="button" data-withdraw-offer="${escapeHtml(offer.id)}">${t("withdrawOffer")}</button>` : ""}
         </div>
         <div class="offer-lines">
@@ -658,7 +686,7 @@ function renderDetail(id) {
           <span>${t("travel")}: ${money(offer.travel)}</span>
         </div>
       </article>`).join("")}</div>` : `<p class="dashboard-empty">${t("noOffersYet")}</p>`}
-    ${isDemo || !isBackendConfigured(window.PAWBID_CONFIG) ? `<form class="offer-form" id="offerForm">
+    ${canOffer ? (isDemo ? `<form class="offer-form" id="offerForm">
       <h3>${t("sendOffer")}</h3>
       <div class="form-grid">
         <label><span>${t("providerName")}</span><input name="provider" required maxlength="90" value="${escapeHtml(state.profile?.name || "")}"></label>
@@ -685,13 +713,13 @@ function renderDetail(id) {
         <label class="full"><span>${t("cancellationTerms")}</span><textarea name="cancellation" rows="2" maxlength="300" required minlength="10" placeholder="${escapeHtml(t("cancellationTermsPlaceholder"))}"></textarea></label>
       </div>
       <div class="dialog-actions"><button class="button button-primary" type="submit">${t("submitOffer")}</button></div>
-    </form>`}
+    </form>`) : !me ? `<p class="form-note">${t("authRequired")}</p>` : ""}
     ${canReviewHere ? `<form class="report-form" id="reviewFormInline"><h3>${t("writeReview")}</h3>
       <p class="form-note">${t("reviewNeedsBooking")} · ${escapeHtml(bookingStatusLabel(booking.status))}</p>
       <input type="hidden" name="bookingId" value="${escapeHtml(booking.id)}">
       <div class="form-grid">
         <label><span>${t("yourName")}</span><input name="reviewerName" required maxlength="80" value="${escapeHtml(state.profile?.name || "")}"></label>
-        <label><span>${t("providerName")}</span><input name="providerName" required maxlength="90"></label>
+        ${isProvider ? `<input type="hidden" name="providerName" value="${escapeHtml(request.owner || "")}">` : `<label><span>${t("providerName")}</span><input name="providerName" required maxlength="90"></label>`}
         <label class="full"><span>${t("reviewTitle")}</span><input name="title" required maxlength="100"></label>
         <label class="full"><span>${t("reviewBody")}</span><textarea name="body" required rows="3" maxlength="900"></textarea></label>
         <label><span>${t("rating")}</span><select name="rating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></label>
@@ -708,12 +736,12 @@ function bindDetailHandlers(request) {
     button.addEventListener("click", async () => {
       if (backendMode(window.PAWBID_CONFIG) === "api" && authSession && request.remote) {
         try { await acceptOffer(request, button.dataset.acceptOffer); showToast(t("offerAccepted")); }
-        catch (error) { console.error(error); showToast(t("syncFailed")); }
+        catch (error) { console.error(error); toastError(error); }
         return;
       }
       if (supabaseClient && authSession && request.remote) {
         try { await acceptOffer(request, button.dataset.acceptOffer); showToast(t("offerAccepted")); }
-        catch (error) { console.error(error); showToast(t("syncFailed")); }
+        catch (error) { console.error(error); toastError(error); }
         return;
       }
       if (!isBackendConfigured(window.PAWBID_CONFIG)) {
@@ -730,20 +758,26 @@ function bindDetailHandlers(request) {
       const offer = remoteOffers.find(item => item.id === button.dataset.withdrawOffer);
       if (!offer) return;
       try { await withdrawOffer(offer); showToast(t("offerWithdrawn")); }
-      catch (error) { console.error(error); showToast(t("syncFailed")); }
+      catch (error) { console.error(error); toastError(error); }
+    });
+  });
+  document.querySelectorAll("[data-decline-offer]").forEach(button => {
+    button.addEventListener("click", async () => {
+      try { await declineOffer(request, button.dataset.declineOffer); showToast(t("offerDeclined")); }
+      catch (error) { console.error(error); toastError(error); }
     });
   });
   const cancelButton = document.querySelector("[data-cancel-request]");
   if (cancelButton) cancelButton.addEventListener("click", async () => {
     try { await cancelRequest(request); showToast(t("requestCancelled")); }
-    catch (error) { console.error(error); showToast(t("syncFailed")); }
+    catch (error) { console.error(error); toastError(error); }
   });
   document.querySelectorAll("[data-booking-action]").forEach(button => {
     button.addEventListener("click", async () => {
       const booking = remoteBookings.find(item => item.id === button.dataset.bookingId);
       if (!booking) return;
       try { await bookingAction(booking, button.dataset.bookingAction); showToast(t("bookingUpdated")); }
-      catch (error) { console.error(error); showToast(t("syncFailed")); }
+      catch (error) { console.error(error); toastError(error); }
     });
   });
   document.querySelectorAll("[data-save-care]").forEach(button => {
@@ -752,7 +786,7 @@ function bindDetailHandlers(request) {
       const input = document.querySelector(`[data-care-input="${button.dataset.saveCare}"]`);
       if (!booking || !input) return;
       try { await saveCareInstructions(booking, input.value.trim()); showToast(t("careSaved")); }
-      catch (error) { console.error(error); showToast(t("syncFailed")); }
+      catch (error) { console.error(error); toastError(error); }
     });
   });
   const inlineReview = document.querySelector("#reviewFormInline");
@@ -762,7 +796,7 @@ function bindDetailHandlers(request) {
     const review = {bookingId:data.bookingId, reviewerName:cleanText(data.reviewerName), providerName:cleanText(data.providerName), context:"", rating:Number(data.rating), title:cleanText(data.title), body:cleanText(data.body)};
     if (!validateReview(review)) { showToast(t("reviewInvalid")); return; }
     try { await syncReviewToSupabase(review); showToast(t("reviewPublished")); inlineReview.reset(); await refreshRemote(); }
-    catch (error) { console.error(error); showToast(t("syncFailed")); }
+    catch (error) { console.error(error); toastError(error); }
   });
   const reportForm = document.querySelector("#reportFormInline");
   if (reportForm) reportForm.addEventListener("submit", async event => {
@@ -770,7 +804,7 @@ function bindDetailHandlers(request) {
     const reason = cleanText(new FormData(event.currentTarget).get("reason"));
     if (reason.length < 5) { showToast(t("reportReason")); return; }
     try { await submitReport("request", request.id, reason); reportForm.reset(); showToast(t("reportSent")); }
-    catch (error) { console.error(error); showToast(t("syncFailed")); }
+    catch (error) { console.error(error); toastError(error); }
   });
   const offerForm = document.querySelector("#offerForm");
   if (offerForm) offerForm.addEventListener("submit", async event => {
@@ -807,7 +841,7 @@ function bindDetailHandlers(request) {
       await refreshRemote();
     } catch (error) {
       console.error(error);
-      showToast(t("syncFailed"));
+      toastError(error);
     }
   });
 }
@@ -830,7 +864,7 @@ function renderReviews() {
     <article class="review-card">
       <div class="review-head"><span class="pet-avatar" aria-hidden="true">${escapeHtml(cleanText(review.reviewerName).slice(0,1).toUpperCase() || "P")}</span>
       <div><strong>${escapeHtml(review.reviewerName)}</strong><small>${escapeHtml(review.providerName)}${review.context ? ` · ${escapeHtml(localized(review.context))}` : ""}</small></div>
-      <span class="badge ${review.demo ? "badge-demo" : "badge-open"}">${review.demo ? t("demo") : t("synced")}</span></div>
+      <span class="badge ${review.demo || !review.remote ? "badge-demo" : "badge-open"}">${review.demo ? t("demo") : review.remote ? t("synced") : t("localRequest")}</span></div>
       ${stars(review.rating)}<h3>${escapeHtml(localized(review.title))}</h3><p>${escapeHtml(localized(review.body))}</p>
     </article>`).join("");
 }
@@ -877,13 +911,22 @@ async function apiRequest(path, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `API ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(data.error || `API ${response.status}`);
+    error.userFacing = response.status < 500;
+    throw error;
+  }
   return data;
 }
 const SITE_URL = "https://wael-aljamal.github.io/pawbid-hungary/";
+function userError(message) {
+  const error = new Error(message);
+  error.userFacing = true;
+  return error;
+}
 function backendRequired() {
   if (!isBackendConfigured(window.PAWBID_CONFIG)) return false;
-  if (!authSession) throw new Error(t("notSignedIn"));
+  if (!authSession) throw userError(t("notSignedIn"));
   return true;
 }
 async function syncProfileToApi() {
@@ -902,15 +945,16 @@ async function loadApiData() {
   remoteRequests = (requests.requests || []).map(row => ({...row,remote:true,demo:false,offers:[]}));
   remoteOffers = (offers.offers || []).map(row => ({...row,remote:true}));
   remoteReviews = (reviews.reviews || []).map(row => ({...row,remote:true,demo:false}));
-  remoteBookings = [];
+  remoteBookings = []; remotePets = [];
   if (authSession) {
     try { const bookings = await apiRequest("/api/bookings"); remoteBookings = bookings.bookings || []; } catch (error) { console.error(error); }
+    try { const pets = await apiRequest("/api/pets"); remotePets = (pets.pets || []).map(pet => ({...pet,petType:pet.pet_type})); } catch (error) { console.error(error); }
   }
 }
 async function syncProfileToSupabase() {
   if (backendMode(window.PAWBID_CONFIG) === "api") return syncProfileToApi();
-  if (!supabaseClient || !state.profile) throw new Error(t("notSignedIn"));
-  if (!authSession) throw new Error(t("notSignedIn"));
+  if (!supabaseClient || !state.profile) throw userError(t("notSignedIn"));
+  if (!authSession) throw userError(t("notSignedIn"));
   const profile = state.profile;
   // minimum_complete and verification_status are computed by the database, never sent by the browser.
   const payload = {
@@ -962,16 +1006,23 @@ async function loadRemoteData() {
   remoteRequests = (requests.data || []).map(mapRemoteRequest);
   remoteOffers = (offers.data || []).map(mapRemoteOffer);
   remoteReviews = (reviews.data || []).map(mapRemoteReview);
-  remoteBookings = [];
+  remoteBookings = []; remotePets = [];
   if (authSession) {
     const bookings = await supabaseClient.from("bookings").select("*").order("created_at",{ascending:false}).limit(100);
     if (bookings.error) console.error(bookings.error); else remoteBookings = (bookings.data || []).map(mapRemoteBooking);
+    const pets = await supabaseClient.from("pets").select("*").order("created_at",{ascending:false}).limit(50);
+    if (pets.error) console.error(pets.error); else remotePets = (pets.data || []).map(pet => ({...pet,petType:pet.pet_type}));
   }
 }
 async function refreshRemote() {
   try { await loadRemoteData(); } catch (error) { console.error(error); }
   renderRequests(); renderReviews(); renderDashboard(); renderAuthState(); populateControls();
-  if (selectedRequestId && document.querySelector("#detailDialog").open) renderDetail(selectedRequestId);
+  const detailDialog = document.querySelector("#detailDialog");
+  if (selectedRequestId && detailDialog.open) {
+    // A cancelled request leaves the public list, so its detail view is closed instead of staying stale.
+    if (allRequests().some(request => request.id === selectedRequestId)) renderDetail(selectedRequestId);
+    else { selectedRequestId = null; detailDialog.close(); }
+  }
 }
 async function initBackend() {
   const mode = backendMode(window.PAWBID_CONFIG);
@@ -1013,13 +1064,13 @@ async function initBackend() {
 }
 async function syncRequestToSupabase(request) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    if (!authSession) throw new Error(t("notSignedIn"));
+    if (!authSession) throw userError(t("notSignedIn"));
     await syncProfileToApi();
     const data = await apiRequest("/api/requests", {method:"POST", body:request});
     remoteRequests.unshift({...data.request,remote:true,demo:false,offers:[]});
     return data.request.id;
   }
-  if (!supabaseClient || !authSession) throw new Error(t("notSignedIn"));
+  if (!supabaseClient || !authSession) throw userError(t("notSignedIn"));
   await syncProfileToSupabase();
   const payload = {owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,owner_name:state.profile.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF"};
   const {data,error} = await supabaseClient.from("requests").insert(payload).select("*").single();
@@ -1029,14 +1080,14 @@ async function syncRequestToSupabase(request) {
 }
 async function syncOfferToSupabase(offer, request) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    if (!authSession || !request.remote) throw new Error(t("notSignedIn"));
+    if (!authSession || !request.remote) throw userError(t("notSignedIn"));
     await syncProfileToApi();
     const data = await apiRequest("/api/offers", {method:"POST", body:{...offer,requestId:request.id}});
     remoteOffers = remoteOffers.filter(item => item.id !== data.offer.id);
     remoteOffers.unshift({...data.offer,remote:true});
     return true;
   }
-  if (!supabaseClient || !authSession || !request.remote) throw new Error(t("notSignedIn"));
+  if (!supabaseClient || !authSession || !request.remote) throw userError(t("notSignedIn"));
   await syncProfileToSupabase();
   const {data,error} = await supabaseClient.rpc("submit_offer", {
     p_request_id:request.id, p_base_ft:Number(offer.base), p_extras_ft:Number(offer.extras || 0),
@@ -1051,12 +1102,12 @@ async function syncOfferToSupabase(offer, request) {
 }
 async function syncReviewToSupabase(review) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    if (!authSession) throw new Error(t("notSignedIn"));
+    if (!authSession) throw userError(t("notSignedIn"));
     const data = await apiRequest("/api/reviews", {method:"POST", body:review});
     remoteReviews.unshift({...data.review,remote:true,demo:false});
     return true;
   }
-  if (!supabaseClient || !authSession) throw new Error(t("notSignedIn"));
+  if (!supabaseClient || !authSession) throw userError(t("notSignedIn"));
   const payload = {booking_id:review.bookingId,reviewer_profile_id:remoteProfileId,reviewer_name:review.reviewerName,provider_name:review.providerName,context:review.context || null,rating:Number(review.rating),title:review.title,body:review.body};
   const {data,error} = await supabaseClient.from("reviews").insert(payload).select("*").single();
   if (error) throw error;
@@ -1070,7 +1121,7 @@ async function acceptOffer(request, offerId) {
     const {error} = await supabaseClient.rpc("accept_offer", {p_request_id:request.id, p_offer_id:offerId});
     if (error) throw error;
   } else {
-    throw new Error(t("notSignedIn"));
+    throw userError(t("notSignedIn"));
   }
   await refreshRemote();
 }
@@ -1079,6 +1130,31 @@ async function withdrawOffer(offer) {
     await apiRequest(`/api/offers/${offer.id}/withdraw`, {method:"POST"});
   } else {
     const {error} = await supabaseClient.rpc("withdraw_offer", {p_offer_id:offer.id});
+    if (error) throw error;
+  }
+  await refreshRemote();
+}
+async function declineOffer(request, offerId) {
+  if (!isBackendConfigured(window.PAWBID_CONFIG) || !request.remote) {
+    state.offers = state.offers.filter(offer => offer.id !== offerId);
+    saveState(); renderRequests(); renderDashboard(); renderDetail(request.id);
+    return;
+  }
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    await apiRequest(`/api/offers/${offerId}/decline`, {method:"POST"});
+  } else {
+    const {error} = await supabaseClient.rpc("decline_offer", {p_offer_id:offerId});
+    if (error) throw error;
+  }
+  await refreshRemote();
+}
+async function addPet(name, petType) {
+  if (!name) throw userError(t("petName"));
+  if (backendMode(window.PAWBID_CONFIG) === "api") {
+    await apiRequest("/api/pets", {method:"POST", body:{name,petType}});
+  } else {
+    await syncProfileToSupabase();
+    const {error} = await supabaseClient.from("pets").insert({owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,name,pet_type:petType});
     if (error) throw error;
   }
   await refreshRemote();
@@ -1125,6 +1201,11 @@ function showToast(message) {
   toast.hidden = false;
   clearTimeout(showToast.timer);
   showToast.timer = setTimeout(() => { toast.hidden = true; }, 3600);
+}
+// Show the server's own explanation for rule errors (for example a too short offer note)
+// instead of a connection message. Technical backend errors stay generic.
+function toastError(error) {
+  showToast(error?.userFacing && error.message ? error.message : t("syncFailed"));
 }
 function bindOpenButtons() {
   document.querySelectorAll("[data-open-profile]").forEach(button => {
@@ -1176,7 +1257,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
     } catch (error) {
       console.error(error);
       renderDashboard(); populateControls(); updateProfileProgress();
-      showToast(t("syncFailed"));
+      toastError(error);
       return;
     }
   } else {
@@ -1189,10 +1270,11 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
 });
 document.querySelector("#requestForm").addEventListener("submit", async event => {
   event.preventDefault();
+  const form = event.currentTarget;
   const submitter = event.submitter;
   if (submitter && submitter.value === "cancel") return;
   if (!requireMinimumProfile("owner")) return;
-  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  const data = Object.fromEntries(new FormData(form).entries());
   if (Number(data.budgetMax) < Number(data.budgetMin)) {
     showToast(t("invalidBudget"));
     return;
@@ -1208,17 +1290,19 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
       await syncRequestToSupabase(request);
     } catch (error) {
       console.error(error);
-      showToast(t("syncFailed"));
+      toastError(error);
       return;
     }
-    event.currentTarget.reset();
+    form.reset();
+    document.querySelector("#requestDialog").close();
     populateControls();
     renderRequests(); renderDashboard();
     showToast(t("requestSynced"));
   } else {
     state.requests.unshift(request);
     saveState();
-    event.currentTarget.reset();
+    form.reset();
+    document.querySelector("#requestDialog").close();
     populateControls();
     renderRequests(); renderDashboard();
     showToast(t("requestPublished"));
@@ -1229,7 +1313,9 @@ document.querySelector("#authButton").addEventListener("click", async () => {
   if (authSession && backendMode(window.PAWBID_CONFIG) === "api") {
     try { await apiRequest("/api/auth/logout", {method:"POST"}); } catch {}
     apiToken = ""; localStorage.removeItem("pawbid-api-token");
-    authSession = null; remoteProfileId = null; remoteBookings = []; renderAuthState(); showToast(t("authSignedOut"));
+    authSession = null; remoteProfileId = null; remoteBookings = [];
+    await refreshRemote();
+    showToast(t("authSignedOut"));
   } else if (authSession && supabaseClient) {
     await supabaseClient.auth.signOut();
     authSession = null;

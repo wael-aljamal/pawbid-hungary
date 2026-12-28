@@ -585,8 +585,8 @@ begin
   if auth.uid() is null then raise exception 'Sign in required' using errcode = '42501'; end if;
   select * into b from public.bookings where id = p_booking_id for update;
   if not found then raise exception 'Booking not found' using errcode = 'P0002'; end if;
-  if auth.uid() not in (b.owner_user_id, b.provider_user_id) then
-    raise exception 'Not your booking' using errcode = '42501';
+  if b.provider_user_id <> auth.uid() then
+    raise exception 'Only the provider can confirm a booking' using errcode = '42501';
   end if;
   if b.status <> 'pending_confirmation' then
     raise exception 'Booking is not waiting for confirmation' using errcode = '23514';
@@ -682,6 +682,32 @@ begin
   end if;
   perform set_config('pawbid.internal', 'on', true);
   update public.offers set status = 'withdrawn', updated_at = now() where id = p_offer_id returning * into o;
+  perform set_config('pawbid.internal', 'off', true);
+  return o;
+end;
+$$;
+
+create or replace function public.decline_offer(p_offer_id uuid)
+returns public.offers
+language plpgsql security definer set search_path = public as $$
+declare o public.offers;
+declare r public.requests;
+begin
+  if auth.uid() is null then raise exception 'Sign in required' using errcode = '42501'; end if;
+  select * into o from public.offers where id = p_offer_id for update;
+  if not found then raise exception 'Offer not found' using errcode = 'P0002'; end if;
+  select * into r from public.requests where id = o.request_id;
+  if not found or r.owner_user_id <> auth.uid() then
+    raise exception 'Offer not found on your request' using errcode = 'P0002';
+  end if;
+  if r.status <> 'open' then
+    raise exception 'Request is no longer open' using errcode = '23514';
+  end if;
+  if o.status <> 'submitted' then
+    raise exception 'Only submitted offers can be declined' using errcode = '23514';
+  end if;
+  perform set_config('pawbid.internal', 'on', true);
+  update public.offers set status = 'declined', updated_at = now() where id = p_offer_id returning * into o;
   perform set_config('pawbid.internal', 'off', true);
   return o;
 end;
@@ -827,6 +853,7 @@ revoke all on function public.complete_booking(uuid) from public, anon;
 revoke all on function public.cancel_booking(uuid) from public, anon;
 revoke all on function public.cancel_request(uuid) from public, anon;
 revoke all on function public.withdraw_offer(uuid) from public, anon;
+revoke all on function public.decline_offer(uuid) from public, anon;
 revoke all on function public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) from public, anon;
 grant execute on function public.accept_offer(uuid, uuid) to authenticated;
 grant execute on function public.confirm_booking(uuid) to authenticated;
@@ -834,6 +861,7 @@ grant execute on function public.complete_booking(uuid) to authenticated;
 grant execute on function public.cancel_booking(uuid) to authenticated;
 grant execute on function public.cancel_request(uuid) to authenticated;
 grant execute on function public.withdraw_offer(uuid) to authenticated;
+grant execute on function public.decline_offer(uuid) to authenticated;
 grant execute on function public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) to authenticated;
 grant execute on function public.save_care_instructions(uuid, text) to authenticated;
 grant execute on function public.my_profile() to authenticated;

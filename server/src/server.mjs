@@ -73,6 +73,25 @@ function listValue(value) {
   if (Array.isArray(value)) return value.map(cleanText).filter(Boolean);
   return cleanText(value).split(",").map(cleanText).filter(Boolean);
 }
+function isoDate(value) {
+  if (!value) return "";
+  if (value instanceof Date) {
+    const month = String(value.getMonth() + 1).padStart(2, "0");
+    const day = String(value.getDate()).padStart(2, "0");
+    return `${value.getFullYear()}-${month}-${day}`;
+  }
+  return String(value).slice(0, 10);
+}
+// Public directory entry: same safe columns as the hosted public_profiles view.
+// Owner pet details and incomplete profiles are never listed publicly.
+function publicProfileFromRow(row) {
+  return {
+    id: row.id, type: row.profile_type, name: row.display_name, country: row.country_code,
+    city: row.city_name, languages: (row.languages || []).join(", "), experience: row.experience_years,
+    services: (row.services || []).join(", "), about: String(row.about || "").slice(0, 600),
+    minimumComplete: row.minimum_complete, verificationStatus: row.verification_status || "unverified"
+  };
+}
 function profileFromRow(row) {
   if (!row) return null;
   return {
@@ -89,7 +108,7 @@ function requestFromRow(row) {
     id: row.id, owner: row.owner_name, petName: row.pet_name, petType: row.pet_type,
     service: row.service, title: row.title, details: row.details, country: row.country_code,
     city: row.city_name, district: row.district || "", locationType: row.location_type,
-    date: row.preferred_date ? String(row.preferred_date).slice(0,10) : "",
+    date: isoDate(row.preferred_date),
     budgetMin: Number(row.budget_min_ft), budgetMax: Number(row.budget_max_ft),
     status: row.status, acceptedOfferId: row.accepted_offer_id, ownerUserId: row.owner_user_id,
     createdAt: row.created_at
@@ -116,6 +135,7 @@ function bookingFromRow(row) {
 function reviewFromRow(row) {
   return {
     id: row.id, reviewerName: row.reviewer_name, providerName: row.provider_name,
+    reviewerUserId: row.reviewer_user_id,
     context: row.context || "", rating: row.rating, title: row.title, body: row.body,
     requestId: row.request_id, bookingId: row.booking_id, createdAt: row.created_at
   };
@@ -175,8 +195,8 @@ const server = http.createServer(async (req, res) => {
       return send(res,200,{user:{id:user.id,email:user.email}},origin);
     }
     if (path === "/api/profiles" && req.method === "GET") {
-      const rows = await pool.query("select * from profiles order by updated_at desc limit 200");
-      return send(res,200,{profiles:rows.rows.map(profileFromRow)},origin);
+      const rows = await pool.query("select * from profiles where minimum_complete = true order by updated_at desc limit 200");
+      return send(res,200,{profiles:rows.rows.map(publicProfileFromRow)},origin);
     }
     if (path === "/api/profiles/me" && req.method === "GET") {
       const user = await currentUser(req);
@@ -195,7 +215,10 @@ const server = http.createServer(async (req, res) => {
       const mode = body.type === "owner" ? "owner" : "provider";
       const completion = profileCompletion(body, mode);
       if (!cleanText(body.name) || !/^[A-Z]{2}$/.test(cleanText(body.country)) || !cleanText(body.city)) {
-        return send(res,400,{error:"Profile type, name, country and city are required",completion},origin);
+        const error = !cleanText(body.name) ? "Display name is required"
+          : !/^[A-Z]{2}$/.test(cleanText(body.country)) ? "Choose a supported country"
+          : "City is required";
+        return send(res,400,{error,completion},origin);
       }
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[body.country]);
       // minimum_complete and verification_status are never taken from input; migration 0003 recomputes the flag too.
@@ -243,7 +266,7 @@ const server = http.createServer(async (req, res) => {
       return send(res,deleted.rowCount ? 200 : 404,{ok:Boolean(deleted.rowCount)},origin);
     }
     if (path === "/api/requests" && req.method === "GET") {
-      const rows = await pool.query("select * from requests where status in ('open','accepted') order by created_at desc limit 200");
+      const rows = await pool.query("select * from requests where status in ('open','accepted','scheduled','completed') order by created_at desc limit 200");
       return send(res,200,{requests:rows.rows.map(requestFromRow)},origin);
     }
     if (path === "/api/requests" && req.method === "POST") {
@@ -255,7 +278,13 @@ const server = http.createServer(async (req, res) => {
       const completion = profileCompletion(profile, "owner");
       if (!completion.complete) return send(res,422,{error:"Minimum owner profile is incomplete",completion},origin);
       const request = {...body, owner:profile.name, country:body.country || profile.country, city:body.city || profile.city};
-      if (!validateRequest(request)) return send(res,400,{error:"Invalid request"},origin);
+      if (!validateRequest(request)) {
+        const error = !/^[A-Z]{2}$/.test(cleanText(request.country)) ? "Choose a supported country"
+          : !["home","provider","either","online"].includes(request.locationType) ? "Choose a valid location type"
+          : !(Number(request.budgetMin) >= 0) || !(Number(request.budgetMax) >= Number(request.budgetMin)) ? "Budget range is not valid"
+          : "Request needs a title, details, pet, service and city";
+        return send(res,400,{error},origin);
+      }
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[request.country]);
       const saved = await pool.query(
         `insert into requests(owner_profile_id,owner_user_id,owner_name,pet_name,pet_type,service,title,details,country_code,city_name,district,location_type,preferred_date,budget_min_ft,budget_max_ft)
@@ -368,11 +397,13 @@ const server = http.createServer(async (req, res) => {
         if (!isOwner && !isProvider) throw new HttpError(403,"Not your booking");
         if (action === "confirm") {
           if (booking.status !== "pending_confirmation") throw new HttpError(409,"Booking is not waiting for confirmation");
+          if (!isProvider) throw new HttpError(403,"Only the provider can confirm a booking");
           await client.query("update bookings set status='confirmed',updated_at=now() where id=$1",[booking.id]);
         } else if (action === "complete") {
           if (booking.status !== "confirmed" && booking.status !== "in_progress") throw new HttpError(409,"Only confirmed bookings can be completed");
           if (!isOwner) throw new HttpError(403,"Only the owner can mark a booking completed");
           await client.query("update bookings set status='completed',completed_at=now(),updated_at=now() where id=$1",[booking.id]);
+          await client.query("update requests set status='completed',updated_at=now() where id=$1",[booking.request_id]);
         } else {
           if (!["pending_confirmation","confirmed","in_progress"].includes(booking.status)) throw new HttpError(409,"Booking cannot be cancelled now");
           const next = isOwner ? "cancelled_by_owner" : "cancelled_by_provider";
@@ -409,7 +440,14 @@ const server = http.createServer(async (req, res) => {
       const completion = profileCompletion(profile, "provider");
       if (!completion.complete) return send(res,422,{error:"Minimum provider profile is incomplete",completion},origin);
       const offer = {...body, provider:profile.name, profileType:profile.type, experience:profile.experience};
-      if (!validateOffer(offer)) return send(res,400,{error:"Invalid offer"},origin);
+      if (!validateOffer(offer)) {
+        const noteLength = cleanText(offer.note).length;
+        const termsLength = cleanText(offer.cancellation).length;
+        const error = noteLength < 10 ? "Offer note needs at least 10 characters"
+          : termsLength < 10 || termsLength > 300 ? "Cancellation terms need 10 to 300 characters"
+          : "Offer prices must be zero or more";
+        return send(res,400,{error},origin);
+      }
       const reqRows = await pool.query("select * from requests where id=$1",[body.requestId]);
       const request = reqRows.rows[0];
       if (!request) return send(res,404,{error:"Request not found"},origin);
@@ -443,6 +481,19 @@ const server = http.createServer(async (req, res) => {
       await pool.query("update offers set status='withdrawn',updated_at=now() where id=$1",[offer.id]);
       return send(res,200,{ok:true},origin);
     }
+    const offerDecline = path.match(/^\/api\/offers\/([0-9a-f-]{36})\/decline$/i);
+    if (offerDecline && req.method === "POST") {
+      const user = await currentUser(req);
+      if (!user) return send(res,401,{error:"Sign in required"},origin);
+      const rows = await pool.query(
+        "select o.* from offers o join requests r on r.id=o.request_id where o.id=$1 and r.owner_user_id=$2 and r.status='open' for update of o",
+        [offerDecline[1],user.id]);
+      const offer = rows.rows[0];
+      if (!offer) return send(res,404,{error:"Offer not found on your open request"},origin);
+      if (offer.status !== "submitted") return send(res,409,{error:"Only submitted offers can be declined"},origin);
+      await pool.query("update offers set status='declined',updated_at=now() where id=$1",[offer.id]);
+      return send(res,200,{ok:true},origin);
+    }
     if (path === "/api/reviews" && req.method === "GET") {
       const rows = await pool.query("select * from reviews where status='published' order by created_at desc limit 200");
       return send(res,200,{reviews:rows.rows.map(reviewFromRow)},origin);
@@ -452,18 +503,25 @@ const server = http.createServer(async (req, res) => {
       if (!user) return send(res,401,{error:"Sign in required"},origin);
       const body = await readJson(req);
       if (!/^[0-9a-f-]{36}$/i.test(String(body.bookingId || ""))) return send(res,400,{error:"A completed booking is required to review"},origin);
-      if (!validateReview(body)) return send(res,400,{error:"Review needs provider, rating 1 to 5, title and at least 20 characters"},origin);
       const bookingRows = await pool.query("select * from bookings where id=$1",[body.bookingId]);
       const booking = bookingRows.rows[0];
       if (!booking) return send(res,404,{error:"Booking not found"},origin);
       if (booking.owner_user_id !== user.id && booking.provider_user_id !== user.id) return send(res,403,{error:"Only booking participants can review"},origin);
       if (booking.status !== "completed") return send(res,409,{error:"Reviews are only allowed after the booking is completed"},origin);
+      // Names are copied from the booking's offer and request, never trusted from the browser.
+      // The owner reviews the provider; the provider reviews the owner (provider_name is then the owner's name).
       const offerRows = await pool.query("select provider_name from offers where id=$1",[booking.offer_id]);
-      const providerName = offerRows.rows[0]?.provider_name || cleanText(body.providerName);
+      const requestRows = await pool.query("select owner_name from requests where id=$1",[booking.request_id]);
+      const providerName = booking.provider_user_id === user.id
+        ? (requestRows.rows[0]?.owner_name || cleanText(body.providerName))
+        : (offerRows.rows[0]?.provider_name || cleanText(body.providerName));
+      const profileRows = await pool.query("select display_name from profiles where user_id=$1 order by updated_at desc limit 1",[user.id]);
+      const reviewerName = profileRows.rows[0]?.display_name || cleanText(body.reviewerName);
+      if (!validateReview({...body, reviewerName, providerName})) return send(res,400,{error:"Review needs your profile name, rating 1 to 5, title and at least 20 characters"},origin);
       const saved = await pool.query(
         `insert into reviews(booking_id,request_id,reviewer_user_id,reviewer_name,provider_name,context,rating,title,body)
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning *`,
-        [booking.id,booking.request_id,user.id,cleanText(body.reviewerName),providerName,
+        [booking.id,booking.request_id,user.id,reviewerName,providerName,
          cleanText(body.context)||null,Number(body.rating),cleanText(body.title),cleanText(body.body)]
       ).catch(error => {
         if (error.code === "23505") throw new HttpError(409,"You already reviewed this booking");
@@ -501,7 +559,11 @@ const server = http.createServer(async (req, res) => {
         return send(res,deleted.rowCount ? 200 : 404,{ok:Boolean(deleted.rowCount)},origin);
       }
       const body = await readJson(req);
-      if (!validateReview(body)) return send(res,400,{error:"Invalid review"},origin);
+      const existing = await pool.query("select reviewer_name,provider_name from reviews where id=$1 and reviewer_user_id=$2",[reviewMatch[1],user.id]);
+      if (!existing.rows[0]) return send(res,404,{error:"Review not found or not yours"},origin);
+      if (!validateReview({...body, reviewerName: existing.rows[0].reviewer_name, providerName: existing.rows[0].provider_name})) {
+        return send(res,400,{error:"Review needs a rating 1 to 5, title and at least 20 characters"},origin);
+      }
       const saved = await pool.query(
         `update reviews set context=$1,rating=$2,title=$3,body=$4,updated_at=now()
          where id=$5 and reviewer_user_id=$6 returning *`,

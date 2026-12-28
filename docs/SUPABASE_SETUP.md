@@ -23,7 +23,7 @@ The schema enforces the minimum profile in the database:
 - An offer can be inserted only by an authenticated provider whose provider profile has `minimum_complete = true`.
 - Reviews require a completed booking, only booking participants can review, and each participant can review once.
 - Offers require cancellation and rescheduling terms of 10 to 300 characters.
-- Booking status changes go through RPCs: accept, confirm, complete, cancel, withdraw and care instructions.
+- Booking status changes go through RPCs: accept, decline, confirm, complete, cancel, withdraw and care instructions.
 - PawBid takes no payment yet. Owner and provider agree payment directly and confirm the total before care starts.
 - Public visitors can read published profiles, open requests, submitted offers and published reviews.
 - Pets and bookings are private to their participants.
@@ -43,6 +43,7 @@ drop function if exists public.complete_booking(uuid) cascade;
 drop function if exists public.cancel_booking(uuid) cascade;
 drop function if exists public.cancel_request(uuid) cascade;
 drop function if exists public.withdraw_offer(uuid) cascade;
+drop function if exists public.decline_offer(uuid) cascade;
 drop function if exists public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) cascade;
 drop function if exists public.save_care_instructions(uuid, text) cascade;
 drop function if exists public.my_profile() cascade;

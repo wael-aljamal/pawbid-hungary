@@ -32,6 +32,7 @@ Passwords need at least 10 characters and are hashed with Node crypto scrypt. Lo
 - `DELETE /api/pets/:id`
 
 One user can hold one profile per profile type.
+`GET /api/profiles` is the public directory: it lists only profiles with `minimumComplete: true` and never includes owner pet details (pet name, type, age, weight, temperament) or more than 600 characters of `about`. `GET /api/profiles/me` returns the signed-in user's own full profiles, including pet details.
 
 ## Requests and offers
 
@@ -54,6 +55,8 @@ Server-side gates:
 - `POST /api/offers/:id/withdraw` withdraws the provider's own submitted offer.
 - `POST /api/requests/:id/cancel` cancels the owner's own open request and declines its submitted offers.
 - `POST /api/bookings/:id/confirm` (provider), `/complete` (owner, confirmed bookings only, also completes the request) and `/cancel` (participant, active bookings only).
+- `POST /api/offers/:id/decline` (request owner, open request, submitted offer) declines one offer. Pets: `GET/POST /api/pets`, `DELETE /api/pets/:id`, used by the dashboard My pets card.
+- Only the provider can confirm a booking; the owner or anyone else gets 403. Completing a booking also sets the request to `completed`. `GET /api/requests` lists open, accepted, scheduled and completed requests.
 - `POST /api/bookings/:id/care` saves care instructions (participant, active booking, up to 2000 characters).
 
 ## Reviews
@@ -63,7 +66,7 @@ Server-side gates:
 - `PATCH /api/reviews/:id`
 - `DELETE /api/reviews/:id`
 
-Reviews require a signed-in user, a `bookingId` of a completed booking the user took part in, rating 1 to 5, title and body of at least 20 characters. `provider_name`, `reviewer_name` and `request_id` are copied from the booking and offer on the server. One review per booking per reviewer. Only the author can update or delete a review.
+Reviews require a signed-in user, a `bookingId` of a completed booking the user took part in, rating 1 to 5, title and body of at least 20 characters. `provider_name`, `reviewer_name` and `request_id` are copied from the booking, offer, request and the reviewer's profile on the server, never from the request body. When the owner reviews, `providerName` is the provider's offer name; when the provider reviews the owner, `providerName` is the owner's request name. Each review also returns `reviewerUserId`. One review per booking per reviewer. Only the author can update or delete a review, and `PATCH /api/reviews/:id` only needs `context`, `rating`, `title` and `body`.
 ## Moderation
 - `POST /api/reports` with `targetType` (`request`, `offer`, `review`, `profile`), `targetId` and `reason` (5 to 1000 characters). Signed-in users only.
 ## Errors and limits

@@ -101,6 +101,22 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     const o = await call("PUT", "/api/profiles/me", { ...groomerProfile, name: "Out Sider" }, outsider);
     assert.equal(o.body.profile.minimumComplete, true);
   });
+  await t.test("public profile list hides pet details and incomplete profiles", async () => {
+    const incomplete = await call("PUT", "/api/profiles/me", { type: "owner", name: "Half Done", country: "HU", city: "Budapest" }, outsider);
+    assert.equal(incomplete.status, 200);
+    assert.equal(incomplete.body.profile.minimumComplete, false);
+    const list = await call("GET", "/api/profiles");
+    assert.equal(list.status, 200);
+    assert.ok(list.body.profiles.some(p => p.name === "Test Owner"), "complete profiles are listed");
+    assert.ok(list.body.profiles.every(p => p.minimumComplete === true), "incomplete profiles are not listed");
+    const ownerEntry = list.body.profiles.find(p => p.name === "Test Owner");
+    assert.equal(ownerEntry.petName, undefined, "owner pet details are not public");
+    assert.equal(ownerEntry.petTemperament, undefined);
+    assert.equal(ownerEntry.petWeight, undefined);
+    assert.ok(ownerEntry.about.length <= 600);
+    const mine = await call("GET", "/api/profiles/me", undefined, owner);
+    assert.equal(mine.body.profile.petName, "Mokka", "the owner still sees their own pet details");
+  });
 
   let requestId;
   let offerA;
@@ -116,7 +132,17 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     assert.equal(created.status, 201);
     assert.equal(created.body.request.status, "open");
     assert.equal(created.body.request.acceptedOfferId, null);
+    assert.equal(created.body.request.date, "", "no preferred date stays empty");
     requestId = created.body.request.id;
+    const dated = await call("POST", "/api/requests", {
+      title: "Walk for Mokka", details: "One hour walk in the park, on lead.", petName: "Mokka",
+      petType: "dog", service: "walking", country: "HU", city: "Budapest", locationType: "home",
+      date: "2027-01-15", budgetMin: 3000, budgetMax: 6000
+    }, owner);
+    assert.equal(dated.status, 201);
+    assert.equal(dated.body.request.date, "2027-01-15", "preferred date is returned as YYYY-MM-DD");
+    const cancelledDated = await call("POST", `/api/requests/${dated.body.request.id}/cancel`, {}, owner);
+    assert.equal(cancelledDated.status, 200);
   });
 
   await t.test("offers: checks and server-forced status", async () => {
@@ -182,6 +208,8 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     assert.equal(early.status, 409);
     const strangerConfirm = await call("POST", `/api/bookings/${bookingId}/confirm`, {}, outsider);
     assert.equal(strangerConfirm.status, 403);
+    const ownerConfirm = await call("POST", `/api/bookings/${bookingId}/confirm`, {}, owner);
+    assert.equal(ownerConfirm.status, 403, "only the provider confirms a booking");
     const confirmed = await call("POST", `/api/bookings/${bookingId}/confirm`, {}, vet);
     assert.equal(confirmed.status, 200);
     assert.equal(confirmed.body.booking.status, "confirmed");
@@ -190,15 +218,29 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     const completed = await call("POST", `/api/bookings/${bookingId}/complete`, {}, owner);
     assert.equal(completed.status, 200);
     assert.equal(completed.body.booking.status, "completed");
+    const completedRequest = await call("GET", `/api/requests/${requestId}`);
+    assert.equal(completedRequest.body.request.status, "completed", "completing a booking completes its request");
+    const listed = await call("GET", "/api/requests");
+    assert.ok(listed.body.requests.some(r => r.id === requestId && r.status === "completed"), "completed requests stay listed");
     const strangerReview = await call("POST", "/api/reviews", { bookingId, reviewerName: "Outsider", providerName: "Dr Test", rating: 5, title: "Not mine", body: "Someone outside the booking tries to leave a review." }, outsider);
     assert.equal(strangerReview.status, 403);
-    const ownerReview = await call("POST", "/api/reviews", { bookingId, reviewerName: "Test Owner", providerName: "Anything", rating: 5, title: "Great visit", body: "Clear total, calm handling and on time." }, owner);
+    const ownerReview = await call("POST", "/api/reviews", { bookingId, reviewerName: "Fake Name", providerName: "Anything", rating: 5, title: "Great visit", body: "Clear total, calm handling and on time." }, owner);
     assert.equal(ownerReview.status, 201);
+    assert.equal(ownerReview.body.review.providerName, "Dr Test", "owner reviews the provider's offer name");
+    assert.equal(ownerReview.body.review.reviewerName, "Test Owner", "reviewer name comes from the reviewer's profile");
+    assert.ok(ownerReview.body.review.reviewerUserId, "review exposes the reviewer user id for dashboards");
     assert.equal(ownerReview.body.review.providerName, "Dr Test");
     const duplicate = await call("POST", "/api/reviews", { bookingId, reviewerName: "Test Owner", providerName: "Dr Test", rating: 4, title: "Again", body: "Second review for the same booking should fail." }, owner);
     assert.equal(duplicate.status, 409);
-    const providerReview = await call("POST", "/api/reviews", { bookingId, reviewerName: "Dr Test", providerName: "Test Owner", rating: 5, title: "Good owner", body: "Owner was ready and followed instructions." }, vet);
+    const providerReview = await call("POST", "/api/reviews", { bookingId, reviewerName: "Dr Test", providerName: "Wrong Name", rating: 5, title: "Good owner", body: "Owner was ready and followed instructions." }, vet);
     assert.equal(providerReview.status, 201);
+    assert.equal(providerReview.body.review.providerName, "Test Owner", "provider reviewing the owner names the owner, not themselves");
+    assert.equal(providerReview.body.review.reviewerName, "Dr Test");
+    const patched = await call("PATCH", `/api/reviews/${providerReview.body.review.id}`, { rating: 4, title: "Good owner, updated", body: "Owner was ready, followed instructions and updated the notes." }, vet);
+    assert.equal(patched.status, 200, "editing a review does not need names resent");
+    assert.equal(patched.body.review.rating, 4);
+    const outsiderPatch = await call("PATCH", `/api/reviews/${providerReview.body.review.id}`, { rating: 1, title: "Hijack", body: "Someone else tries to rewrite this review text." }, owner);
+    assert.equal(outsiderPatch.status, 404);
   });
 
   await t.test("withdraw, cancel and re-offer rules", async () => {
