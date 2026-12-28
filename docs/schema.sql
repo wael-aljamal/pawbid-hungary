@@ -289,3 +289,8 @@ insert into public.cities (country_code,name,timezone,active) values
   ('HU','Zalaegerszeg','Europe/Budapest',true),('HU','Sopron','Europe/Budapest',true),
   ('HU','Eger','Europe/Budapest',true),('HU','Szentendre','Europe/Budapest',true)
 on conflict (country_code,name) do update set timezone=excluded.timezone,active=excluded.active;
+
+-- Data API privileges. RLS policies above still control which rows are visible.
+grant select on public.countries, public.cities, public.profiles, public.requests, public.offers, public.reviews to anon, authenticated;
+grant insert, update, delete on public.profiles, public.pets, public.requests, public.offers, public.bookings, public.reviews to authenticated;
+grant select on public.pets, public.bookings to authenticated;
