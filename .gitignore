@@ -1,0 +1,7 @@
+.env
+node_modules/
+server/node_modules/
+backups/
+*.dump
+*.sql.gz
+.DS_Store
