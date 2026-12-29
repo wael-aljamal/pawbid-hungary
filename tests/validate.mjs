@@ -72,6 +72,8 @@ function elementStub() {
 }
 const sandbox = {
   console,
+  setTimeout,
+  clearTimeout,
   localStorage:{getItem:() => null,setItem:() => {}},
   document:{
     documentElement:{},
@@ -89,7 +91,7 @@ const {
   translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews,
   offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating,
   hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity,
-  oauthLinkVerdict, oauthErrorKey
+  oauthLinkVerdict, oauthErrorKey, isNetworkError, clientUuid, retryNetwork, setProfile, ownerProfile, providerProfile, allProfiles
 } = sandbox.module.exports;
 
 const englishKeys = Object.keys(translations.en).sort();
@@ -280,4 +282,40 @@ const api = fs.readFileSync(new URL("../docs/API.md", import.meta.url), "utf8");
 assert.ok(api.includes("canAutoLinkAccount"));
 const portableLogic = fs.readFileSync(new URL("../server/src/logic.mjs", import.meta.url), "utf8");
 assert.match(portableLogic, /export function canAutoLinkAccount/);
+
+// Dual profiles and reliable writes
+for (const key of ["syncUncertain","addOwnerProfile","addProviderProfile","editProfile","dualProfileNote"]) {
+  for (const code of ["en","hu","ar"]) assert.ok(translations[code][key]?.trim(), `${code}.${key} exists`);
+}
+assert.doesNotMatch(translations.en.syncFailed, /Nothing was stored/, "network copy never falsely claims nothing stored");
+assert.equal(isNetworkError(new TypeError("Failed to fetch")), true);
+assert.equal(isNetworkError(new Error("permission denied")), false);
+assert.match(clientUuid(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+let attempts = 0;
+const recovered = await retryNetwork(async () => { attempts++; throw new TypeError("Failed to fetch"); }, async () => ({id:"landed"}));
+assert.equal(recovered.id, "landed", "lost response reconciles to committed row");
+assert.equal(attempts, 1, "reconciled write is not repeated");
+attempts = 0;
+const retried = await retryNetwork(async () => { attempts++; if (attempts < 3) throw new TypeError("Failed to fetch"); return "ok"; }, async () => null);
+assert.equal(retried, "ok");
+assert.equal(attempts, 3);
+await assert.rejects(() => retryNetwork(async () => { throw new Error("permission denied"); }), /permission denied/);
+setProfile({...completeOwner});
+setProfile({...completeProvider});
+assert.equal(ownerProfile().type, "owner", "provider profile does not replace owner");
+assert.equal(providerProfile().type, "vet", "owner profile does not replace provider");
+assert.equal(allProfiles().length, 2, "one account holds owner and provider profiles");
+for (const needle of ["function public.my_profiles", "auth.uid() = provider_user_id", "status in ('submitted','declined','withdrawn')", "grant insert (id, owner_profile_id", "grant insert (id, booking_id", "grant insert (id, owner_profile_id, owner_user_id, name"]) {
+  assert.ok(schema.includes(needle), `canonical schema includes ${needle}`);
+}
+const migration0007 = fs.readFileSync(new URL("../docs/migrations/0007_dual_profiles_reliable_writes_hosted.sql", import.meta.url), "utf8");
+for (const needle of ["my_profiles", "offers_public_read", "status = 'submitted'", "revoke insert, update, delete", "grant insert (id, owner_profile_id", "grant insert (id, booking_id"]) assert.ok(migration0007.includes(needle), `0007 includes ${needle}`);
+assert.doesNotMatch(migration0007, /—/);
+assert.match(js, /rpc\("my_profiles"\)/, "client loads every profile");
+assert.match(js, /Promise\.allSettled/, "one failed read does not blank other collections");
+assert.match(js, /request\.remoteId = id/, "request write carries a stable reconciliation id");
+assert.doesNotMatch(js, /\.upsert\(payload,\{onConflict:"user_id,profile_type"\}\)/, "profile update does not rewrite protected identity columns");
+const serverSource = fs.readFileSync(new URL("../server/src/server.mjs", import.meta.url), "utf8");
+assert.match(serverSource, /o\.provider_user_id=\$2 or r\.owner_user_id=\$2/, "portable decided offers stay visible to participants");
+assert.match(serverSource, /status in \('submitted','declined','withdrawn'\)/, "portable offer resubmission reopens decided offer");
 console.log(`Validated ${englishKeys.length} translation keys, ${profileTypes.length} profile types, ${demoRequests.length} demo requests, minimum-profile gates, reviews, portable API mode and public config safety.`);

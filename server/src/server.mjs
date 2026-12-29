@@ -249,13 +249,17 @@ const server = http.createServer(async (req, res) => {
       const profile = await pool.query("select * from profiles where user_id=$1 and profile_type='owner'",[user.id]);
       if (!profile.rows[0]) return send(res,422,{error:"Create an owner profile first"},origin);
       if (!cleanText(body.name) || !body.petType) return send(res,400,{error:"Pet name and type required"},origin);
+      const petId = /^[0-9a-f-]{36}$/i.test(String(body.id || "")) ? body.id : null;
       const saved = await pool.query(
-        `insert into pets(owner_profile_id,owner_user_id,name,pet_type,breed,age_years,weight_kg,temperament,medical_notes)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning *`,
-        [profile.rows[0].id,user.id,cleanText(body.name),body.petType,cleanText(body.breed)||null,
+        `insert into pets(id,owner_profile_id,owner_user_id,name,pet_type,breed,age_years,weight_kg,temperament,medical_notes)
+         values (coalesce($1::uuid, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10)
+         on conflict (id) do update set name=excluded.name,pet_type=excluded.pet_type,updated_at=now()
+         where pets.owner_user_id=excluded.owner_user_id returning *`,
+        [petId,profile.rows[0].id,user.id,cleanText(body.name),body.petType,cleanText(body.breed)||null,
          body.ageYears == null ? null : Number(body.ageYears),body.weightKg == null ? null : Number(body.weightKg),
          cleanText(body.temperament)||null,cleanText(body.medicalNotes)||null]
       );
+      if (!saved.rows[0]) return send(res,409,{error:"Pet id already belongs to another account"},origin);
       return send(res,201,{pet:saved.rows[0]},origin);
     }
     const petMatch = path.match(/^\/api\/pets\/([0-9a-f-]{36})$/i);
@@ -286,13 +290,17 @@ const server = http.createServer(async (req, res) => {
         return send(res,400,{error},origin);
       }
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[request.country]);
+      const requestId = /^[0-9a-f-]{36}$/i.test(String(body.id || "")) ? body.id : null;
       const saved = await pool.query(
-        `insert into requests(owner_profile_id,owner_user_id,owner_name,pet_name,pet_type,service,title,details,country_code,city_name,region,district,location_type,preferred_date,budget_min_ft,budget_max_ft)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) returning *`,
-        [profileRows.rows[0].id,user.id,profile.name,cleanText(request.petName),request.petType,request.service,
+        `insert into requests(id,owner_profile_id,owner_user_id,owner_name,pet_name,pet_type,service,title,details,country_code,city_name,region,district,location_type,preferred_date,budget_min_ft,budget_max_ft)
+         values (coalesce($1::uuid, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+         on conflict (id) do update set title=excluded.title,details=excluded.details,updated_at=now()
+         where requests.owner_user_id=excluded.owner_user_id and requests.status='open' returning *`,
+        [requestId,profileRows.rows[0].id,user.id,profile.name,cleanText(request.petName),request.petType,request.service,
          cleanText(request.title),cleanText(request.details),request.country,cleanText(request.city),
          cleanText(request.region).slice(0,120)||null,cleanText(request.district)||null,request.locationType,request.date||null,Number(request.budgetMin),Number(request.budgetMax)]
       );
+      if (!saved.rows[0]) return send(res,409,{error:"Request id already exists or is no longer open"},origin);
       return send(res,201,{request:requestFromRow(saved.rows[0])},origin);
     }
     const requestMatch = path.match(/^\/api\/requests\/([0-9a-f-]{36})$/i);
@@ -423,9 +431,13 @@ const server = http.createServer(async (req, res) => {
     if (path === "/api/offers" && req.method === "GET") {
       const requestId = url.searchParams.get("requestId");
       if (requestId && !/^[0-9a-f-]{36}$/i.test(requestId)) return send(res,400,{error:"Invalid requestId"},origin);
+      const user = await currentUser(req);
+      const visibility = user
+        ? "(o.status in ('submitted','accepted') or o.provider_user_id=$2 or r.owner_user_id=$2)"
+        : "o.status in ('submitted','accepted')";
       const rows = requestId
-        ? await pool.query("select * from offers where request_id=$1 and status in ('submitted','accepted') order by total_ft asc",[requestId])
-        : await pool.query("select * from offers where status in ('submitted','accepted') order by created_at desc limit 200");
+        ? await pool.query(`select o.* from offers o join requests r on r.id=o.request_id where o.request_id=$1 and ${visibility} order by o.total_ft asc`, user ? [requestId,user.id] : [requestId])
+        : await pool.query(`select o.* from offers o join requests r on r.id=o.request_id where ${visibility.replaceAll("$2","$1")} order by o.created_at desc limit 200`, user ? [user.id] : []);
       return send(res,200,{offers:rows.rows.map(offerFromRow)},origin);
     }
     if (path === "/api/offers" && req.method === "POST") {
@@ -454,14 +466,14 @@ const server = http.createServer(async (req, res) => {
       if (request.owner_user_id === user.id) return send(res,409,{error:"You cannot send an offer on your own request"},origin);
       if (request.status !== "open") return send(res,409,{error:"This request is no longer open for offers"},origin);
       const existing = await pool.query("select status from offers where request_id=$1 and provider_user_id=$2",[body.requestId,user.id]);
-      if (existing.rows[0] && existing.rows[0].status !== "submitted") {
+      if (existing.rows[0] && !["submitted","declined","withdrawn"].includes(existing.rows[0].status)) {
         return send(res,409,{error:"This offer was already decided and cannot be changed"},origin);
       }
       const saved = await pool.query(
         `insert into offers(request_id,provider_profile_id,provider_user_id,provider_name,profile_type,experience_years,base_ft,extras_ft,medicine_ft,travel_ft,available_text,included_text,cancellation_terms)
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
-         on conflict (request_id,provider_user_id) do update set base_ft=excluded.base_ft,extras_ft=excluded.extras_ft,medicine_ft=excluded.medicine_ft,travel_ft=excluded.travel_ft,available_text=excluded.available_text,included_text=excluded.included_text,cancellation_terms=excluded.cancellation_terms,updated_at=now()
-         where offers.status='submitted'
+         on conflict (request_id,provider_user_id) do update set provider_profile_id=excluded.provider_profile_id,provider_name=excluded.provider_name,profile_type=excluded.profile_type,experience_years=excluded.experience_years,status='submitted',base_ft=excluded.base_ft,extras_ft=excluded.extras_ft,medicine_ft=excluded.medicine_ft,travel_ft=excluded.travel_ft,available_text=excluded.available_text,included_text=excluded.included_text,cancellation_terms=excluded.cancellation_terms,updated_at=now()
+         where offers.status in ('submitted','declined','withdrawn')
          returning *`,
         [body.requestId,profileRows.rows[0].id,user.id,profile.name,profile.type,profile.experience,
          Number(body.base),Number(body.extras||0),Number(body.medicine||0),Number(body.travel||0),
@@ -515,13 +527,16 @@ const server = http.createServer(async (req, res) => {
       const providerName = booking.provider_user_id === user.id
         ? (requestRows.rows[0]?.owner_name || cleanText(body.providerName))
         : (offerRows.rows[0]?.provider_name || cleanText(body.providerName));
-      const profileRows = await pool.query("select display_name from profiles where user_id=$1 order by updated_at desc limit 1",[user.id]);
+      const profileRows = await pool.query("select id,display_name from profiles where user_id=$1 and (($2::boolean and profile_type<>'owner') or (not $2::boolean and profile_type='owner')) order by updated_at desc limit 1",[user.id,booking.provider_user_id === user.id]);
       const reviewerName = profileRows.rows[0]?.display_name || cleanText(body.reviewerName);
       if (!validateReview({...body, reviewerName, providerName})) return send(res,400,{error:"Review needs your profile name, rating 1 to 5, title and at least 20 characters"},origin);
+      const reviewId = /^[0-9a-f-]{36}$/i.test(String(body.id || "")) ? body.id : null;
       const saved = await pool.query(
-        `insert into reviews(booking_id,request_id,reviewer_user_id,reviewer_name,provider_name,context,rating,title,body)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning *`,
-        [booking.id,booking.request_id,user.id,reviewerName,providerName,
+        `insert into reviews(id,booking_id,request_id,reviewer_user_id,reviewer_profile_id,reviewer_name,provider_name,context,rating,title,body)
+         values (coalesce($1::uuid, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+         on conflict (booking_id,reviewer_user_id) do update set rating=excluded.rating,title=excluded.title,body=excluded.body,context=excluded.context,updated_at=now()
+         returning *`,
+        [reviewId,booking.id,booking.request_id,user.id,profileRows.rows[0]?.id || null,reviewerName,providerName,
          cleanText(body.context)||null,Number(body.rating),cleanText(body.title),cleanText(body.body)]
       ).catch(error => {
         if (error.code === "23505") throw new HttpError(409,"You already reviewed this booking");

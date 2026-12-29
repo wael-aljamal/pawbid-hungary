@@ -1,5 +1,5 @@
 -- PawBid canonical hosted Supabase schema.
--- ONE fresh-install schema for the test project: final state after 0001 + 0002 + 0003 + 0004 + 0005.
+-- ONE fresh-install schema for the test project: final state after 0001 + 0002 + 0003 + 0004 + 0005 + 0007.
 -- Account linking guard (optional hosted migration 0006_identity_link_guard_hosted.sql) lives on
 -- Supabase Auth's own auth.identities table and is documented in docs/SUPABASE_SETUP.md section 3d.
 -- Run this file alone in the Supabase SQL Editor on a new project, or after the test reset
@@ -265,7 +265,11 @@ drop policy if exists requests_delete_own on public.requests;
 create policy requests_delete_own on public.requests for delete to authenticated using (auth.uid() = owner_user_id);
 
 drop policy if exists offers_public_read on public.offers;
-create policy offers_public_read on public.offers for select using (status in ('submitted','accepted'));
+create policy offers_public_read on public.offers for select using (
+  status in ('submitted','accepted')
+  or auth.uid() = provider_user_id
+  or exists (select 1 from public.requests r where r.id = offers.request_id and r.owner_user_id = auth.uid())
+);
 drop policy if exists offers_insert_own on public.offers;
 create policy offers_insert_own on public.offers for insert to authenticated with check (
   auth.uid() = provider_user_id
@@ -786,11 +790,16 @@ begin
     greatest(p_base_ft, 0), greatest(coalesce(p_extras_ft, 0), 0), greatest(coalesce(p_medicine_ft, 0), 0),
     greatest(coalesce(p_travel_ft, 0), 0), p_available_text, p_included_text, p_excluded_text, btrim(p_cancellation_terms))
   on conflict (request_id, provider_user_id) do update set
+    provider_profile_id = excluded.provider_profile_id,
+    provider_name = excluded.provider_name,
+    profile_type = excluded.profile_type,
+    experience_years = excluded.experience_years,
+    status = 'submitted',
     base_ft = excluded.base_ft, extras_ft = excluded.extras_ft, medicine_ft = excluded.medicine_ft,
     travel_ft = excluded.travel_ft, available_text = excluded.available_text,
     included_text = excluded.included_text, excluded_text = excluded.excluded_text,
     cancellation_terms = excluded.cancellation_terms, updated_at = now()
-  where public.offers.status = 'submitted'
+  where public.offers.status in ('submitted','declined','withdrawn')
   returning * into o;
   if o.id is null then
     raise exception 'This offer was already decided and cannot be changed' using errcode = '23514';
@@ -835,6 +844,14 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.my_profile() from public, anon;
 grant execute on function public.my_profile() to authenticated;
+grant execute on function public.my_profiles() to authenticated;
+create or replace function public.my_profiles()
+returns setof public.profiles
+language sql stable security definer set search_path = public as $$
+  select * from public.profiles where user_id = auth.uid() order by profile_type, updated_at desc;
+$$;
+revoke all on function public.my_profiles() from public, anon;
+grant execute on function public.my_profiles() to authenticated;
 
 -- 7. Privacy and final Data API grants: stop exposing every profile column (owner pet details, free text) to anonymous visitors.
 --    Public pages read the view below; a signed-in user still sees their own full row through RLS.
@@ -862,7 +879,7 @@ grant update (display_name, country_code, city_id, city_name, region, languages,
   about, pet_name, pet_type, pet_age_years, pet_weight_kg, pet_temperament)
   on public.profiles to authenticated;
 grant delete on public.profiles to authenticated;
-grant insert (owner_profile_id, owner_user_id, owner_name, pet_id, pet_name, pet_type, service, title, details,
+grant insert (id, owner_profile_id, owner_user_id, owner_name, pet_id, pet_name, pet_type, service, title, details,
   country_code, city_id, city_name, region, district, location_type, preferred_date, budget_min_ft, budget_max_ft, currency)
   on public.requests to authenticated;
 grant update (pet_name, pet_type, service, title, details, city_id, city_name, region, district, location_type,
@@ -876,14 +893,19 @@ grant update (base_ft, extras_ft, medicine_ft, travel_ft, available_text, availa
   excluded_text, medicine_or_material, cancellation_terms)
   on public.offers to authenticated;
 -- reviewer_user_id, request_id, status, reviewer_name and provider_name are set by the reviews guard.
-grant insert (booking_id, reviewer_profile_id, reviewed_profile_id, reviewer_name, provider_name, context, rating, title, body)
+grant insert (id, booking_id, reviewer_profile_id, reviewed_profile_id, reviewer_name, provider_name, context, rating, title, body)
   on public.reviews to authenticated;
 grant update (context, rating, title, body) on public.reviews to authenticated;
 grant delete on public.reviews to authenticated;
+grant delete on public.requests to authenticated;
+grant delete on public.offers to authenticated;
 grant select on public.pets, public.bookings to authenticated;
 revoke all on public.reports from anon, authenticated;
 grant select, insert on public.reports to authenticated;
-grant insert, update, delete on public.pets to authenticated;
+grant insert (id, owner_profile_id, owner_user_id, name, pet_type, breed, age_years, weight_kg, temperament, medical_notes)
+  on public.pets to authenticated;
+grant update (name, pet_type, breed, age_years, weight_kg, temperament, medical_notes) on public.pets to authenticated;
+grant delete on public.pets to authenticated;
 
 -- Execute rights: signed-in users call the RPCs; anonymous visitors cannot.
 revoke all on function public.accept_offer(uuid, uuid) from public, anon;
@@ -904,3 +926,4 @@ grant execute on function public.decline_offer(uuid) to authenticated;
 grant execute on function public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) to authenticated;
 grant execute on function public.save_care_instructions(uuid, text) to authenticated;
 grant execute on function public.my_profile() to authenticated;
+grant execute on function public.my_profiles() to authenticated;

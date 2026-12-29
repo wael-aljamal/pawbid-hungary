@@ -47,6 +47,7 @@ drop function if exists public.decline_offer(uuid) cascade;
 drop function if exists public.submit_offer(uuid, bigint, bigint, bigint, bigint, text, text, text, text) cascade;
 drop function if exists public.save_care_instructions(uuid, text) cascade;
 drop function if exists public.my_profile() cascade;
+drop function if exists public.my_profiles() cascade;
 drop table if exists public.reports, public.reviews, public.bookings, public.offers,
   public.requests, public.pets, public.profiles, public.cities, public.countries cascade;
 commit;
@@ -162,3 +163,8 @@ Use two test accounts, one owner and one provider:
 - Add abuse reporting and review moderation.
 - Review Hungarian veterinary, consumer, tax and animal-welfare requirements with qualified professionals.
 - Back up the database and test restoring it.
+
+
+## 3e. Existing project upgrade 0007
+
+Run `docs/migrations/0007_dual_profiles_reliable_writes_hosted.sql` once in the SQL Editor on the existing project, after 0005 and 0006. It enables owner plus provider profiles on one account, decided-offer visibility for the two participants, offer resubmission after decline or withdrawal, reconciled client-UUID writes, and least-privilege column grants. Fresh projects run `docs/schema.sql` alone instead.

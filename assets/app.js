@@ -296,7 +296,7 @@ const extraTranslations = {
     reviewNote:"Be specific and fair. Mention price clarity, timing, communication and how your pet was treated.",noReviewsTitle:"No reviews yet.",noReviewsText:"The first honest review helps the whole city choose better.",
     reviewPublished:"Review published.",reviewInvalid:"Add your name, provider, a 1 to 5 rating, a title and at least 20 characters of review text.",averageRating:"average rating",reviewsCount:"reviews",myReviews:"My reviews",noMyReviews:"No reviews written yet.",
     heroChipCity:"Budapest to Debrecen, city by city",heroChipReview:"Reviews only after completed care",realRequest:"Real request",localRequest:"Local demo request",synced:"Synced",profileSynced:"Profile saved and synced.",requestSynced:"Request published and synced.",offerSynced:"Offer sent and synced."
-    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider",signupTitle:"Create your PawBid account",accountRole:"I am joining as",termsAgree:"I agree to use PawBid honestly, with real details and fair prices.",termsRequired:"Please agree to use PawBid honestly first.",demoExamplesTitle:"Demo examples",demoExamplesLead:"These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.",reviewGate:"Reviews open only after a completed booking, from that booking. Sign in to see your bookings.",productSpec:"Product spec",architecture:"Architecture",mainNav:"Main navigation",footerNav:"Footer",changeLanguage:"Change language",
+    ,syncFailed:"Could not confirm the save with PawBid. Check your connection, refresh, and check before trying again.",syncUncertain:"Connection interrupted. PawBid checked whether the save landed before asking you to retry.",addOwnerProfile:"Add owner profile",addProviderProfile:"Add provider profile",editProfile:"Edit profile",dualProfileNote:"One account can hold an owner profile and a provider profile. Creating one does not replace the other.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider",signupTitle:"Create your PawBid account",accountRole:"I am joining as",termsAgree:"I agree to use PawBid honestly, with real details and fair prices.",termsRequired:"Please agree to use PawBid honestly first.",demoExamplesTitle:"Demo examples",demoExamplesLead:"These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.",reviewGate:"Reviews open only after a completed booking, from that booking. Sign in to see your bookings.",productSpec:"Product spec",architecture:"Architecture",mainNav:"Main navigation",footerNav:"Footer",changeLanguage:"Change language",
     county:"County or region",countyPlaceholder:"County, state or region",allCounties:"All counties",useMyLocation:"Use my location",locating:"Finding your city...",locationFound:"Location set to {place}. You can change it any time.",locationDenied:"Location was not shared. Choose your country, county and city manually.",locationUnavailable:"Location is not available in this browser. Choose your country, county and city manually.",locationFar:"You seem to be about {km} km from {place}. Choose your city manually.",nearestFirst:"Nearest first",oauthOr:"or use email",continueGoogle:"Continue with Google",continueApple:"Continue with Apple",oauthGoogleOff:"Google sign-in is not enabled yet. Use email and password for now.",oauthAppleOff:"Apple sign-in is not enabled yet. Use email and password for now.",oauthFailed:"Could not start {provider} sign-in. Use email and password for now.",oauthOpening:"Opening {provider}...",oauthCancelled:"Sign-in was cancelled. Try again or use email and password.",oauthProfilePrompt:"Signed in. Check your county and city to finish your profile.",signInMethods:"Sign-in methods",methodEmail:"Email and password",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"Linked",verifiedBadge:"Verified",unverifiedBadge:"Not verified",linkGoogle:"Link Google",linkApple:"Link Apple",linkNote:"Linking a Google or Apple account with a different email signs it in to this same account and keeps your profiles, pets, requests and offers.",linkNeedsVerifiedEmail:"Verify your email first, then link Google or Apple here. Check your inbox for the confirmation link, or resend it below.",linkNotEnabled:"Linking Google or Apple is not enabled yet in PawBid settings.",linkAlreadyLinked:"This Google or Apple account is already linked to a PawBid account.",linkFailed:"Could not link {provider}. Try again or use email and password.",linkSuccess:"{provider} is now linked. You can sign in with it to this same account.",oauthExistingUnverified:"An account with this email already exists, but its email is not verified yet. Sign in with your email and password, or verify your email, then link Google or Apple from Account settings.",oauthProviderUnverified:"{provider} did not confirm this email address, so it was not linked. Sign in with your email and password first, then link {provider} from Account settings.",oauthEmailExists:"An account with this email already exists. Sign in with your email and password first, then link Google or Apple from Account settings.",oauthLinkBlocked:"We could not link Google or Apple automatically. If an account with this email already exists but its email is not verified yet, sign in with your email and password, or verify your email first, then link Google or Apple from Account settings.",menu:"Menu"
   },
   hu:{
@@ -313,7 +313,7 @@ const extraTranslations = {
     writeReview:"Értékelés írása",yourName:"Neved",providerName:"Szolgáltató vagy vállalkozás",reviewContext:"Kérés vagy szolgáltatás",rating:"Értékelés",reviewTitle:"Értékelés címe",reviewBody:"Értékelésed",publishReview:"Értékelés közzététele",
     reviewNote:"Légy konkrét és igazságos. Írj az ár átláthatóságáról, időzítésről, kommunikációról és arról, hogyan bántak a kedvenceddel.",noReviewsTitle:"Még nincs értékelés.",noReviewsText:"Az első őszinte értékelés segít az egész városnak jobban választani.",
     reviewPublished:"Értékelés közzétéve.",reviewInvalid:"Add meg a neved, a szolgáltatót, 1 és 5 közötti értékelést, címet és legalább 20 karakteres szöveget.",averageRating:"átlagos értékelés",reviewsCount:"értékelés",myReviews:"Értékeléseim",noMyReviews:"Még nem írtál értékelést.",
-    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg",signupTitle:"PawBid fiók létrehozása",accountRole:"Így csatlakozom",termsAgree:"Vállalom, hogy a PawBidet őszintén, valódi adatokkal és tisztességes árakkal használom.",termsRequired:"Először vállald az őszinte használatot.",demoExamplesTitle:"Demópéldák",demoExamplesLead:"Ezek a jelölt példák mutatják, hogyan néznek ki a kérések és a versengő ajánlatok. Nem valódi hirdetések, és sosem keverednek a fenti piactérrel.",reviewGate:"Értékelés csak befejezett foglalás után, abból a foglalásból nyílik. Jelentkezz be a foglalásaidhoz.",productSpec:"Termékleírás",architecture:"Architektúra",mainNav:"Fő navigáció",footerNav:"Lábléc",changeLanguage:"Nyelv váltása",
+    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült megerősíteni a mentést a PawBiddel. Ellenőrizd a kapcsolatot, frissíts, és ellenőrizz újrapróbálás előtt.",syncUncertain:"A kapcsolat megszakadt. A PawBid ellenőrizte, hogy a mentés megérkezett-e, mielőtt újrapróbálást kérne.",addOwnerProfile:"Gazdi profil hozzáadása",addProviderProfile:"Szolgáltatói profil hozzáadása",editProfile:"Profil szerkesztése",dualProfileNote:"Egy fiókhoz gazdi és szolgáltatói profil is tartozhat. Az egyik létrehozása nem írja felül a másikat.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg",signupTitle:"PawBid fiók létrehozása",accountRole:"Így csatlakozom",termsAgree:"Vállalom, hogy a PawBidet őszintén, valódi adatokkal és tisztességes árakkal használom.",termsRequired:"Először vállald az őszinte használatot.",demoExamplesTitle:"Demópéldák",demoExamplesLead:"Ezek a jelölt példák mutatják, hogyan néznek ki a kérések és a versengő ajánlatok. Nem valódi hirdetések, és sosem keverednek a fenti piactérrel.",reviewGate:"Értékelés csak befejezett foglalás után, abból a foglalásból nyílik. Jelentkezz be a foglalásaidhoz.",productSpec:"Termékleírás",architecture:"Architektúra",mainNav:"Fő navigáció",footerNav:"Lábléc",changeLanguage:"Nyelv váltása",
     county:"Vármegye vagy régió",countyPlaceholder:"Megye, állam vagy régió",allCounties:"Minden vármegye",useMyLocation:"Saját helyzet használata",locating:"Város keresése...",locationFound:"Helyzet beállítva: {place}. Bármikor módosíthatod.",locationDenied:"A helyzetet nem osztottad meg. Válaszd ki kézzel az országot, megyét és várost.",locationUnavailable:"A helyzetmeghatározás nem elérhető ebben a böngészőben. Válaszd ki kézzel az országot, megyét és várost.",locationFar:"Úgy tűnik, körülbelül {km} km-re vagy ettől: {place}. Válaszd ki kézzel a várost.",nearestFirst:"Legközelebbi elöl",oauthOr:"vagy használj emailt",continueGoogle:"Folytatás Google-fiókkal",continueApple:"Folytatás Apple-fiókkal",oauthGoogleOff:"A Google-bejelentkezés még nincs bekapcsolva. Egyelőre használd az emailt és a jelszót.",oauthAppleOff:"Az Apple-bejelentkezés még nincs bekapcsolva. Egyelőre használd az emailt és a jelszót.",oauthFailed:"Nem sikerült elindítani a(z) {provider} bejelentkezést. Egyelőre használd az emailt és a jelszót.",oauthOpening:"{provider} megnyitása...",oauthCancelled:"A bejelentkezést megszakítottad. Próbáld újra, vagy használj emailt és jelszót.",oauthProfilePrompt:"Bejelentkeztél. Ellenőrizd a megyét és a várost a profil befejezéséhez.",signInMethods:"Bejelentkezési módok",methodEmail:"Email és jelszó",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"Összekapcsolva",verifiedBadge:"Megerősítve",unverifiedBadge:"Nincs megerősítve",linkGoogle:"Google összekapcsolása",linkApple:"Apple összekapcsolása",linkNote:"Ha egy másik email-címmel létrehozott Google- vagy Apple-fiókot kapcsolsz ide, azzal is ebbe a fiókba jelentkezel be, és megmaradnak a profiljaid, kedvenceid, kéréseid és ajánlataid.",linkNeedsVerifiedEmail:"Először erősítsd meg az emailed, utána kapcsolhatsz ide Google- vagy Apple-fiókot. Keresd a megerősítő linket a postaládádban, vagy kérj újat alább.",linkNotEnabled:"A Google- vagy Apple-fiók összekapcsolása még nincs bekapcsolva a PawBid beállításaiban.",linkAlreadyLinked:"Ez a Google- vagy Apple-fiók már egy PawBid-fiókhoz van kapcsolva.",linkFailed:"Nem sikerült összekapcsolni: {provider}. Próbáld újra, vagy használj emailt és jelszót.",linkSuccess:"{provider} összekapcsolva. Ezzel is ebbe a fiókba jelentkezhetsz be.",oauthExistingUnverified:"Ezzel az email-címmel már létezik fiók, de az email még nincs megerősítve. Jelentkezz be az emaileddel és jelszavaddal, vagy erősítsd meg az emailed, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",oauthProviderUnverified:"A(z) {provider} nem erősítette meg ezt az email-címet, ezért nem kapcsoltuk össze. Először jelentkezz be az emaileddel és jelszavaddal, majd kapcsold össze a(z) {provider} fiókot a fiókbeállításokban.",oauthEmailExists:"Ezzel az email-címmel már létezik fiók. Először jelentkezz be az emaileddel és jelszavaddal, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",oauthLinkBlocked:"Nem sikerült a Google- vagy Apple-fiók automatikus összekapcsolása. Ha ezzel az email-címmel már létezik fiók, de az email még nincs megerősítve, jelentkezz be az emaileddel és jelszavaddal, vagy előbb erősítsd meg az emailed, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",menu:"Menü"
   },
   ar:{
@@ -330,7 +330,7 @@ const extraTranslations = {
     writeReview:"اكتب تقييما",yourName:"اسمك",providerName:"مقدم الخدمة أو النشاط",reviewContext:"سياق الطلب أو الخدمة",rating:"التقييم",reviewTitle:"عنوان التقييم",reviewBody:"تقييمك",publishReview:"انشر التقييم",
     reviewNote:"كن محددا وعادلا. اذكر وضوح السعر والتوقيت والتواصل وكيف عومل حيوانك.",noReviewsTitle:"لا تقييمات بعد.",noReviewsText:"أول تقييم صادق يساعد المدينة كلها على الاختيار بشكل أفضل.",
     reviewPublished:"تم نشر التقييم.",reviewInvalid:"أضف اسمك ومقدم الخدمة وتقييما من 1 إلى 5 وعنوانا ونصا لا يقل عن 20 حرفا.",averageRating:"متوسط التقييم",reviewsCount:"تقييمات",myReviews:"تقييماتي",noMyReviews:"لم تكتب تقييمات بعد.",
-    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة",signupTitle:"أنشئ حسابك على PawBid",accountRole:"أنضم بصفتي",termsAgree:"أوافق على استخدام PawBid بصدق، بتفاصيل حقيقية وأسعار عادلة.",termsRequired:"يرجى الموافقة أولا على الاستخدام الصادق.",demoExamplesTitle:"أمثلة تجريبية",demoExamplesLead:"تظهر هذه الأمثلة الموسومة شكل الطلبات والعروض المتنافسة. ليست قوائم حقيقية ولا تختلط أبدا بالسوق في الأعلى.",reviewGate:"يفتح التقييم فقط بعد حجز مكتمل، من ذلك الحجز. سجل الدخول لرؤية حجوزاتك.",productSpec:"مواصفات المنتج",architecture:"المعمارية",mainNav:"التنقل الرئيسي",footerNav:"التذييل",changeLanguage:"تغيير اللغة",
+    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر تأكيد الحفظ مع PawBid. تحقق من الاتصال وحدث الصفحة وتحقق قبل المحاولة مجددا.",syncUncertain:"انقطع الاتصال. تحقق PawBid مما إذا كان الحفظ قد وصل قبل أن يطلب منك المحاولة مجددا.",addOwnerProfile:"إضافة ملف صاحب حيوان",addProviderProfile:"إضافة ملف مقدم خدمة",editProfile:"تحرير الملف",dualProfileNote:"يمكن أن يحتوي حساب واحد على ملف صاحب حيوان وملف مقدم خدمة. إنشاء أحدهما لا يستبدل الآخر.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة",signupTitle:"أنشئ حسابك على PawBid",accountRole:"أنضم بصفتي",termsAgree:"أوافق على استخدام PawBid بصدق، بتفاصيل حقيقية وأسعار عادلة.",termsRequired:"يرجى الموافقة أولا على الاستخدام الصادق.",demoExamplesTitle:"أمثلة تجريبية",demoExamplesLead:"تظهر هذه الأمثلة الموسومة شكل الطلبات والعروض المتنافسة. ليست قوائم حقيقية ولا تختلط أبدا بالسوق في الأعلى.",reviewGate:"يفتح التقييم فقط بعد حجز مكتمل، من ذلك الحجز. سجل الدخول لرؤية حجوزاتك.",productSpec:"مواصفات المنتج",architecture:"المعمارية",mainNav:"التنقل الرئيسي",footerNav:"التذييل",changeLanguage:"تغيير اللغة",
     county:"المقاطعة أو المنطقة",countyPlaceholder:"المقاطعة أو الولاية أو المنطقة",allCounties:"كل المقاطعات",useMyLocation:"استخدم موقعي",locating:"جار تحديد مدينتك...",locationFound:"تم تحديد الموقع: {place}. يمكنك تغييره في أي وقت.",locationDenied:"لم تتم مشاركة الموقع. اختر الدولة والمقاطعة والمدينة يدويا.",locationUnavailable:"تحديد الموقع غير متاح في هذا المتصفح. اختر الدولة والمقاطعة والمدينة يدويا.",locationFar:"يبدو أنك على بعد نحو {km} كم من {place}. اختر مدينتك يدويا.",nearestFirst:"الأقرب أولا",oauthOr:"أو استخدم البريد الإلكتروني",continueGoogle:"المتابعة باستخدام Google",continueApple:"المتابعة باستخدام Apple",oauthGoogleOff:"تسجيل الدخول عبر Google غير مفعل بعد. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthAppleOff:"تسجيل الدخول عبر Apple غير مفعل بعد. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthFailed:"تعذر بدء تسجيل الدخول عبر {provider}. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthOpening:"جار فتح {provider}...",oauthCancelled:"تم إلغاء تسجيل الدخول. حاول مجددا أو استخدم البريد الإلكتروني وكلمة المرور.",oauthProfilePrompt:"تم تسجيل الدخول. تحقق من المقاطعة والمدينة لإكمال ملفك.",signInMethods:"طرق تسجيل الدخول",methodEmail:"البريد الإلكتروني وكلمة المرور",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"مرتبط",verifiedBadge:"موثق",unverifiedBadge:"غير موثق",linkGoogle:"ربط Google",linkApple:"ربط Apple",linkNote:"ربط حساب Google أو Apple ببريد مختلف يسجل الدخول إلى هذا الحساب نفسه ويحافظ على ملفاتك وحيواناتك وطلباتك وعروضك.",linkNeedsVerifiedEmail:"أكد بريدك الإلكتروني أولا، ثم اربط Google أو Apple من هنا. ابحث عن رابط التأكيد في بريدك، أو أعد إرساله أدناه.",linkNotEnabled:"ربط Google أو Apple غير مفعل بعد في إعدادات PawBid.",linkAlreadyLinked:"حساب Google أو Apple هذا مرتبط بالفعل بحساب PawBid.",linkFailed:"تعذر ربط {provider}. حاول مجددا أو استخدم البريد الإلكتروني وكلمة المرور.",linkSuccess:"تم ربط {provider}. يمكنك تسجيل الدخول به إلى هذا الحساب نفسه.",oauthExistingUnverified:"يوجد حساب بهذا البريد الإلكتروني بالفعل، لكن بريده لم يتم تأكيده بعد. سجل الدخول ببريدك وكلمة المرور، أو أكد بريدك، ثم اربط Google أو Apple من إعدادات الحساب.",oauthProviderUnverified:"لم يؤكد {provider} هذا البريد الإلكتروني، لذلك لم يتم الربط. سجل الدخول أولا ببريدك وكلمة المرور، ثم اربط {provider} من إعدادات الحساب.",oauthEmailExists:"يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولا ببريدك وكلمة المرور، ثم اربط Google أو Apple من إعدادات الحساب.",oauthLinkBlocked:"تعذر ربط Google أو Apple تلقائيا. إذا كان هناك حساب بهذا البريد الإلكتروني لكن بريده لم يتم تأكيده بعد، سجل الدخول ببريدك وكلمة المرور، أو أكد بريدك أولا، ثم اربط Google أو Apple من إعدادات الحساب.",menu:"القائمة"
   }
 };
@@ -400,12 +400,16 @@ let remoteReviews = [];
 let remoteBookings = [];
 let remotePets = [];
 let remoteProfileId = null;
+let remoteProfileIds = {};
 
 function loadState() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const profiles = parsed.profiles && typeof parsed.profiles === "object" ? parsed.profiles : {};
+    if (parsed.profile?.type && !profiles[parsed.profile.type]) profiles[parsed.profile.type] = parsed.profile;
     return {
-      profile: parsed.profile || null,
+      profile: parsed.profile || Object.values(profiles)[0] || null,
+      profiles,
       requests: Array.isArray(parsed.requests) ? parsed.requests : [],
       offers: Array.isArray(parsed.offers) ? parsed.offers : [],
       reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
@@ -414,10 +418,60 @@ function loadState() {
       accepted: parsed.accepted || {}
     };
   } catch {
-    return {profile:null,requests:[],offers:[],reviews:[],pets:[],declinedOffers:[],accepted:{}};
+    return {profile:null,profiles:{},requests:[],offers:[],reviews:[],pets:[],declinedOffers:[],accepted:{}};
   }
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+// One account may hold an owner profile and one profile per provider type. state.profile is only
+// the active profile for shared form defaults; state.profiles is the durable map keyed by type.
+function allProfiles() {
+  if (!state.profiles || typeof state.profiles !== "object") state.profiles = {};
+  if (state.profile?.type && !state.profiles[state.profile.type]) state.profiles[state.profile.type] = state.profile;
+  return Object.values(state.profiles).filter(Boolean);
+}
+function profileByType(type) { return allProfiles().find(profile => profile.type === type) || null; }
+function ownerProfile() { return profileByType("owner"); }
+function providerProfile() { return allProfiles().find(profile => profile.type !== "owner") || null; }
+function profileForMode(mode) { return mode === "owner" ? ownerProfile() : providerProfile(); }
+function setProfile(profile) {
+  if (!profile?.type) return null;
+  if (!state.profiles || typeof state.profiles !== "object") state.profiles = {};
+  state.profiles[profile.type] = profile;
+  state.profile = profile;
+  return profile;
+}
+function isNetworkError(error) {
+  const text = `${error?.name || ""} ${error?.message || error || ""}`.toLowerCase();
+  return error?.name === "TypeError" || /failed to fetch|networkerror|network request failed|load failed|fetch failed|connection.*(reset|closed|interrupted)|err_network|err_connection/.test(text);
+}
+function clientUuid() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+  const hex = [...bytes].map(byte => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Retry only transport failures. Callers that write first reconcile by a stable id or desired
+// state, so a response lost after the database committed is reported as success, not failure.
+async function retryNetwork(operation, verify = null, attempts = 3) {
+  let lastError = null;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try { return await operation(attempt); }
+    catch (error) {
+      lastError = error;
+      if (!isNetworkError(error)) throw error;
+      if (verify) {
+        try { const found = await verify(); if (found) return found; } catch (verifyError) { if (!isNetworkError(verifyError)) throw verifyError; }
+      }
+      if (attempt < attempts - 1) await sleep(350 * (attempt + 1));
+    }
+  }
+  throw lastError;
+}
+
 function t(key) { return translations[language][key] || translations.en[key] || key; }
 function localized(value) {
   if (!value) return "";
@@ -741,10 +795,20 @@ function renderDemoRequests() {
 }
 function renderDashboard() {
   const profileBox = document.querySelector("#dashboardProfile");
-  const completion = profileCompletion(state.profile, state.profile?.type === "owner" ? "owner" : "provider");
-  profileBox.innerHTML = state.profile ? `
-    <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml([state.profile.city, state.profile.region].filter(Boolean).join(", "))}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small></div>` :
-    `<p class="dashboard-empty">${t("noProfile")}</p><button class="button button-primary button-small" data-open-profile>${t("createProfile")}</button>`;
+  const profiles = allProfiles();
+  const profileCards = profiles.map(profile => {
+    const completion = profileCompletion(profile, profile.type === "owner" ? "owner" : "provider");
+    return `<div class="dashboard-item"><strong>${escapeHtml(profile.name)}</strong><small>${escapeHtml(profileLabel(profile.type))} · ${escapeHtml([profile.city, profile.region].filter(Boolean).join(", "))}, ${escapeHtml(countryLabel(profile.country))}</small><small>${escapeHtml(profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small><button class="button button-secondary button-small" type="button" data-edit-profile="${escapeHtml(profile.type)}">${t("editProfile")}</button></div>`;
+  }).join("");
+  const addButtons = [
+    ownerProfile() ? "" : `<button class="button button-primary button-small" type="button" data-edit-profile="owner">${t("addOwnerProfile")}</button>`,
+    providerProfile() ? "" : `<button class="button button-secondary button-small" type="button" data-edit-profile="vet">${t("addProviderProfile")}</button>`
+  ].join(" ");
+  profileBox.innerHTML = `${profiles.length ? profileCards : `<p class="dashboard-empty">${t("noProfile")}</p>`}<p class="dashboard-empty">${t("dualProfileNote")}</p><div class="dialog-actions">${addButtons}</div>`;
+  profileBox.querySelectorAll("[data-edit-profile]").forEach(button => button.addEventListener("click", () => {
+    if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) openAuth("signup", button.dataset.editProfile);
+    else openProfile(button.dataset.editProfile);
+  }));
 
   // In demo mode the dashboard lists what this browser stored. With a real backend it lists
   // the signed-in user's own records from the database (requests they own, offers they sent, reviews they wrote).
@@ -767,7 +831,8 @@ function renderDashboard() {
     `<p class="dashboard-empty">${t("noMyReviews")}</p>`;
   const petsBox = document.querySelector("#dashboardPets");
   if (petsBox) {
-    const profilePet = state.profile?.petName ? [{name:state.profile.petName,petType:state.profile.petType || "dog"}] : [];
+    const owner = ownerProfile();
+    const profilePet = owner?.petName ? [{name:owner.petName,petType:owner.petType || "dog"}] : [];
     const seenPets = new Set();
     const myPets = [...remotePets, ...state.pets, ...profilePet].filter(pet => {
       const key = `${cleanText(pet.name).toLowerCase()}|${pet.petType || pet.pet_type || "dog"}`;
@@ -806,18 +871,20 @@ function openProfile(type) {
   const dialog = document.querySelector("#profileDialog");
   clearDialogError(dialog);
   const form = document.querySelector("#profileForm");
-  if (state.profile) {
-    Object.entries(state.profile).forEach(([key,value]) => {
-      if (form.elements[key]) form.elements[key].value = value ?? "";
-    });
-  }
-  if (type) document.querySelector("#profileType").value = type;
-  const country = document.querySelector("#profileCountry").value || "HU";
+  const targetType = type || state.profile?.type || "owner";
+  const existing = profileByType(targetType);
+  const shared = existing || state.profile || ownerProfile() || providerProfile();
+  form.reset();
+  const draft = existing || (shared ? {name:shared.name,country:shared.country,city:shared.city,region:shared.region,languages:shared.languages,services:"",about:"",experience:"",petName:"",petType:"dog",petAge:"",petWeight:"",petTemperament:""} : null);
+  if (draft) Object.entries(draft).forEach(([key,value]) => { if (form.elements[key]) form.elements[key].value = value ?? ""; });
+  document.querySelector("#profileType").value = targetType;
+  const country = document.querySelector("#profileCountry").value || draft?.country || preferredCountry();
+  document.querySelector("#profileCountry").value = country;
   const regionSelect = document.querySelector("#profileCounty");
   const regionText = document.querySelector("#profileCountyText");
-  const saved = state.profile?.region || "";
+  const saved = draft?.region || "";
   setCountySelect(regionSelect, "");
-  regionSelect.value = country === "HU" && hungarianCounties.includes(saved) ? saved : (country === "HU" ? countyForCity(state.profile?.city) : "");
+  regionSelect.value = country === "HU" && hungarianCounties.includes(saved) ? saved : (country === "HU" ? countyForCity(draft?.city) : "");
   regionText.value = country === "HU" ? "" : saved;
   applyCountyMode(country, regionSelect, regionText);
   updateProfileProgress();
@@ -856,10 +923,11 @@ function requireMinimumProfile(mode) {
     openAuth("signin");
     return false;
   }
-  const result = profileCompletion(state.profile, mode);
+  const profile = profileForMode(mode);
+  const result = profileCompletion(profile, mode);
   if (!result.complete) {
     showToast(mode === "provider" ? t("providerProfileIncomplete") : t("profileIncomplete"));
-    openProfile(mode === "provider" ? (state.profile?.type && state.profile.type !== "owner" ? state.profile.type : "vet") : "owner");
+    openProfile(mode === "provider" ? (profile?.type || "vet") : "owner");
     return false;
   }
   return true;
@@ -868,15 +936,15 @@ function openRequest() {
   if (!requireMinimumProfile("owner")) return;
   const dialog = document.querySelector("#requestDialog");
   clearDialogError(dialog);
-  const country = state.profile.country || preferredCountry();
+  const country = ownerProfile().country || preferredCountry();
   document.querySelector("#requestCountry").value = country;
   document.querySelector("#requestCountry").dataset.userChosen = "1";
-  document.querySelector("#requestCity").value = state.profile.city || "";
-  document.querySelector("#requestCounty").value = state.profile.region || countyForCity(state.profile.city) || "";
-  document.querySelector("#requestCountyText").value = country === "HU" ? "" : (state.profile.region || "");
+  document.querySelector("#requestCity").value = ownerProfile().city || "";
+  document.querySelector("#requestCounty").value = ownerProfile().region || countyForCity(ownerProfile().city) || "";
+  document.querySelector("#requestCountyText").value = country === "HU" ? "" : (ownerProfile().region || "");
   applyCountyMode(country, document.querySelector("#requestCounty"), document.querySelector("#requestCountyText"));
-  document.querySelector("#requestForm [name='petName']").value = state.profile.petName || "";
-  document.querySelector("#requestPetType").value = state.profile.petType || "dog";
+  document.querySelector("#requestForm [name='petName']").value = ownerProfile().petName || "";
+  document.querySelector("#requestPetType").value = ownerProfile().petType || "dog";
   if (!dialog.open) dialog.showModal();
 }
 function openDetail(id) {
@@ -953,13 +1021,13 @@ function renderDetail(id) {
     ${canOffer ? (isDemo ? `<form class="offer-form" id="offerForm">
       <h3>${t("sendOffer")}</h3>
       <div class="form-grid">
-        <label><span>${t("providerName")}</span><input name="provider" required maxlength="90" value="${escapeHtml(state.profile?.name || "")}"></label>
-        <label><span>${t("profileType")}</span><select name="profileType">${profileTypes.filter(([id]) => id !== "owner").map(([id,,names]) => `<option value="${id}" ${state.profile?.type === id ? "selected" : ""}>${escapeHtml(localized(names))}</option>`).join("")}</select></label>
+        <label><span>${t("providerName")}</span><input name="provider" required maxlength="90" value="${escapeHtml(providerProfile()?.name || "")}"></label>
+        <label><span>${t("profileType")}</span><select name="profileType">${profileTypes.filter(([id]) => id !== "owner").map(([id,,names]) => `<option value="${id}" ${providerProfile()?.type === id ? "selected" : ""}>${escapeHtml(localized(names))}</option>`).join("")}</select></label>
         <label><span>${t("basePrice")}</span><input name="base" type="number" min="0" step="100" required></label>
         <label><span>${t("extrasPrice")}</span><input name="extras" type="number" min="0" step="100" value="0"></label>
         <label><span>${t("medicinePrice")}</span><input name="medicine" type="number" min="0" step="100" value="0"></label>
         <label><span>${t("travelPrice")}</span><input name="travel" type="number" min="0" step="100" value="0"></label>
-        <label><span>${t("experienceYears")}</span><input name="experience" type="number" min="0" max="70" value="${escapeHtml(state.profile?.experience || "")}"></label>
+        <label><span>${t("experienceYears")}</span><input name="experience" type="number" min="0" max="70" value="${escapeHtml(providerProfile()?.experience || "")}"></label>
         <label><span>${t("available")}</span><input name="available" maxlength="80"></label>
         <label class="full"><span>${t("offerNote")}</span><textarea name="note" rows="4" maxlength="900" required placeholder="${escapeHtml(t("offerNotePlaceholder"))}"></textarea></label>
         <label class="full"><span>${t("cancellationTerms")}</span><textarea name="cancellation" rows="2" maxlength="300" required minlength="10" placeholder="${escapeHtml(t("cancellationTermsPlaceholder"))}"></textarea></label>
@@ -982,7 +1050,7 @@ function renderDetail(id) {
       <p class="form-note">${t("reviewNeedsBooking")} · ${escapeHtml(bookingStatusLabel(booking.status))}</p>
       <input type="hidden" name="bookingId" value="${escapeHtml(booking.id)}">
       <div class="form-grid">
-        <label><span>${t("yourName")}</span><input name="reviewerName" required maxlength="80" value="${escapeHtml(state.profile?.name || "")}"></label>
+        <label><span>${t("yourName")}</span><input name="reviewerName" required maxlength="80" value="${escapeHtml((isProvider ? providerProfile() : ownerProfile())?.name || state.profile?.name || "")}"></label>
         ${isProvider ? `<input type="hidden" name="providerName" value="${escapeHtml(request.owner || "")}">` : `<label><span>${t("providerName")}</span><input name="providerName" required maxlength="90"></label>`}
         <label class="full"><span>${t("reviewTitle")}</span><input name="title" required maxlength="100"></label>
         <label class="full"><span>${t("reviewBody")}</span><textarea name="body" required rows="3" maxlength="900"></textarea></label>
@@ -1074,10 +1142,10 @@ function bindDetailHandlers(request) {
   if (offerForm) offerForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (request.demo) {
-      const localResult = profileCompletion(state.profile, "provider");
+      const localResult = profileCompletion(providerProfile(), "provider");
       if (!localResult.complete) {
         showToast(t("providerProfileIncomplete"));
-        openProfile(state.profile?.type && state.profile.type !== "owner" ? state.profile.type : "vet");
+        openProfile(providerProfile()?.type || "vet");
         return;
       }
     } else if (!requireMinimumProfile("provider")) return;
@@ -1087,9 +1155,9 @@ function bindDetailHandlers(request) {
     const offer = {
       id:`offer-${Date.now()}`,
       requestId:request.id,
-      provider:cleanText(data.provider || state.profile?.name),
-      profileType:data.profileType || state.profile?.type,
-      experience:Number(data.experience || state.profile?.experience || 0),
+      provider:cleanText(data.provider || providerProfile()?.name),
+      profileType:data.profileType || providerProfile()?.type,
+      experience:Number(data.experience || providerProfile()?.experience || 0),
       base:Number(data.base || 0),
       extras:Number(data.extras || 0),
       medicine:Number(data.medicine || 0),
@@ -1455,18 +1523,23 @@ function renderAuthMode() {
 }
 async function apiRequest(path, options = {}) {
   const base = window.PAWBID_CONFIG.apiBaseUrl.replace(/\/$/, "");
-  const response = await fetch(`${base}${path}`, {
-    method: options.method || "GET",
-    headers: {"content-type":"application/json", ...(apiToken ? {authorization:`Bearer ${apiToken}`} : {})},
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(data.error || `API ${response.status}`);
-    error.userFacing = response.status < 500;
-    throw error;
-  }
-  return data;
+  const method = options.method || "GET";
+  const run = async () => {
+    const response = await fetch(`${base}${path}`, {
+      method,
+      headers: {"content-type":"application/json", ...(apiToken ? {authorization:`Bearer ${apiToken}`} : {})},
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || `API ${response.status}`);
+      error.userFacing = response.status < 500;
+      throw error;
+    }
+    return data;
+  };
+  // Reads are safe to retry. Writes are reconciled by their callers before any repeat.
+  return method === "GET" ? retryNetwork(run) : run();
 }
 const SITE_URL = "https://wael-aljamal.github.io/pawbid-hungary/";
 function userError(message) {
@@ -1479,58 +1552,138 @@ function backendRequired() {
   if (!authSession) throw userError(t("notSignedIn"));
   return true;
 }
-async function syncProfileToApi() {
-  if (!apiToken || !state.profile) return false;
-  const data = await apiRequest("/api/profiles/me", {method:"PUT", body:state.profile});
+async function syncProfileToApi(profile = state.profile) {
+  if (!apiToken || !profile) return false;
+  const data = await retryNetwork(
+    () => apiRequest("/api/profiles/me", {method:"PUT", body:profile}),
+    async () => {
+      const found = await apiRequest(`/api/profiles/me?type=${encodeURIComponent(profile.type)}`);
+      return found.profile?.type === profile.type ? found : null;
+    }
+  );
   remoteProfileId = data.profile?.id || null;
+  if (data.profile?.type) remoteProfileIds[data.profile.type] = data.profile.id;
   return true;
+}
+function normalizeApiProfile(row) {
+  return {...row, experience:row.experience ?? "", petAge:row.petAge ?? "", petWeight:row.petWeight ?? ""};
 }
 async function loadApiProfile() {
   if (!apiToken) return;
   const data = await apiRequest("/api/profiles/me");
-  if (data.profile) { state.profile = {...data.profile, experience:data.profile.experience ?? "", petAge:data.profile.petAge ?? "", petWeight:data.profile.petWeight ?? ""}; remoteProfileId = data.profile.id; saveState(); }
-}
-async function loadApiData() {
-  const [requests,offers,reviews] = await Promise.all([apiRequest("/api/requests"),apiRequest("/api/offers"),apiRequest("/api/reviews")]);
-  remoteRequests = (requests.requests || []).map(row => ({...row,remote:true,demo:false,offers:[]}));
-  remoteOffers = (offers.offers || []).map(row => ({...row,remote:true}));
-  remoteReviews = (reviews.reviews || []).map(row => ({...row,remote:true,demo:false}));
-  remoteBookings = []; remotePets = [];
-  if (authSession) {
-    try { const bookings = await apiRequest("/api/bookings"); remoteBookings = bookings.bookings || []; } catch (error) { console.error(error); }
-    try { const pets = await apiRequest("/api/pets"); remotePets = (pets.pets || []).map(pet => ({...pet,petType:pet.pet_type})); } catch (error) { console.error(error); }
+  const rows = Array.isArray(data.profiles) ? data.profiles : data.profile ? [data.profile] : [];
+  const activeType = state.profile?.type;
+  rows.forEach(row => {
+    const profile = normalizeApiProfile(row);
+    state.profiles[profile.type] = profile;
+    remoteProfileIds[profile.type] = row.id;
+  });
+  if (rows.length) {
+    state.profile = profileByType(activeType) || ownerProfile() || providerProfile();
+    remoteProfileId = remoteProfileIds[state.profile.type] || null;
+    saveState();
   }
 }
-async function syncProfileToSupabase() {
-  if (backendMode(window.PAWBID_CONFIG) === "api") return syncProfileToApi();
-  if (!supabaseClient || !state.profile) throw userError(t("notSignedIn"));
-  if (!authSession) throw userError(t("notSignedIn"));
-  const profile = state.profile;
+async function loadApiData() {
+  const jobs = [
+    ["requests", () => apiRequest("/api/requests"), data => { remoteRequests = (data.requests || []).map(row => ({...row,remote:true,demo:false,offers:[]})); }],
+    ["offers", () => apiRequest("/api/offers"), data => { remoteOffers = (data.offers || []).map(row => ({...row,remote:true})); }],
+    ["reviews", () => apiRequest("/api/reviews"), data => { remoteReviews = (data.reviews || []).map(row => ({...row,remote:true,demo:false})); }]
+  ];
+  if (authSession) {
+    jobs.push(["bookings", () => apiRequest("/api/bookings"), data => { remoteBookings = data.bookings || []; }]);
+    jobs.push(["pets", () => apiRequest("/api/pets"), data => { remotePets = (data.pets || []).map(pet => ({...pet,petType:pet.pet_type})); }]);
+  }
+  const results = await Promise.allSettled(jobs.map(async ([,run,apply]) => apply(await run())));
+  const failures = results.filter(result => result.status === "rejected");
+  failures.forEach(result => console.error(result.reason));
+  if (failures.length === jobs.length) throw failures[0].reason;
+}
+async function syncProfileToSupabase(profile = state.profile) {
+  if (backendMode(window.PAWBID_CONFIG) === "api") return syncProfileToApi(profile);
+  if (!supabaseClient || !profile || !authSession) throw userError(t("notSignedIn"));
+  setProfile(profile);
   // minimum_complete and verification_status are computed by the database, never sent by the browser.
-  const payload = {
-    user_id:authSession.user.id, profile_type:profile.type, display_name:profile.name, country_code:profile.country,
-    city_name:profile.city, region:cleanText(profile.region) || null, languages:profile.languages.split(",").map(item => item.trim()).filter(Boolean),
+  // Insert and update are separate so an update never tries to rewrite user_id or profile_type,
+  // which column-level grants correctly forbid.
+  const fields = {
+    display_name:profile.name, country_code:profile.country,
+    city_name:profile.city, region:cleanText(profile.region) || null, languages:cleanText(profile.languages).split(",").map(item => item.trim()).filter(Boolean),
     experience_years:profile.experience === "" ? null : Number(profile.experience),
-    services:profile.services.split(",").map(item => item.trim()).filter(Boolean), about:profile.about,
+    services:cleanText(profile.services).split(",").map(item => item.trim()).filter(Boolean), about:profile.about,
     pet_name:profile.petName || null, pet_type:profile.petType || null,
     pet_age_years:profile.petAge === "" ? null : Number(profile.petAge),
     pet_weight_kg:profile.petWeight === "" ? null : Number(profile.petWeight),
     pet_temperament:profile.petTemperament || null
   };
-  const {data,error} = await supabaseClient.from("profiles").upsert(payload,{onConflict:"user_id,profile_type"}).select("id,minimum_complete,verification_status").single();
-  if (error) throw error;
+  const findExisting = async () => {
+    const {data,error} = await supabaseClient.from("profiles").select("id,profile_type,display_name,city_name,region,services,about,experience_years,pet_name,updated_at")
+      .eq("user_id",authSession.user.id).eq("profile_type",profile.type).maybeSingle();
+    if (error) throw error;
+    return data;
+  };
+  const data = await retryNetwork(async () => {
+    const existing = await findExisting();
+    const query = existing
+      ? supabaseClient.from("profiles").update(fields).eq("id",existing.id).eq("user_id",authSession.user.id)
+      : supabaseClient.from("profiles").insert({user_id:authSession.user.id,profile_type:profile.type,...fields});
+    const result = await query.select("id,profile_type,minimum_complete,verification_status").single();
+    if (result.error) {
+      // A concurrent first save can win the unique key. Re-read and update that row once.
+      if (!existing && result.error.code === "23505") {
+        const winner = await findExisting();
+        if (winner) {
+          const updated = await supabaseClient.from("profiles").update(fields).eq("id",winner.id).eq("user_id",authSession.user.id)
+            .select("id,profile_type,minimum_complete,verification_status").single();
+          if (!updated.error) return updated.data;
+          throw updated.error;
+        }
+      }
+      throw result.error;
+    }
+    return result.data;
+  }, async () => {
+    const found = await findExisting();
+    return found && found.display_name === profile.name && found.city_name === profile.city && (found.region || "") === cleanText(profile.region) && (found.services || []).join(", ") === cleanText(profile.services) && (found.about || "") === cleanText(profile.about) ? found : null;
+  });
   remoteProfileId = data.id;
+  remoteProfileIds[profile.type] = data.id;
   return true;
+}
+function mapRemoteProfile(row) {
+  return {type:row.profile_type,name:row.display_name,country:row.country_code,city:row.city_name,region:row.region || "",languages:(row.languages || []).join(", "),experience:row.experience_years ?? "",services:(row.services || []).join(", "),about:row.about || "",petName:row.pet_name || "",petType:row.pet_type || "dog",petAge:row.pet_age_years ?? "",petWeight:row.pet_weight_kg ?? "",petTemperament:row.pet_temperament || ""};
 }
 async function loadRemoteProfile() {
   if (backendMode(window.PAWBID_CONFIG) === "api") return loadApiProfile();
   if (!supabaseClient || !authSession) return;
-  const {data:rows,error} = await supabaseClient.rpc("my_profile");
-  const data = Array.isArray(rows) ? rows[0] : rows;
-  if (error || !data) return;
-  remoteProfileId = data.id;
-  state.profile = {type:data.profile_type,name:data.display_name,country:data.country_code,city:data.city_name,region:data.region || "",languages:(data.languages || []).join(", "),experience:data.experience_years ?? "",services:(data.services || []).join(", "),about:data.about || "",petName:data.pet_name || "",petType:data.pet_type || "dog",petAge:data.pet_age_years ?? "",petWeight:data.pet_weight_kg ?? "",petTemperament:data.pet_temperament || ""};
+  let result = await retryNetwork(async () => {
+    const response = await supabaseClient.rpc("my_profiles");
+    if (response.error && !/my_profiles|function|schema cache|PGRST202/i.test(`${response.error.message || ""} ${response.error.code || ""}`)) throw response.error;
+    return response;
+  }).catch(error => ({error}));
+  if (result.error) {
+    // Live projects that have not run migration 0007 yet still expose the single-profile RPC.
+    result = await supabaseClient.rpc("my_profile");
+  }
+  if (result.error) { console.error(result.error); return; }
+  const rows = Array.isArray(result.data) ? result.data : result.data ? [result.data] : [];
+  if (!rows.length) return;
+  const activeType = state.profile?.type;
+  rows.forEach(row => {
+    const profile = mapRemoteProfile(row);
+    state.profiles[profile.type] = profile;
+    remoteProfileIds[profile.type] = row.id;
+  });
+  state.profile = profileByType(activeType) || ownerProfile() || providerProfile();
+  remoteProfileId = remoteProfileIds[state.profile.type] || null;
   saveState();
+}
+async function syncMissingLocalProfiles() {
+  for (const profile of allProfiles()) {
+    if (!remoteProfileIds[profile.type]) {
+      try { await syncProfileToSupabase(profile); } catch (error) { console.error(error); }
+    }
+  }
 }
 function mapRemoteRequest(row) {
   return {id:row.id,remote:true,demo:false,owner:row.owner_name || "Owner",ownerUserId:row.owner_user_id || null,title:row.title,details:row.details,petName:row.pet_name,petType:row.pet_type,service:row.service,country:row.country_code,city:row.city_name,region:row.region || "",district:row.district || "",date:row.preferred_date || "",locationType:row.location_type,budgetMin:Number(row.budget_min_ft),budgetMax:Number(row.budget_max_ft),status:row.status,acceptedOfferId:row.accepted_offer_id,createdAt:row.created_at,offers:[]};
@@ -1544,25 +1697,33 @@ function mapRemoteReview(row) {
 function mapRemoteBooking(row) {
   return {id:row.id,requestId:row.request_id,offerId:row.offer_id,ownerUserId:row.owner_user_id,providerUserId:row.provider_user_id,status:row.status,acceptedTotal:Number(row.accepted_total_ft),currency:row.currency || "HUF",careInstructions:row.care_instructions || "",createdAt:row.created_at,completedAt:row.completed_at};
 }
+async function supabaseRead(factory) {
+  return retryNetwork(async () => {
+    const result = await factory();
+    if (result.error) throw result.error;
+    return result.data || [];
+  });
+}
 async function loadRemoteData() {
   if (backendMode(window.PAWBID_CONFIG) === "api") return loadApiData();
   if (!supabaseClient) return;
-  const [requests,offers,reviews] = await Promise.all([
-    supabaseClient.from("requests").select("*").order("created_at",{ascending:false}).limit(100),
-    supabaseClient.from("offers").select("*").order("created_at",{ascending:false}).limit(300),
-    supabaseClient.from("reviews").select("*").order("created_at",{ascending:false}).limit(100)
-  ]);
-  if (requests.error || offers.error || reviews.error) throw requests.error || offers.error || reviews.error;
-  remoteRequests = (requests.data || []).map(mapRemoteRequest);
-  remoteOffers = (offers.data || []).map(mapRemoteOffer);
-  remoteReviews = (reviews.data || []).map(mapRemoteReview);
-  remoteBookings = []; remotePets = [];
+  const jobs = [
+    ["requests", () => supabaseRead(() => supabaseClient.from("requests").select("*").order("created_at",{ascending:false}).limit(100)), rows => { remoteRequests = rows.map(mapRemoteRequest); }],
+    ["offers", () => supabaseRead(() => supabaseClient.from("offers").select("*").order("created_at",{ascending:false}).limit(300)), rows => { remoteOffers = rows.map(mapRemoteOffer); }],
+    ["reviews", () => supabaseRead(() => supabaseClient.from("reviews").select("*").order("created_at",{ascending:false}).limit(100)), rows => { remoteReviews = rows.map(mapRemoteReview); }]
+  ];
   if (authSession) {
-    const bookings = await supabaseClient.from("bookings").select("*").order("created_at",{ascending:false}).limit(100);
-    if (bookings.error) console.error(bookings.error); else remoteBookings = (bookings.data || []).map(mapRemoteBooking);
-    const pets = await supabaseClient.from("pets").select("*").order("created_at",{ascending:false}).limit(50);
-    if (pets.error) console.error(pets.error); else remotePets = (pets.data || []).map(pet => ({...pet,petType:pet.pet_type}));
+    jobs.push(["bookings", () => supabaseRead(() => supabaseClient.from("bookings").select("*").order("created_at",{ascending:false}).limit(100)), rows => { remoteBookings = rows.map(mapRemoteBooking); }]);
+    jobs.push(["pets", () => supabaseRead(() => supabaseClient.from("pets").select("*").order("created_at",{ascending:false}).limit(50)), rows => { remotePets = rows.map(pet => ({...pet,petType:pet.pet_type})); }]);
+  } else {
+    remoteBookings = []; remotePets = [];
   }
+  // One intermittent read must not blank the other collections or erase the last good data.
+  const results = await Promise.allSettled(jobs.map(async ([,run,apply]) => apply(await run())));
+  const failures = results.filter(result => result.status === "rejected");
+  failures.forEach(result => console.error(result.reason));
+  if (failures.length === jobs.length) throw failures[0].reason;
+  backendStatus = "live";
 }
 async function refreshRemote() {
   try { await loadRemoteData(); } catch (error) { console.error(error); }
@@ -1592,7 +1753,14 @@ async function initBackend() {
       populateControls(); renderRequests(); renderReviews(); renderDashboard(); renderAuthState();
       return;
     }
-    supabaseClient = window.supabase.createClient(window.PAWBID_CONFIG.supabaseUrl, window.PAWBID_CONFIG.supabaseAnonKey);
+    supabaseClient = window.supabase.createClient(window.PAWBID_CONFIG.supabaseUrl, window.PAWBID_CONFIG.supabaseAnonKey, {
+      global:{fetch:async (input, init = {}) => {
+        const method = String(init.method || (typeof input === "object" && input.method) || "GET").toUpperCase();
+        const run = () => fetch(input, init);
+        // Only idempotent reads retry at transport level. Writes reconcile above this layer.
+        return method === "GET" || method === "HEAD" ? retryNetwork(run) : run();
+      }}
+    });
     const {data,error} = await supabaseClient.auth.getSession();
     if (error) throw error;
     authSession = data.session;
@@ -1621,7 +1789,7 @@ async function initBackend() {
         if (verdict === "provider-unverified" || verdict === "existing-unverified") {
           oauthGuardBlocked = true;
           try { await supabaseClient.auth.signOut(); } catch (signOutError) { console.error(signOutError); }
-          authSession = null; remoteProfileId = null; remoteBookings = []; remotePets = [];
+          authSession = null; remoteProfileId = null; remoteProfileIds = {}; remoteBookings = []; remotePets = [];
           const dialog = document.querySelector("#authDialog");
           if (dialog?.open) dialog.close();
           renderAuthState(); renderDashboard(); updateProfileProgress(); populateControls();
@@ -1658,75 +1826,172 @@ async function initBackend() {
   populateControls(); renderRequests(); renderReviews(); renderDashboard(); renderAuthState();
 }
 async function syncRequestToSupabase(request) {
+  const owner = ownerProfile();
+  if (!owner) throw userError(t("profileIncomplete"));
   if (backendMode(window.PAWBID_CONFIG) === "api") {
     if (!authSession) throw userError(t("notSignedIn"));
-    await syncProfileToApi();
-    const data = await apiRequest("/api/requests", {method:"POST", body:request});
+    await syncProfileToApi(owner);
+    if (!/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(request.remoteId || "")) request.remoteId = clientUuid();
+    const data = await retryNetwork(
+      () => apiRequest("/api/requests", {method:"POST", body:{...request,id:request.remoteId}}),
+      async () => {
+        const found = await apiRequest("/api/requests");
+        const row = (found.requests || []).find(item => item.id === request.remoteId);
+        return row ? {request:row} : null;
+      }
+    );
+    remoteRequests = remoteRequests.filter(item => item.id !== data.request.id);
     remoteRequests.unshift({...data.request,remote:true,demo:false,offers:[]});
     return data.request.id;
   }
   if (!supabaseClient || !authSession) throw userError(t("notSignedIn"));
-  await syncProfileToSupabase();
-  if (!remoteProfileId) throw userError(t("profileIncomplete"));
-  const payload = {owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,owner_name:state.profile.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,region:cleanText(request.region) || null,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF"};
-  const {data,error} = await supabaseClient.from("requests").insert(payload).select("*").single();
-  if (error) throw error;
+  await syncProfileToSupabase(owner);
+  const ownerProfileId = remoteProfileIds.owner;
+  if (!ownerProfileId) throw userError(t("profileIncomplete"));
+  const id = request.remoteId || (/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(request.id || "") ? request.id : clientUuid());
+  request.remoteId = id;
+  const payload = {id,owner_profile_id:ownerProfileId,owner_user_id:authSession.user.id,owner_name:owner.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,region:cleanText(request.region) || null,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF"};
+  const find = async () => {
+    const {data,error} = await supabaseClient.from("requests").select("*").eq("id",id).maybeSingle();
+    if (error) throw error;
+    return data;
+  };
+  const data = await retryNetwork(async () => {
+    const result = await supabaseClient.from("requests").insert(payload).select("*").single();
+    if (result.error) {
+      if (result.error.code === "23505") { const found = await find(); if (found) return found; }
+      throw result.error;
+    }
+    return result.data;
+  }, find);
+  remoteRequests = remoteRequests.filter(item => item.id !== data.id);
   remoteRequests.unshift(mapRemoteRequest(data));
   return data.id;
 }
 async function syncOfferToSupabase(offer, request) {
+  const provider = providerProfile();
+  if (!provider) throw userError(t("providerProfileIncomplete"));
   if (backendMode(window.PAWBID_CONFIG) === "api") {
     if (!authSession || !request.remote) throw userError(t("notSignedIn"));
-    await syncProfileToApi();
-    const data = await apiRequest("/api/offers", {method:"POST", body:{...offer,requestId:request.id}});
+    await syncProfileToApi(provider);
+    const data = await retryNetwork(
+      () => apiRequest("/api/offers", {method:"POST", body:{...offer,requestId:request.id}}),
+      async () => {
+        const found = await apiRequest(`/api/offers?requestId=${encodeURIComponent(request.id)}`);
+        const row = (found.offers || []).find(item => item.providerUserId === currentUserId() && item.status === "submitted");
+        return row ? {offer:row} : null;
+      }
+    );
     remoteOffers = remoteOffers.filter(item => item.id !== data.offer.id);
     remoteOffers.unshift({...data.offer,remote:true});
     return true;
   }
   if (!supabaseClient || !authSession || !request.remote) throw userError(t("notSignedIn"));
-  await syncProfileToSupabase();
-  const {data,error} = await supabaseClient.rpc("submit_offer", {
+  await syncProfileToSupabase(provider);
+  const args = {
     p_request_id:request.id, p_base_ft:Number(offer.base), p_extras_ft:Number(offer.extras || 0),
     p_medicine_ft:Number(offer.medicine || 0), p_travel_ft:Number(offer.travel || 0),
     p_available_text:offer.available || null, p_included_text:offer.note,
     p_cancellation_terms:offer.cancellation || null
-  });
-  if (error) throw error;
+  };
+  const find = async () => {
+    const {data,error} = await supabaseClient.from("offers").select("*").eq("request_id",request.id).eq("provider_user_id",authSession.user.id).maybeSingle();
+    if (error) throw error;
+    return data && data.status === "submitted" && Number(data.base_ft) === args.p_base_ft ? data : null;
+  };
+  // submit_offer upserts on request and provider, so repeating it cannot create a second offer.
+  const data = await retryNetwork(async () => {
+    const result = await supabaseClient.rpc("submit_offer", args);
+    if (result.error) throw result.error;
+    return result.data;
+  }, find);
   remoteOffers = remoteOffers.filter(item => item.id !== data.id);
   remoteOffers.unshift(mapRemoteOffer(data));
   return true;
 }
 async function syncReviewToSupabase(review) {
+  const booking = remoteBookings.find(item => item.id === review.bookingId);
+  const reviewerProfile = booking && booking.providerUserId === currentUserId() ? providerProfile() : ownerProfile() || state.profile;
   if (backendMode(window.PAWBID_CONFIG) === "api") {
     if (!authSession) throw userError(t("notSignedIn"));
-    const data = await apiRequest("/api/reviews", {method:"POST", body:review});
+    if (!/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(review.remoteId || "")) review.remoteId = clientUuid();
+    const data = await retryNetwork(
+      () => apiRequest("/api/reviews", {method:"POST", body:{...review,id:review.remoteId}}),
+      async () => {
+        const found = await apiRequest("/api/reviews");
+        const row = (found.reviews || []).find(item => item.bookingId === review.bookingId && item.reviewerUserId === currentUserId());
+        return row ? {review:row} : null;
+      }
+    );
+    remoteReviews = remoteReviews.filter(item => item.id !== data.review.id);
     remoteReviews.unshift({...data.review,remote:true,demo:false});
     return true;
   }
   if (!supabaseClient || !authSession) throw userError(t("notSignedIn"));
-  const payload = {booking_id:review.bookingId,reviewer_profile_id:remoteProfileId,reviewer_name:review.reviewerName,provider_name:review.providerName,context:review.context || null,rating:Number(review.rating),title:review.title,body:review.body};
-  const {data,error} = await supabaseClient.from("reviews").insert(payload).select("*").single();
-  if (error) throw error;
+  if (reviewerProfile) await syncProfileToSupabase(reviewerProfile);
+  const id = review.remoteId || (/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(review.id || "") ? review.id : clientUuid());
+  review.remoteId = id;
+  const payload = {id,booking_id:review.bookingId,reviewer_profile_id:reviewerProfile ? remoteProfileIds[reviewerProfile.type] || null : null,reviewer_name:review.reviewerName,provider_name:review.providerName,context:review.context || null,rating:Number(review.rating),title:review.title,body:review.body};
+  const find = async () => {
+    const byId = await supabaseClient.from("reviews").select("*").eq("id",id).maybeSingle();
+    if (byId.error) throw byId.error;
+    if (byId.data) return byId.data;
+    const byBooking = await supabaseClient.from("reviews").select("*").eq("booking_id",review.bookingId).eq("reviewer_user_id",authSession.user.id).maybeSingle();
+    if (byBooking.error) throw byBooking.error;
+    return byBooking.data;
+  };
+  const data = await retryNetwork(async () => {
+    const result = await supabaseClient.from("reviews").insert(payload).select("*").single();
+    if (result.error) {
+      if (result.error.code === "23505") { const found = await find(); if (found) return found; }
+      throw result.error;
+    }
+    return result.data;
+  }, find);
+  remoteReviews = remoteReviews.filter(item => item.id !== data.id);
   remoteReviews.unshift(mapRemoteReview(data));
   return true;
 }
+async function rpcWithReconcile(fn, args, verify) {
+  return retryNetwork(async () => {
+    const result = await supabaseClient.rpc(fn, args);
+    if (result.error) throw result.error;
+    return result.data;
+  }, verify);
+}
+async function fetchRemoteRow(table, id) {
+  const {data,error} = await supabaseClient.from(table).select("*").eq("id",id).maybeSingle();
+  if (error) throw error;
+  return data;
+}
 async function acceptOffer(request, offerId) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/requests/${request.id}/accept`, {method:"POST", body:{offerId}});
+    await retryNetwork(
+      () => apiRequest(`/api/requests/${request.id}/accept`, {method:"POST", body:{offerId}}),
+      async () => {
+        const data = await apiRequest("/api/bookings");
+        return (data.bookings || []).some(item => item.requestId === request.id && item.offerId === offerId) ? true : null;
+      }
+    );
   } else if (supabaseClient) {
-    const {error} = await supabaseClient.rpc("accept_offer", {p_request_id:request.id, p_offer_id:offerId});
-    if (error) throw error;
-  } else {
-    throw userError(t("notSignedIn"));
-  }
+    await rpcWithReconcile("accept_offer", {p_request_id:request.id, p_offer_id:offerId}, async () => {
+      const row = await fetchRemoteRow("requests", request.id);
+      return row && row.status === "accepted" && row.accepted_offer_id === offerId ? row : null;
+    });
+  } else throw userError(t("notSignedIn"));
   await refreshRemote();
 }
 async function withdrawOffer(offer) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/offers/${offer.id}/withdraw`, {method:"POST"});
+    await retryNetwork(() => apiRequest(`/api/offers/${offer.id}/withdraw`, {method:"POST"}), async () => {
+      const data = await apiRequest("/api/offers");
+      return !(data.offers || []).some(item => item.id === offer.id) ? true : null;
+    });
   } else {
-    const {error} = await supabaseClient.rpc("withdraw_offer", {p_offer_id:offer.id});
-    if (error) throw error;
+    await rpcWithReconcile("withdraw_offer", {p_offer_id:offer.id}, async () => {
+      const row = await fetchRemoteRow("offers", offer.id);
+      return row?.status === "withdrawn" ? row : null;
+    });
   }
   await refreshRemote();
 }
@@ -1738,58 +2003,106 @@ async function declineOffer(request, offerId) {
     return;
   }
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/offers/${offerId}/decline`, {method:"POST"});
+    await retryNetwork(() => apiRequest(`/api/offers/${offerId}/decline`, {method:"POST"}), async () => {
+      const data = await apiRequest(`/api/offers?requestId=${encodeURIComponent(request.id)}`);
+      return !(data.offers || []).some(item => item.id === offerId) ? true : null;
+    });
   } else {
-    const {error} = await supabaseClient.rpc("decline_offer", {p_offer_id:offerId});
-    if (error) throw error;
+    await rpcWithReconcile("decline_offer", {p_offer_id:offerId}, async () => {
+      const row = await fetchRemoteRow("offers", offerId);
+      return row?.status === "declined" ? row : null;
+    });
   }
   await refreshRemote();
 }
 async function addPet(name, petType) {
   if (!name) throw userError(t("petName"));
+  const owner = ownerProfile();
+  if (!owner) { openProfile("owner"); throw userError(t("profileIncomplete")); }
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest("/api/pets", {method:"POST", body:{name,petType}});
+    const id = clientUuid();
+    await retryNetwork(
+      () => apiRequest("/api/pets", {method:"POST", body:{id,name,petType}}),
+      async () => {
+        const data = await apiRequest("/api/pets");
+        return (data.pets || []).some(pet => pet.id === id) ? true : null;
+      }
+    );
   } else {
-    await syncProfileToSupabase();
-    const {error} = await supabaseClient.from("pets").insert({owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,name,pet_type:petType});
-    if (error) throw error;
+    await syncProfileToSupabase(owner);
+    const id = clientUuid();
+    const payload = {id,owner_profile_id:remoteProfileIds.owner,owner_user_id:authSession.user.id,name,pet_type:petType};
+    const find = async () => fetchRemoteRow("pets", id);
+    await retryNetwork(async () => {
+      const result = await supabaseClient.from("pets").insert(payload).select("*").single();
+      if (result.error) {
+        if (result.error.code === "23505") { const found = await find(); if (found) return found; }
+        throw result.error;
+      }
+      return result.data;
+    }, find);
   }
   await refreshRemote();
 }
 async function cancelRequest(request) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/requests/${request.id}/cancel`, {method:"POST"});
+    await retryNetwork(() => apiRequest(`/api/requests/${request.id}/cancel`, {method:"POST"}), async () => {
+      const data = await apiRequest("/api/requests");
+      return !(data.requests || []).some(item => item.id === request.id) ? true : null;
+    });
   } else {
-    const {error} = await supabaseClient.rpc("cancel_request", {p_request_id:request.id});
-    if (error) throw error;
+    await rpcWithReconcile("cancel_request", {p_request_id:request.id}, async () => {
+      const row = await fetchRemoteRow("requests", request.id);
+      return row?.status === "cancelled" ? row : null;
+    });
   }
   await refreshRemote();
 }
 async function bookingAction(booking, action) {
+  const desired = {confirm:["confirmed"], complete:["completed"], cancel:["cancelled_by_owner","cancelled_by_provider"]}[action] || [];
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/bookings/${booking.id}/${action}`, {method:"POST", body:{}});
+    await retryNetwork(() => apiRequest(`/api/bookings/${booking.id}/${action}`, {method:"POST", body:{}}), async () => {
+      const data = await apiRequest("/api/bookings");
+      const row = (data.bookings || []).find(item => item.id === booking.id);
+      return row && desired.includes(row.status) ? row : null;
+    });
   } else {
     const fn = {confirm:"confirm_booking", complete:"complete_booking", cancel:"cancel_booking"}[action];
-    const {error} = await supabaseClient.rpc(fn, {p_booking_id:booking.id});
-    if (error) throw error;
+    await rpcWithReconcile(fn, {p_booking_id:booking.id}, async () => {
+      const row = await fetchRemoteRow("bookings", booking.id);
+      return row && desired.includes(row.status) ? row : null;
+    });
   }
   await refreshRemote();
 }
 async function saveCareInstructions(booking, text) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest(`/api/bookings/${booking.id}/care`, {method:"POST", body:{careInstructions:text}});
+    await retryNetwork(() => apiRequest(`/api/bookings/${booking.id}/care`, {method:"POST", body:{careInstructions:text}}), async () => {
+      const data = await apiRequest("/api/bookings");
+      const row = (data.bookings || []).find(item => item.id === booking.id);
+      return row && (row.careInstructions || "") === text ? row : null;
+    });
   } else {
-    const {error} = await supabaseClient.rpc("save_care_instructions", {p_booking_id:booking.id, p_text:text});
-    if (error) throw error;
+    await rpcWithReconcile("save_care_instructions", {p_booking_id:booking.id, p_text:text}, async () => {
+      const row = await fetchRemoteRow("bookings", booking.id);
+      return row && (row.care_instructions || "") === text ? row : null;
+    });
   }
   await refreshRemote();
 }
 async function submitReport(targetType, targetId, reason) {
   if (backendMode(window.PAWBID_CONFIG) === "api") {
-    await apiRequest("/api/reports", {method:"POST", body:{targetType,targetId,reason}});
+    await retryNetwork(() => apiRequest("/api/reports", {method:"POST", body:{targetType,targetId,reason}}), async () => true);
   } else {
-    const {error} = await supabaseClient.from("reports").insert({reporter_user_id:authSession.user.id,target_type:targetType,target_id:targetId,reason});
-    if (error) throw error;
+    await retryNetwork(async () => {
+      const result = await supabaseClient.from("reports").insert({reporter_user_id:authSession.user.id,target_type:targetType,target_id:targetId,reason});
+      if (result.error && result.error.code !== "23505") throw result.error;
+      return true;
+    }, async () => {
+      const {data,error} = await supabaseClient.from("reports").select("id").eq("reporter_user_id",authSession.user.id).eq("target_type",targetType).eq("target_id",targetId).maybeSingle();
+      if (error) throw error;
+      return data;
+    });
   }
 }
 function showToast(message) {
@@ -1806,6 +2119,7 @@ function showToast(message) {
 }
 function errorMessage(error) {
   if (!error) return t("syncFailed");
+  if (isNetworkError(error)) return `${t("syncUncertain")} ${t("syncFailed")}`;
   if (error.userFacing && error.message) return error.message;
   const detail = [error.message, error.details, error.hint].filter(Boolean).join(" ");
   if (detail) return `${t("syncFailed")} ${detail}${error.code ? ` (${error.code})` : ""}`;
@@ -1969,7 +2283,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
   if (submitter && submitter.value === "cancel") { dialog.close(); return; }
   clearDialogError(dialog);
   const previous = state.profile;
-  state.profile = profileFromForm();
+  setProfile(profileFromForm());
   saveState();
   const result = profileCompletion(state.profile, state.profile.type === "owner" ? "owner" : "provider");
   let synced = false;
@@ -2011,7 +2325,7 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
     return;
   }
   const request = {
-    id:`request-${Date.now()}`, demo:false, owner:state.profile.name, title:cleanText(data.title), petName:cleanText(data.petName),
+    id:`request-${Date.now()}`, demo:false, owner:ownerProfile().name, title:cleanText(data.title), petName:cleanText(data.petName),
     petType:data.petType, service:data.service, country:data.country, city:cleanText(data.city), region:regionFromFormData(data), district:cleanText(data.district),
     date:data.date, locationType:data.locationType, budgetMin:Number(data.budgetMin), budgetMax:Number(data.budgetMax),
     details:cleanText(data.details), createdAt:new Date().toISOString(), status:"open"
@@ -2046,7 +2360,7 @@ function finishAuthProfile() {
   localStorage.removeItem("pawbid-confirmation-pending");
   const pendingType = localStorage.getItem("pawbid-pending-profile-type");
   const pendingName = localStorage.getItem("pawbid-pending-profile-name");
-  if (!state.profile && pendingType) {
+  if (pendingType && !profileByType(pendingType)) {
     openProfile(pendingType);
     if (pendingName) document.querySelector("#profileForm [name='name']").value = pendingName;
     updateProfileProgress();
@@ -2058,7 +2372,7 @@ document.querySelector("#authButton").addEventListener("click", async () => {
   if (authSession && backendMode(window.PAWBID_CONFIG) === "api") {
     try { await apiRequest("/api/auth/logout", {method:"POST"}); } catch {}
     apiToken = ""; localStorage.removeItem("pawbid-api-token");
-    authSession = null; remoteProfileId = null; remoteBookings = [];
+    authSession = null; remoteProfileId = null; remoteProfileIds = {}; remoteBookings = [];
     await refreshRemote();
     showToast(t("authSignedOut"));
   } else if (authSession && supabaseClient) {
@@ -2066,6 +2380,7 @@ document.querySelector("#authButton").addEventListener("click", async () => {
     oauthGuardBlocked = false;
     authSession = null;
     remoteProfileId = null;
+    remoteProfileIds = {};
     remoteBookings = [];
     await refreshRemote();
     showToast(t("authSignedOut"));
@@ -2119,7 +2434,7 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
       authSession = {user:result.user};
       document.querySelector("#authDialog").close();
       await loadRemoteProfile();
-      if (state.profile) await syncProfileToApi();
+      await syncMissingLocalProfiles();
       await refreshRemote();
       showToast(t("authWelcome"));
       finishAuthProfile();
@@ -2137,7 +2452,7 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
     document.querySelector("#authDialog").close();
     if (authSession) {
       await loadRemoteProfile();
-      if (state.profile) await syncProfileToSupabase();
+      await syncMissingLocalProfiles();
       await refreshRemote();
       showToast(t("authWelcome"));
       finishAuthProfile();
@@ -2210,5 +2525,5 @@ applyLanguage();
 initBackend();
 
 if (typeof module !== "undefined") {
-  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews, offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating, hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity, countyFilterValue, oauthLinkVerdict, oauthErrorKey};
+  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews, offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating, hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity, countyFilterValue, oauthLinkVerdict, oauthErrorKey, isNetworkError, clientUuid, retryNetwork, profileByType, ownerProfile, providerProfile, setProfile, allProfiles};
 }

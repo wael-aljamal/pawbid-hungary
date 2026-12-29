@@ -78,3 +78,10 @@ User password hashes from the portable API cannot be imported into Supabase Auth
 - The dashboard Sign-in methods card reads the identities of the signed-in session. It never copies provider data into PawBid tables.
 - `docs/migrations/0006_identity_link_guard_hosted.sql` (hosted, optional but recommended, idempotent) adds a BEFORE INSERT trigger on `auth.identities` owned by `postgres`, security definer with an empty `search_path`. It refuses an external identity whose `identity_data.email_verified` is not true, and an automatic link onto an `auth.users` row with `email_confirmed_at is null` and a password set. Fresh `docs/schema.sql` does not include it because `auth.identities` belongs to Supabase Auth.
 - The portable database has no OAuth providers. `users.email_verified_at` stays empty, so portable users are unverified and auto-linking never applies; the portable rule is `canAutoLinkAccount` in `server/src/logic.mjs`, true only when same email, existing verified and provider verified.
+
+
+## Dual profiles and reliable writes (0007)
+
+- One account may hold an owner profile and a provider profile at the same time. Hosted mode reads them with `my_profiles()`; the portable API returns all rows from `GET /api/profiles/me`. Creating one profile never replaces the other.
+- `docs/migrations/0007_dual_profiles_reliable_writes_hosted.sql` is the existing-project upgrade. It adds `my_profiles()`, participant visibility for declined and withdrawn offers, resubmission after decline or withdrawal, stable client UUID insert grants for requests, pets and reviews, and least-privilege column grants.
+- The browser retries only transport failures. Reads retry directly. Writes reconcile by stable id, unique offer key, or desired booking and offer state before repeating, so a response lost after the database commits is not reported as a failed save and does not create a duplicate.
