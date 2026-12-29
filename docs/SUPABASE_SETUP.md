@@ -165,6 +165,10 @@ Use two test accounts, one owner and one provider:
 - Back up the database and test restoring it.
 
 
+## 3f. Existing project upgrade 0008
+
+Run `docs/migrations/0008_multi_role_center_notifications_hosted.sql` once in the SQL Editor on the existing project, after 0007. It allows the center profile type, adds in-app notifications for specialist profiles matching a new request by role, service, country and city or county, and adds `submit_offer_as` so a center account offers from its chosen vet, walker or other role profile. Fresh projects run `docs/schema.sql` alone instead. Email notifications still need a mail service choice.
+
 ## 3e. Existing project upgrade 0007
 
 Run `docs/migrations/0007_dual_profiles_reliable_writes_hosted.sql` once in the SQL Editor on the existing project, after 0005 and 0006. It enables owner plus provider profiles on one account, decided-offer visibility for the two participants, offer resubmission after decline or withdrawal, reconciled client-UUID writes, and least-privilege column grants. Fresh projects run `docs/schema.sql` alone instead.

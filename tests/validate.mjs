@@ -37,7 +37,7 @@ assert.match(setup, /Never put the service-role key/);
 for (const needle of ["public.reports","public_profiles","care_instructions","cancellation_terms text not null","reviews_one_per_booking_reviewer","function public.accept_offer","function public.submit_offer","function public.save_care_instructions","agree payment directly","grant select, insert on public.reports"]) {
   assert.ok(schema.includes(needle), `hosted canonical schema includes ${needle}`);
 }
-assert.equal((schema.match(/create or replace function public\.submit_offer/g) || []).length, 1);
+assert.equal((schema.match(/create or replace function public\.submit_offer\(/g) || []).length, 1);
 assert.equal((schema.match(/create or replace function public\.pawbid_offers_guard/g) || []).length, 1);
 assert.match(setup, /Test reset from scratch/);
 assert.match(setup, /Do not run `docs\/migrations\/\*`/);
@@ -91,7 +91,7 @@ const {
   translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews,
   offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating,
   hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity,
-  oauthLinkVerdict, oauthErrorKey, isNetworkError, clientUuid, retryNetwork, setProfile, ownerProfile, providerProfile, allProfiles
+  oauthLinkVerdict, oauthErrorKey, isNetworkError, clientUuid, retryNetwork, setProfile, ownerProfile, providerProfile, providerProfiles, allProfiles, roleServices, requestMatchesProfile, requestMatchesMyProfiles, matchingRoleTypes
 } = sandbox.module.exports;
 
 const englishKeys = Object.keys(translations.en).sort();
@@ -99,7 +99,8 @@ for (const language of ["hu","ar"]) {
   assert.deepEqual(Object.keys(translations[language]).sort(), englishKeys, `${language} translation keys must match English`);
   for (const key of englishKeys) assert.ok(translations[language][key].trim(), `${language}.${key} is empty`);
 }
-assert.equal(profileTypes.length, 7);
+assert.equal(profileTypes.length, 8);
+assert.ok(profileTypes.some(([id]) => id === "center"));
 assert.ok(countries.some(([code]) => code === "HU"));
 assert.ok(services.some(([id]) => id === "vaccination"));
 assert.ok(petTypes.some(([id]) => id === "dog"));
@@ -319,3 +320,24 @@ const serverSource = fs.readFileSync(new URL("../server/src/server.mjs", import.
 assert.match(serverSource, /o\.provider_user_id=\$2 or r\.owner_user_id=\$2/, "portable decided offers stay visible to participants");
 assert.match(serverSource, /status in \('submitted','declined','withdrawn'\)/, "portable offer resubmission reopens decided offer");
 console.log(`Validated ${englishKeys.length} translation keys, ${profileTypes.length} profile types, ${demoRequests.length} demo requests, minimum-profile gates, reviews, portable API mode and public config safety.`);
+
+// Multi-role center accounts, profile-save confirmation via RPC, notifications.
+assert.doesNotMatch(js, /from\("profiles"\)\.select/, "profile save confirmation must not direct-SELECT profiles (revoked by 0007)");
+assert.match(js, /rpc\("my_profiles"\)/, "profile confirmation uses my_profiles RPC");
+assert.match(html, /id="authRoles"/, "joining-as is multi-select");
+assert.match(html, /id="filterMine"/, "matches-my-profiles filter exists");
+assert.match(html, /id="dashboardNotifications"/, "notification center exists");
+assert.ok(roleServices.center.includes("walking") && roleServices.center.includes("vaccination"));
+setProfile({type:"center",name:"Center",country:"HU",city:"Budapest",region:"Budapest"});
+setProfile({type:"walker",name:"Walker",country:"HU",city:"Budapest",region:"Budapest"});
+setProfile({type:"vet",name:"Vet",country:"HU",city:"Debrecen",region:"Hajdú-Bihar"});
+assert.equal(providerProfiles().length, 3, "one account holds center, walker and vet profiles");
+assert.equal(requestMatchesProfile({service:"walking",country:"HU",city:"Budapest",region:"Budapest"}, {type:"walker",country:"HU",city:"Budapest",region:"Budapest"}), true);
+assert.equal(requestMatchesProfile({service:"vaccination",country:"HU",city:"Budapest",region:"Budapest"}, {type:"walker",country:"HU",city:"Budapest",region:"Budapest"}), false);
+assert.equal(requestMatchesMyProfiles({service:"walking",country:"HU",city:"Budapest",region:"Budapest"}), true);
+assert.ok(matchingRoleTypes({service:"walking",country:"HU",city:"Budapest",region:"Budapest"}).includes("center"));
+const migration0008 = fs.readFileSync(new URL("../docs/migrations/0008_multi_role_center_notifications_hosted.sql", import.meta.url), "utf8");
+for (const needle of ["'center'","public.notifications","pawbid_notify_matching_providers","function public.my_notifications","function public.mark_notifications_read","function public.submit_offer_as","pawbid_role_serves"]) {
+  assert.ok(migration0008.includes(needle), `migration 0008 includes ${needle}`);
+  assert.ok(schema.includes(needle), `hosted canonical schema includes ${needle}`);
+}

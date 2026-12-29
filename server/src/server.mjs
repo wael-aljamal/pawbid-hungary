@@ -445,8 +445,10 @@ const server = http.createServer(async (req, res) => {
       if (!user) return send(res,401,{error:"Sign in required"},origin);
       const body = await readJson(req);
       if (!/^[0-9a-f-]{36}$/i.test(String(body.requestId || ""))) return send(res,400,{error:"requestId required"},origin);
+      // Offer from the chosen role profile (a center account may offer as vet or walker).
       const profileRows = await pool.query(
-        "select * from profiles where user_id=$1 and profile_type<>'owner' order by updated_at desc limit 1",[user.id]
+        "select * from profiles where user_id=$1 and profile_type<>'owner' order by (profile_type=$2) desc, updated_at desc limit 1",
+        [user.id, cleanText(body.profileType) || ""]
       );
       const profile = profileFromRow(profileRows.rows[0]);
       const completion = profileCompletion(profile, "provider");

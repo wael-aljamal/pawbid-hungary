@@ -85,3 +85,10 @@ User password hashes from the portable API cannot be imported into Supabase Auth
 - One account may hold an owner profile and a provider profile at the same time. Hosted mode reads them with `my_profiles()`; the portable API returns all rows from `GET /api/profiles/me`. Creating one profile never replaces the other.
 - `docs/migrations/0007_dual_profiles_reliable_writes_hosted.sql` is the existing-project upgrade. It adds `my_profiles()`, participant visibility for declined and withdrawn offers, resubmission after decline or withdrawal, stable client UUID insert grants for requests, pets and reviews, and least-privilege column grants.
 - The browser retries only transport failures. Reads retry directly. Writes reconcile by stable id, unique offer key, or desired booking and offer state before repeating, so a response lost after the database commits is not reported as a failed save and does not create a duplicate.
+
+## Multi-role center accounts and notifications (0008)
+
+- One account holds many profiles keyed by type: owner, center, vet, trainer, groomer, breeder, sitter, walker. Each role profile completes separately. Signup "I am joining as" is multi-select.
+- `docs/migrations/0008_multi_role_center_notifications_hosted.sql` is the existing-project upgrade. It adds the center type, `notifications`, a request-insert trigger matching complete provider profiles by role service, country and city or county, `my_notifications()`, `mark_notifications_read()`, and `submit_offer_as(...)`.
+- Notifications are separate from the marketplace "Matches my profiles" browsing filter. In-app first; email needs a mail service.
+- Profile save confirmation uses `my_profiles()` RPC only. Direct SELECT on profiles stays revoked from 0007.

@@ -53,7 +53,7 @@ create table if not exists sessions (
 create table if not exists profiles (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references users(id) on delete cascade,
-  profile_type text not null check (profile_type in ('owner','vet','trainer','groomer','breeder','sitter','walker')),
+  profile_type text not null check (profile_type in ('owner','vet','trainer','groomer','breeder','sitter','walker','center')),
   display_name text not null check (char_length(trim(display_name)) >= 2),
   country_code char(2) not null references countries(code),
   city_id uuid references cities(id),
@@ -124,7 +124,7 @@ create table if not exists offers (
   provider_profile_id uuid references profiles(id) on delete set null,
   provider_user_id uuid not null references users(id) on delete cascade,
   provider_name text not null,
-  profile_type text not null check (profile_type in ('vet','trainer','groomer','breeder','sitter','walker')),
+  profile_type text not null check (profile_type in ('vet','trainer','groomer','breeder','sitter','walker','center')),
   experience_years integer check (experience_years is null or experience_years between 0 and 70),
   base_ft bigint not null check (base_ft >= 0),
   extras_ft bigint not null default 0 check (extras_ft >= 0),
@@ -391,3 +391,16 @@ insert into public.cities (country_code,name,timezone,active,region,latitude,lon
   ('HU','Paks','Europe/Budapest',true,'Tolna',46.6265,18.8563),('HU','Fót','Europe/Budapest',true,'Pest',47.6179,19.1897),
   ('HU','Balatonfüred','Europe/Budapest',true,'Veszprém',46.9585,17.8895),('HU','Siófok','Europe/Budapest',true,'Somogy',46.9041,18.0580)
 on conflict (country_code,name) do update set timezone=excluded.timezone,active=excluded.active,region=excluded.region,latitude=excluded.latitude,longitude=excluded.longitude;
+
+-- In-app notifications for matching specialist profiles (multi-role center accounts).
+create table if not exists notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  profile_id uuid references profiles(id) on delete cascade,
+  profile_type text not null,
+  request_id uuid not null references requests(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  read_at timestamptz,
+  unique (profile_id, request_id)
+);
+create index if not exists notifications_user_idx on notifications(user_id, created_at desc);

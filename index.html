@@ -68,7 +68,7 @@
           <button class="button button-ghost-light" data-open-profile data-i18n="createProfile">Create my profile</button>
         </div>
         <dl class="hero-stats">
-          <div><dt>7</dt><dd data-i18n="statProfiles">profile types</dd></div>
+          <div><dt>8</dt><dd data-i18n="statProfiles">profile types</dd></div>
           <div><dt>3</dt><dd data-i18n="statLanguages">languages</dd></div>
           <div><dt>0 Ft</dt><dd data-i18n="statHidden">hidden price surprises</dd></div>
         </dl>
@@ -135,6 +135,7 @@
         <label><span data-i18n="city">City</span><select id="filterCity"></select></label>
         <label><span data-i18n="service">Service</span><select id="filterService"></select></label>
         <label><span data-i18n="pet">Pet</span><select id="filterPet"></select></label>
+        <label class="check-field"><span data-i18n="matchesMyProfiles">Matches my profiles</span><input id="filterMine" type="checkbox"></label>
         <label><span data-i18n="sort">Sort</span><select id="filterSort">
           <option value="newest" data-i18n="sortNewest">Newest first</option>
           <option value="nearest" data-i18n="nearestFirst">Nearest first</option>
@@ -195,6 +196,7 @@
         <article class="dashboard-card"><h3 data-i18n="myOffers">My offers</h3><div id="dashboardOffers"></div></article>
         <article class="dashboard-card"><h3 data-i18n="myReviews">My reviews</h3><div id="dashboardReviews"></div></article>
         <article class="dashboard-card"><h3 data-i18n="myPets">My pets</h3><div id="dashboardPets"></div></article>
+        <article class="dashboard-card dashboard-card-wide"><h3 data-i18n="notifications">Notifications</h3><div id="dashboardNotifications"></div></article>
         <article class="dashboard-card dashboard-card-wide"><h3 data-i18n="signInMethods">Sign-in methods</h3><div id="dashboardSignIn"></div></article>
       </div>
     </section>
@@ -329,7 +331,7 @@
       </div>
       <div class="form-grid">
         <label class="full" id="signupNameField" hidden><span data-i18n="yourName">Your name</span><input name="name" maxlength="80" autocomplete="name"></label>
-        <label class="full" id="signupRoleField" hidden><span data-i18n="accountRole">I am joining as</span><select name="role" id="authRole"></select></label>
+        <fieldset class="full role-field" id="signupRoleField" hidden><legend data-i18n="accountRole">I am joining as (choose all that apply)</legend><div id="authRoles" class="role-options"></div><small class="field-hint" data-i18n="joiningAsHint">One account can be a center with a vet, a dog walker and other specialists. Each role gets its own profile to complete.</small></fieldset>
         <label class="full"><span data-i18n="email">Email</span><input name="email" type="email" required autocomplete="email"></label>
         <label class="full"><span data-i18n="password">Password</span><input name="password" type="password" required minlength="10" autocomplete="current-password"><small id="authPasswordHint" class="field-hint"></small></label>
       </div>

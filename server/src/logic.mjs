@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-export const profileTypes = ["owner","vet","trainer","groomer","breeder","sitter","walker"];
+export const profileTypes = ["owner","vet","trainer","groomer","breeder","sitter","walker","center"];
 export const petTypes = ["dog","cat","rabbit","bird","small","other"];
 
 export function cleanText(value) {

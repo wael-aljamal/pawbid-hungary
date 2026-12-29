@@ -364,3 +364,8 @@ dialog[open] .toast{inset-inline-end:16px;bottom:16px;z-index:120;max-width:calc
 .mobile-nav nav a:hover{background:var(--mint);color:var(--green-2)}
 @media(max-width:1280px){.mobile-nav{display:block}}
 @media(max-width:760px){.mobile-nav{margin-inline-start:auto}.mobile-nav summary{padding:7px 10px;font-size:.72rem}}
+
+.role-field{border:0;padding:0;margin:0}
+.role-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
+.role-option{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line,#d8e2dc);border-radius:999px;padding:.35rem .7rem;cursor:pointer}
+.check-field input{width:auto}
