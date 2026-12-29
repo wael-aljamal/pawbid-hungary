@@ -1,5 +1,5 @@
 -- PawBid canonical hosted Supabase schema.
--- ONE fresh-install schema for the test project: final state after 0001 + 0002 + 0003 + 0004 + 0005 + 0007.
+-- ONE fresh-install schema for the test project: final state after 0001 + 0002 + 0003 + 0004 + 0005 + 0007 + 0008 + 0009.
 -- Account linking guard (optional hosted migration 0006_identity_link_guard_hosted.sql) lives on
 -- Supabase Auth's own auth.identities table and is documented in docs/SUPABASE_SETUP.md section 3d.
 -- Run this file alone in the Supabase SQL Editor on a new project, or after the test reset
@@ -396,26 +396,18 @@ language sql immutable as $$
   end;
 $$;
 
--- 1. Profiles: minimum_complete is computed here; verification_status is never client-writable.
-create or replace function public.pawbid_profiles_guard() returns trigger language plpgsql as $$
+-- 1. Profiles: one guard owns verification_status (never client-writable), minimum_complete
+--    (computed here) and the center link. Owner and center profiles stay unlinked; a specialist
+--    profile may link only to a center profile with the same user_id. Live profiles has no
+--    is_admin, badge_status or is_demo column.
+create or replace function public.pawbid_profiles_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'INSERT' then
     new.verification_status := 'unverified';
   else
     new.verification_status := old.verification_status;
   end if;
-  new.minimum_complete := public.pawbid_profile_complete(new);
-  return new;
-end;
-$$;
-drop trigger if exists profiles_guard on public.profiles;
-create trigger profiles_guard before insert or update on public.profiles
-  for each row execute function public.pawbid_profiles_guard();
--- 1b. A specialist profile (veterinarian, walker, groomer and so on) may link to the center or
---     clinic profile of the same account. Every role stays a separate row with its own services.
-create or replace function public.pawbid_profiles_center_guard() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
   if new.profile_type in ('center','owner') then
     new.center_profile_id := null;
   elsif new.center_profile_id is not null then
@@ -426,13 +418,14 @@ begin
       raise exception 'A specialist profile can only link to a center or clinic profile on the same account' using errcode = '23514';
     end if;
   end if;
+  new.minimum_complete := public.pawbid_profile_complete(new);
   return new;
 end;
 $$;
-revoke all on function public.pawbid_profiles_center_guard() from public, anon, authenticated;
-drop trigger if exists profiles_center_guard on public.profiles;
-create trigger profiles_center_guard before insert or update on public.profiles
-  for each row execute function public.pawbid_profiles_center_guard();
+revoke all on function public.pawbid_profiles_guard() from public, anon, authenticated;
+drop trigger if exists profiles_guard on public.profiles;
+create trigger profiles_guard before insert or update on public.profiles
+  for each row execute function public.pawbid_profiles_guard();
 
 -- 2. Requests: clients may only insert open requests for themselves (with a complete owner profile).
 --    Status, accepted_offer_id and owner columns are fixed at insert; later changes go through RPCs.
@@ -881,7 +874,7 @@ create or replace view public.public_profiles
 with (security_barrier = true) as
   select id, profile_type, display_name, country_code, city_name, region, languages, experience_years,
          services, left(coalesce(about, ''), 600) as about, minimum_complete, verification_status,
-         center_profile_id, created_at, updated_at
+         created_at, updated_at, center_profile_id
   from public.profiles
   where minimum_complete = true;
 revoke all on public.public_profiles from anon, authenticated;

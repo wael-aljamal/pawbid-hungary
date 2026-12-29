@@ -341,3 +341,16 @@ for (const needle of ["'center'","public.notifications","pawbid_notify_matching_
   assert.ok(migration0008.includes(needle), `migration 0008 includes ${needle}`);
   assert.ok(schema.includes(needle), `hosted canonical schema includes ${needle}`);
 }
+
+// Migration 0009 matches the live corrected schema.
+const migration0009 = fs.readFileSync(new URL("../docs/migrations/0009_center_links_hosted.sql", import.meta.url), "utf8");
+for (const needle of ["center_profile_id uuid references public.profiles(id)", "function public.pawbid_profiles_guard()", "new.profile_type in ('center','owner')", "c.user_id = new.user_id and c.profile_type = 'center'", "grant select (center_profile_id) on public.profiles to authenticated", "grant insert (center_profile_id) on public.profiles to authenticated", "grant update (center_profile_id) on public.profiles to authenticated", "create view public.public_profiles", "created_at, updated_at, center_profile_id"]) {
+  assert.ok(migration0009.includes(needle), `migration 0009 includes ${needle}`);
+}
+assert.doesNotMatch(migration0009, /create or replace function public\.pawbid_profiles_center_guard/, "0009 uses the single pawbid_profiles_guard");
+for (const phantom of ["is_admin", "badge_status", "is_demo"]) {
+  assert.doesNotMatch(migration0009.replace(/--[^\n]*/g, ""), new RegExp(phantom), `0009 does not reference live-absent ${phantom}`);
+  assert.doesNotMatch(schema.replace(/--[^\n]*/g, ""), new RegExp(phantom), `hosted schema does not reference live-absent ${phantom}`);
+}
+assert.ok(schema.includes("created_at, updated_at, center_profile_id"), "hosted public_profiles exposes center_profile_id last, as live");
+assert.doesNotMatch(schema, /pawbid_profiles_center_guard/, "hosted schema uses the single pawbid_profiles_guard");

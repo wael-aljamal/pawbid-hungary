@@ -2,16 +2,24 @@
 -- Run once in the Supabase SQL Editor on the existing project, after 0008. Idempotent: safe to
 -- run again. Fresh projects use docs/schema.sql alone and must not also run this file.
 --
--- One account can hold a center or clinic profile and specialist profiles (veterinarian, walker,
--- groomer and so on). Each specialist profile may choose the center profile of the same account
--- it belongs to. Every role profile stays a separate row, completed and priced on its own.
--- No table, column or function signature from 0008 is renamed or removed.
+-- Matches the live corrected schema: profiles is keyed by (user_id, profile_type), the single
+-- pawbid_profiles_guard trigger owns verification_status, minimum_complete and the center link,
+-- and public_profiles exposes center_profile_id last. Live profiles has no is_admin,
+-- badge_status or is_demo column, so none is referenced or granted here.
 -- 1. Link column. A profile can only link to a center or clinic profile of the same account.
 alter table public.profiles add column if not exists center_profile_id uuid references public.profiles(id) on delete set null;
 create index if not exists profiles_center_idx on public.profiles(center_profile_id);
-create or replace function public.pawbid_profiles_center_guard() returns trigger
+-- 2. One guard: verification_status is never client-writable, minimum_complete is computed,
+--    owner and center profiles stay unlinked, and a specialist profile may link only to a
+--    center profile with the same user_id.
+create or replace function public.pawbid_profiles_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
+  if tg_op = 'INSERT' then
+    new.verification_status := 'unverified';
+  else
+    new.verification_status := old.verification_status;
+  end if;
   if new.profile_type in ('center','owner') then
     new.center_profile_id := null;
   elsif new.center_profile_id is not null then
@@ -22,25 +30,31 @@ begin
       raise exception 'A specialist profile can only link to a center or clinic profile on the same account' using errcode = '23514';
     end if;
   end if;
+  new.minimum_complete := public.pawbid_profile_complete(new);
   return new;
 end;
 $$;
-revoke all on function public.pawbid_profiles_center_guard() from public, anon, authenticated;
+revoke all on function public.pawbid_profiles_guard() from public, anon, authenticated;
 drop trigger if exists profiles_center_guard on public.profiles;
-create trigger profiles_center_guard before insert or update on public.profiles
-  for each row execute function public.pawbid_profiles_center_guard();
--- 2. Column grants: the signed-in owner of the profile writes the link; direct table SELECT
---    stays revoked (0007). Signed-in reads go through my_profiles(), which returns the full row.
+drop function if exists public.pawbid_profiles_center_guard();
+drop trigger if exists profiles_guard on public.profiles;
+create trigger profiles_guard before insert or update on public.profiles
+  for each row execute function public.pawbid_profiles_guard();
+-- 3. Column grants: the signed-in owner of the profile writes the link; direct table SELECT
+--    stays revoked apart from the safe columns granted in 0007. Signed-in reads of the full
+--    row go through my_profiles().
+revoke select (center_profile_id), insert (center_profile_id), update (center_profile_id)
+  on public.profiles from public, anon;
 grant select (center_profile_id) on public.profiles to authenticated;
 grant insert (center_profile_id) on public.profiles to authenticated;
 grant update (center_profile_id) on public.profiles to authenticated;
--- 3. Public directory view keeps its safe columns and adds the center link for specialist profiles.
+-- 4. Public directory view keeps its safe columns, with center_profile_id last, as live.
 drop view if exists public.public_profiles;
 create view public.public_profiles
 with (security_barrier = true) as
   select id, profile_type, display_name, country_code, city_name, region, languages, experience_years,
          services, left(coalesce(about, ''), 600) as about, minimum_complete, verification_status,
-         center_profile_id, created_at, updated_at
+         created_at, updated_at, center_profile_id
   from public.profiles
   where minimum_complete = true;
 revoke all on public.public_profiles from anon, authenticated;

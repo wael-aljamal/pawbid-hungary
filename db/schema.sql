@@ -242,15 +242,6 @@ begin
   else
     new.verification_status := old.verification_status;
   end if;
-  new.minimum_complete := pawbid_profile_complete(new);
-  return new;
-end;
-$$;
-drop trigger if exists profiles_guard on profiles;
-create trigger profiles_guard before insert or update on profiles for each row execute function pawbid_profiles_guard();
--- 1b. A specialist profile may link only to a center or clinic profile of the same account.
-create or replace function pawbid_profiles_center_guard() returns trigger language plpgsql as $$
-begin
   if new.profile_type in ('center','owner') then
     new.center_profile_id := null;
   elsif new.center_profile_id is not null then
@@ -261,11 +252,12 @@ begin
       raise exception 'A specialist profile can only link to a center or clinic profile on the same account' using errcode = '23514';
     end if;
   end if;
+  new.minimum_complete := pawbid_profile_complete(new);
   return new;
 end;
 $$;
-drop trigger if exists profiles_center_guard on profiles;
-create trigger profiles_center_guard before insert or update on profiles for each row execute function pawbid_profiles_center_guard();
+drop trigger if exists profiles_guard on profiles;
+create trigger profiles_guard before insert or update on profiles for each row execute function pawbid_profiles_guard();
 
 -- 2. Requests: new requests always start open with no accepted offer.
 create or replace function pawbid_requests_guard() returns trigger language plpgsql as $$
