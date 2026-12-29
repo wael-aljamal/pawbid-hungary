@@ -641,6 +641,9 @@ function pendingRoleTypes() {
 }
 function setPendingRoleTypes(types) {
   const clean = [...new Set((types || []).filter(type => profileTypes.some(([id]) => id === type)))];
+  // A center profile is created before its specialists so each specialist can link to it straight away.
+  const rank = type => type === "center" ? -1 : profileTypes.findIndex(([id]) => id === type);
+  clean.sort((a, b) => rank(a) - rank(b));
   localStorage.setItem("pawbid-pending-profile-types", JSON.stringify(clean.length ? clean : ["owner"]));
   localStorage.setItem("pawbid-pending-profile-type", (clean[0] || "owner"));
   return clean;

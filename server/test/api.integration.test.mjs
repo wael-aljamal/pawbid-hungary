@@ -330,6 +330,102 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     assert.equal(offer.body.offer.profileType, "walker");
     assert.equal(offer.body.offer.provider, "Walk with Happy Paws");
   });
+  await t.test("two-account end to end: request, walker offer, decline, resubmit, accept, confirm, complete, both reviews", async () => {
+    // A fresh owner and a fresh center account (center + linked walker) run the whole flow the way the UI drives it.
+    const flowOwner = await reg("flowowner");
+    const flowCenter = await reg("flowcenter");
+    const flowOwnerProfile = {
+      type: "owner", name: "Flow Owner", country: "HU", city: "Budapest", region: "Budapest", languages: "en, hu",
+      services: "walking", about: "Owner of a calm dog who needs a daily walk around the park.",
+      petName: "Mokka", petType: "dog", petAge: 4, petWeight: 14, petTemperament: "friendly and calm"
+    };
+    const flowCenterProfile = {
+      type: "center", name: "Flow Pet Center", country: "HU", city: "Budapest", region: "Budapest", languages: "en, hu",
+      services: "grooming, vaccination, walking", experience: 8, about: "Neighborhood pet center with vets and walkers in Budapest."
+    };
+    const flowWalkerProfile = {
+      ...flowCenterProfile, type: "walker", name: "Flow Walker", services: "walking, sitting", experience: 3,
+      about: "Dog walker working with the Flow Pet Center team in Budapest."
+    };
+    const savedOwner = await call("PUT", "/api/profiles/me", flowOwnerProfile, flowOwner);
+    assert.equal(savedOwner.status, 200);
+    assert.equal(savedOwner.body.profile.minimumComplete, true);
+    const savedCenter = await call("PUT", "/api/profiles/me", flowCenterProfile, flowCenter);
+    assert.equal(savedCenter.status, 200);
+    const centerId = savedCenter.body.profile.id;
+    const savedWalker = await call("PUT", "/api/profiles/me", { ...flowWalkerProfile, centerId }, flowCenter);
+    assert.equal(savedWalker.status, 200);
+    assert.equal(savedWalker.body.profile.centerId, centerId, "walker is linked to the center profile on the same account");
+    assert.equal(savedWalker.body.profile.minimumComplete, true);
+    // Owner posts a walking request in Budapest.
+    const posted = await call("POST", "/api/requests", {
+      title: "Daily walk for Mokka", details: "A calm daily walk for Mokka around the park.", petName: "Mokka", petType: "dog",
+      service: "walking", country: "HU", city: "Budapest", region: "Budapest", locationType: "home", budgetMin: 3000, budgetMax: 6000
+    }, flowOwner);
+    assert.equal(posted.status, 201, JSON.stringify(posted.body));
+    const flowRequest = posted.body.request.id;
+    assert.equal(posted.body.request.status, "open");
+    // Notifications reach both matching profiles of the center account, and no one else.
+    const notes = await call("GET", "/api/notifications", undefined, flowCenter);
+    const mine = notes.body.notifications.filter(n => n.request_id === flowRequest);
+    assert.deepEqual(mine.map(n => n.profile_type).sort(), ["center", "walker"], "one notification per matching profile");
+    assert.equal((await call("GET", "/api/notifications", undefined, flowOwner)).body.notifications.filter(n => n.request_id === flowRequest).length, 0, "the owner is not notified about their own request");
+    assert.equal((await call("GET", "/api/notifications", undefined, vet)).body.notifications.filter(n => n.request_id === flowRequest).length, 0, "a vet is not notified about a walking request");
+    // Provider offers as the walker profile.
+    const offerBody = { requestId: flowRequest, profileType: "walker", base: 3500, extras: 500, medicine: 0, travel: 300, available: "Weekdays 08:00", note: "Morning and afternoon walk for Mokka around the park.", cancellation: "Free cancellation up to 12 hours before the walk." };
+    const sent = await call("POST", "/api/offers", offerBody, flowCenter);
+    assert.equal(sent.status, 201, JSON.stringify(sent.body));
+    const offerId = sent.body.offer.id;
+    assert.equal(sent.body.offer.profileType, "walker");
+    assert.equal(sent.body.offer.provider, "Flow Walker");
+    assert.equal(sent.body.offer.total, 4300);
+    // Owner sees it and declines.
+    const seen = await call("GET", `/api/offers?requestId=${flowRequest}`, undefined, flowOwner);
+    assert.equal(seen.body.offers.length, 1);
+    const declined = await call("POST", `/api/offers/${offerId}/decline`, {}, flowOwner);
+    assert.equal(declined.status, 200);
+    // Provider resubmits: the same offer row is reopened with the new terms, no duplicate.
+    const resent = await call("POST", "/api/offers", { ...offerBody, base: 3600, travel: 200, note: "Updated morning and afternoon walk for Mokka around the park." }, flowCenter);
+    assert.equal(resent.status, 201, JSON.stringify(resent.body));
+    assert.equal(resent.body.offer.id, offerId, "resubmit reopens the same offer");
+    assert.equal(resent.body.offer.status, "submitted");
+    assert.equal(resent.body.offer.base, 3600);
+    const rows = await call("GET", `/api/offers?requestId=${flowRequest}`, undefined, flowOwner);
+    assert.equal(rows.body.offers.filter(o => o.providerUserId).length, 1, "still one offer for this provider");
+    // Owner accepts; booking starts pending confirmation at the offer total.
+    const accepted = await call("POST", `/api/requests/${flowRequest}/accept`, { offerId }, flowOwner);
+    assert.equal(accepted.status, 200, JSON.stringify(accepted.body));
+    const bookings = await call("GET", "/api/bookings", undefined, flowOwner);
+    const booking = bookings.body.bookings.find(b => b.requestId === flowRequest);
+    assert.ok(booking, "booking exists for the accepted offer");
+    assert.equal(booking.offerId, offerId);
+    assert.equal(booking.status, "pending_confirmation");
+    assert.equal(booking.acceptedTotal, 4300);
+    // Only the provider confirms; only the owner completes.
+    assert.equal((await call("POST", `/api/bookings/${booking.id}/confirm`, {}, flowOwner)).status, 403, "owner cannot confirm");
+    assert.equal((await call("POST", `/api/bookings/${booking.id}/complete`, {}, flowOwner)).status, 409, "owner cannot complete before confirmation");
+    const confirmed = await call("POST", `/api/bookings/${booking.id}/confirm`, {}, flowCenter);
+    assert.equal(confirmed.status, 200);
+    assert.equal(confirmed.body.booking.status, "confirmed");
+    assert.equal((await call("POST", `/api/bookings/${booking.id}/complete`, {}, flowCenter)).status, 403, "provider cannot complete");
+    assert.equal((await call("POST", `/api/bookings/${booking.id}/complete`, {}, flowOwner)).status, 200);
+    // Both sides review once, with names copied by the server from the booking.
+    const ownerReview = await call("POST", "/api/reviews", { bookingId: booking.id, reviewerName: "Flow Owner", providerName: "Flow Walker", rating: 5, title: "Calm and punctual walker", body: "Mokka came home relaxed and the walk updates were clear and on time." }, flowOwner);
+    assert.equal(ownerReview.status, 201, JSON.stringify(ownerReview.body));
+    assert.equal(ownerReview.body.review.providerName, "Flow Walker");
+    const providerReview = await call("POST", "/api/reviews", { bookingId: booking.id, reviewerName: "Flow Walker", providerName: "Flow Owner", rating: 5, title: "Clear instructions and a friendly dog", body: "Flow Owner shared Mokka's routine clearly and was easy to coordinate with." }, flowCenter);
+    assert.equal(providerReview.status, 201, JSON.stringify(providerReview.body));
+    assert.equal(providerReview.body.review.providerName, "Flow Owner");
+    assert.equal((await call("POST", "/api/reviews", { bookingId: booking.id, reviewerName: "Flow Owner", providerName: "Flow Walker", rating: 4, title: "Second review", body: "Trying to review the same booking a second time." }, flowOwner)).status, 409, "one review per side");
+    assert.equal((await call("POST", "/api/reviews", { bookingId: booking.id, reviewerName: "Out Sider", providerName: "Flow Walker", rating: 5, title: "Not involved", body: "This account was not part of the booking at all." }, outsider)).status, 403, "third party cannot review");
+    const listed = await call("GET", "/api/reviews");
+    assert.equal(listed.body.reviews.filter(r => r.bookingId === booking.id).length, 2, "exactly two reviews for the booking");
+    // After completion the request is closed: notifications clear and no new offer is accepted.
+    const cleared = await call("GET", "/api/notifications", undefined, flowCenter);
+    assert.equal(cleared.body.notifications.filter(n => n.request_id === flowRequest).length, 0, "closed request leaves the notification center");
+    const lateOffer = await call("POST", "/api/offers", offerBody, flowCenter);
+    assert.equal(lateOffer.status, 409, "an offer after completion is refused");
+  });
   await t.test("login rate limit returns 429 after repeated attempts", async () => {
     let last = 0;
     for (let i = 0; i < 25; i += 1) {

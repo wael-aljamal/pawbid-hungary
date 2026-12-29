@@ -354,3 +354,15 @@ for (const phantom of ["is_admin", "badge_status", "is_demo"]) {
 }
 assert.ok(schema.includes("created_at, updated_at, center_profile_id"), "hosted public_profiles exposes center_profile_id last, as live");
 assert.doesNotMatch(schema, /pawbid_profiles_center_guard/, "hosted schema uses the single pawbid_profiles_guard");
+// Two-account end-to-end coverage and portable 0006 upgrade parity.
+const hostedE2e = fs.readFileSync(new URL("./hosted_e2e_flow.sh", import.meta.url), "utf8");
+for (const needle of ["submit_offer_as", "decline_offer", "accept_offer", "confirm_booking", "complete_booking", "my_notifications", "mark_notifications_read", "docs/schema.sql"]) {
+  assert.ok(hostedE2e.includes(needle), `hosted end-to-end script covers ${needle}`);
+}
+assert.ok(js.includes("type === \"center\" ? -1 : profileTypes.findIndex"), "pending roles create the center profile before its specialists");
+const portable0006 = fs.readFileSync(new URL("../db/migrations/0006_centers.sql", import.meta.url), "utf8");
+for (const needle of ["alter table profiles add column if not exists center_profile_id uuid references profiles(id) on delete set null", "create index if not exists profiles_center_idx on profiles(center_profile_id)", "function pawbid_profiles_guard()", "create trigger pawbid_notify_matching_providers"]) {
+  assert.ok(portable0006.includes(needle), `portable 0006 includes ${needle}`);
+}
+assert.ok(portableSchema.includes("center_profile_id uuid references profiles(id) on delete set null"), "portable schema carries the center link column");
+console.log("Validated two-account end-to-end scripts and portable 0006 upgrade parity.");

@@ -8,7 +8,10 @@ alter table profiles add constraint profiles_profile_type_check
 alter table offers drop constraint if exists offers_profile_type_check;
 alter table offers add constraint offers_profile_type_check
   check (profile_type in ('vet','trainer','groomer','breeder','sitter','walker','center'));
--- 2. One guard: verification_status, minimum_complete and the center link. A specialist
+-- 2. The link column and index on databases created before 0006. Fresh installs get it from db/schema.sql.
+alter table profiles add column if not exists center_profile_id uuid references profiles(id) on delete set null;
+create index if not exists profiles_center_idx on profiles(center_profile_id);
+-- 3. One guard: verification_status, minimum_complete and the center link. A specialist
 --    profile may link only to a center profile with the same user_id; owner/center stay unlinked.
 create or replace function pawbid_profiles_guard() returns trigger language plpgsql as $$
 begin
@@ -35,7 +38,7 @@ drop trigger if exists profiles_center_guard on profiles;
 drop function if exists pawbid_profiles_center_guard();
 drop trigger if exists profiles_guard on profiles;
 create trigger profiles_guard before insert or update on profiles for each row execute function pawbid_profiles_guard();
--- 3. In-app notifications, one per matching provider profile per request.
+-- 4. In-app notifications, one per matching provider profile per request.
 create table if not exists notifications (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references users(id) on delete cascade,

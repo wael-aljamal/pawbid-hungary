@@ -59,6 +59,10 @@ Then visit `http://localhost:8080`. With the current public config it uses hoste
 make test
 ```
 
+- `node tests/validate.mjs`: static checks on the frontend, schemas, migrations and docs.
+- `npm --prefix server test`: portable API logic tests, plus the PostgreSQL integration suite when `DATABASE_URL` is set (`DATABASE_URL=postgres://... npm --prefix server test`). It includes the two-account flow: owner request, walker offer from a center account, decline, resubmit, accept, provider confirm, owner complete, both reviews, notifications.
+- `bash tests/hosted_e2e_flow.sh`: hosted Supabase two-account flow on a scratch local database loaded with `docs/schema.sql` (needs a local PostgreSQL superuser; `PSQL="psql -U postgres"` to override).
+
 ## Repository structure
 
 ```text
