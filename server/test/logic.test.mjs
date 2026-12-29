@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  hashPassword, profileCompletion, signToken, validateEmail,
+  canAutoLinkAccount, hashPassword, profileCompletion, signToken, validateEmail,
   validateOffer, validatePassword, validateReview, verifyPassword, verifyToken
 } from "../src/logic.mjs";
 
@@ -57,7 +57,7 @@ test("review validation", () => {
 
 test("portable migrations and seeds exist without vendor auth dependency", () => {
   const files = fs.readdirSync(path.join(root,"db/migrations")).sort();
-  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql","0003_state_machine.sql","0004_offer_terms.sql"]);
+  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql","0003_state_machine.sql","0004_offer_terms.sql","0005_region.sql"]);
   const sql = files.map(file => fs.readFileSync(path.join(root,"db/migrations",file),"utf8")).join("\n");
   assert.match(sql, /create table if not exists users/);
   assert.match(sql, /create table if not exists reviews/);
@@ -72,4 +72,13 @@ test("offer validation requires cancellation terms", () => {
   assert.equal(validateOffer({ ...base, cancellation: "none" }), false);
   assert.equal(validateOffer({ ...base, cancellation: "x".repeat(301) }), false);
   assert.equal(validateOffer({ ...base, cancellation: "   Free cancellation up to 24 hours.   " }), true);
+});
+test("account auto-link only when the same email is verified on both sides", () => {
+  assert.equal(canAutoLinkAccount({ existingVerified: true, providerVerified: true, sameEmail: true }), true);
+  assert.equal(canAutoLinkAccount({ existingVerified: false, providerVerified: true, sameEmail: true }), false);
+  assert.equal(canAutoLinkAccount({ existingVerified: true, providerVerified: false, sameEmail: true }), false);
+  assert.equal(canAutoLinkAccount({ existingVerified: true, providerVerified: true, sameEmail: false }), false);
+  assert.equal(canAutoLinkAccount({ existingVerified: true, providerVerified: true }), false);
+  assert.equal(canAutoLinkAccount({}), false);
+  assert.equal(canAutoLinkAccount(), false);
 });

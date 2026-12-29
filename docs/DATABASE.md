@@ -4,8 +4,8 @@
 
 The primary portable database is standard PostgreSQL 16. Schema and reference data live in Git:
 
-- `db/schema.sql`: one canonical fresh-install schema, final state after 0001 to 0004, including reference seeds
-- `db/migrations/0001_initial.sql` to `0004_offer_terms.sql`: historical production-upgrade records
+- `db/schema.sql`: one canonical fresh-install schema, final state after 0001 to 0005, including reference seeds
+- `db/migrations/0001_initial.sql` to `0005_region.sql`: historical production-upgrade records
 - `db/seeds.sql`: reference data, also included in `db/schema.sql`
 - `db/README.md`
 
@@ -29,7 +29,7 @@ Passwords are stored only as scrypt hashes. Session tokens are stored only as SH
 ## Fresh schema and migration policy
 
 - Test and fresh installs use one schema only: `db/schema.sql` portable, `docs/schema.sql` hosted Supabase.
-- Do not stack 0001 to 0004 on a fresh test database. Reset it and run the canonical schema.
+- Do not stack 0001 to 0005 on a fresh test database. Reset it and run the canonical schema.
 - Migrations are for existing production databases and are append-only after production use.
 - The next production change adds the next numbered migration and updates the canonical fresh schema in the same change.
 - Each migration runs in one transaction. The runner records applied filenames in `schema_migrations`.
@@ -37,7 +37,7 @@ Passwords are stored only as scrypt hashes. Session tokens are stored only as SH
 
 ## Hosted Supabase database
 
-`docs/schema.sql` is the one canonical hosted Supabase fresh-install schema. It is the final state after 0001 to 0004, with `auth.users` references, RLS, column grants, `public_profiles`, state-machine guards and RPCs. For the test project, reset `public` PawBid objects and run only this file, as written in `SUPABASE_SETUP.md`.
+`docs/schema.sql` is the one canonical hosted Supabase fresh-install schema. It is the final state after 0001 to 0005, with `auth.users` references, RLS, column grants, `public_profiles`, state-machine guards and RPCs. For the test project, reset `public` PawBid objects and run only this file, as written in `SUPABASE_SETUP.md`.
 
 The portable migrations deliberately do not use `auth.users` or RLS. In self-hosted mode, only the PawBid API connects to PostgreSQL, and the API enforces authentication and ownership.
 
@@ -64,3 +64,17 @@ User password hashes from the portable API cannot be imported into Supabase Auth
 - Payment is agreed directly between owner and provider. PawBid does not take payment in either schema.
 ## Provider-only booking confirmation
 - Provider-only `confirm_booking` and owner `decline_offer` are part of the canonical `docs/schema.sql`. Test databases reset from scratch and run that one schema only, no separate migration.
+
+## Country, county or region, and city included in canonical schemas
+- `profiles.region` and `requests.region`: optional text, up to 120 characters. Hungary stores one of the 19 counties or `Budapest`; other countries store a free text county, state or region until a verified list exists for them.
+- `cities.region`, `cities.latitude` and `cities.longitude`: optional county or region and coordinates for the reference city list. All 48 seeded Hungarian cities have their county and approximate coordinates; `latitude` is checked to -90..90 and `longitude` to -180..180.
+- `docs/schema.sql` includes `region` in the `public_profiles` view and in the column grants for `profiles` and `requests`.
+- `db/migrations/0005_region.sql` (portable) and `docs/migrations/0005_region_hosted.sql` (hosted, historical production upgrade, idempotent): add the columns and checks, and fill county and coordinates for the 48 Hungarian cities. Fresh and reset databases get the same state from the canonical schemas.
+- Older Hungarian requests and profiles without `region` stay valid. The app derives the county from the city for display, filtering and nearest-first sorting.
+- `Use my location` runs only when the visitor taps it. Coordinates stay in the browser (`localStorage`, never sent to the database) and are matched to the nearest of the 48 listed Hungarian cities. Beyond 60 km from the nearest listed city the visitor is treated as outside the launch market and asked to choose the city manually, so the app never guesses a wrong Hungarian county.
+
+## Account linking and sign-in methods
+- No new PawBid tables or columns are needed for Google and Apple account linking. Linked identities are stored by Supabase Auth in `auth.identities` (`provider`, `provider_id`, `identity_data`), and every PawBid row stays keyed by the same `auth.users.id`, so linking keeps the existing profile, pets, requests, offers, bookings and reviews.
+- The dashboard Sign-in methods card reads the identities of the signed-in session. It never copies provider data into PawBid tables.
+- `docs/migrations/0006_identity_link_guard_hosted.sql` (hosted, optional but recommended, idempotent) adds a BEFORE INSERT trigger on `auth.identities` owned by `postgres`, security definer with an empty `search_path`. It refuses an external identity whose `identity_data.email_verified` is not true, and an automatic link onto an `auth.users` row with `email_confirmed_at is null` and a password set. Fresh `docs/schema.sql` does not include it because `auth.identities` belongs to Supabase Auth.
+- The portable database has no OAuth providers. `users.email_verified_at` stays empty, so portable users are unverified and auto-linking never applies; the portable rule is `canAutoLinkAccount` in `server/src/logic.mjs`, true only when same email, existing verified and provider verified.

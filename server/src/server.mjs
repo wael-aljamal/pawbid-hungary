@@ -63,7 +63,7 @@ async function currentUser(req) {
   const payload = verifyToken(token, jwtSecret);
   if (!payload?.sub) return null;
   const session = await pool.query(
-    `select u.id,u.email from sessions s join users u on u.id=s.user_id
+    `select u.id,u.email,u.email_verified_at is not null as "emailVerified" from sessions s join users u on u.id=s.user_id
      where s.token_hash=$1 and s.user_id=$2 and s.revoked_at is null and s.expires_at > now()`,
     [tokenHash(token), payload.sub]
   );
@@ -87,7 +87,7 @@ function isoDate(value) {
 function publicProfileFromRow(row) {
   return {
     id: row.id, type: row.profile_type, name: row.display_name, country: row.country_code,
-    city: row.city_name, languages: (row.languages || []).join(", "), experience: row.experience_years,
+    city: row.city_name, region: row.region || "", languages: (row.languages || []).join(", "), experience: row.experience_years,
     services: (row.services || []).join(", "), about: String(row.about || "").slice(0, 600),
     minimumComplete: row.minimum_complete, verificationStatus: row.verification_status || "unverified"
   };
@@ -96,7 +96,7 @@ function profileFromRow(row) {
   if (!row) return null;
   return {
     id: row.id, type: row.profile_type, name: row.display_name, country: row.country_code,
-    city: row.city_name, languages: (row.languages || []).join(", "), experience: row.experience_years,
+    city: row.city_name, region: row.region || "", languages: (row.languages || []).join(", "), experience: row.experience_years,
     services: (row.services || []).join(", "), about: row.about || "", petName: row.pet_name || "",
     petType: row.pet_type || "", petAge: row.pet_age_years, petWeight: row.pet_weight_kg,
     petTemperament: row.pet_temperament || "", minimumComplete: row.minimum_complete,
@@ -107,7 +107,7 @@ function requestFromRow(row) {
   return {
     id: row.id, owner: row.owner_name, petName: row.pet_name, petType: row.pet_type,
     service: row.service, title: row.title, details: row.details, country: row.country_code,
-    city: row.city_name, district: row.district || "", locationType: row.location_type,
+    city: row.city_name, region: row.region || "", district: row.district || "", locationType: row.location_type,
     date: isoDate(row.preferred_date),
     budgetMin: Number(row.budget_min_ft), budgetMax: Number(row.budget_max_ft),
     status: row.status, acceptedOfferId: row.accepted_offer_id, ownerUserId: row.owner_user_id,
@@ -192,7 +192,7 @@ const server = http.createServer(async (req, res) => {
     if (path === "/api/auth/me" && req.method === "GET") {
       const user = await currentUser(req);
       if (!user) return send(res,401,{error:"Not signed in"},origin);
-      return send(res,200,{user:{id:user.id,email:user.email}},origin);
+      return send(res,200,{user:{id:user.id,email:user.email,emailVerified:Boolean(user.emailVerified)}},origin);
     }
     if (path === "/api/profiles" && req.method === "GET") {
       const rows = await pool.query("select * from profiles where minimum_complete = true order by updated_at desc limit 200");
@@ -223,11 +223,11 @@ const server = http.createServer(async (req, res) => {
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[body.country]);
       // minimum_complete and verification_status are never taken from input; migration 0003 recomputes the flag too.
       const saved = await pool.query(
-        `insert into profiles(user_id,profile_type,display_name,country_code,city_name,languages,experience_years,services,about,pet_name,pet_type,pet_age_years,pet_weight_kg,pet_temperament,updated_at)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,now())
-         on conflict (user_id,profile_type) do update set display_name=excluded.display_name,country_code=excluded.country_code,city_name=excluded.city_name,languages=excluded.languages,experience_years=excluded.experience_years,services=excluded.services,about=excluded.about,pet_name=excluded.pet_name,pet_type=excluded.pet_type,pet_age_years=excluded.pet_age_years,pet_weight_kg=excluded.pet_weight_kg,pet_temperament=excluded.pet_temperament,updated_at=now()
+        `insert into profiles(user_id,profile_type,display_name,country_code,city_name,region,languages,experience_years,services,about,pet_name,pet_type,pet_age_years,pet_weight_kg,pet_temperament,updated_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,now())
+         on conflict (user_id,profile_type) do update set display_name=excluded.display_name,country_code=excluded.country_code,city_name=excluded.city_name,region=excluded.region,languages=excluded.languages,experience_years=excluded.experience_years,services=excluded.services,about=excluded.about,pet_name=excluded.pet_name,pet_type=excluded.pet_type,pet_age_years=excluded.pet_age_years,pet_weight_kg=excluded.pet_weight_kg,pet_temperament=excluded.pet_temperament,updated_at=now()
          returning *`,
-        [user.id,body.type,cleanText(body.name),cleanText(body.country),cleanText(body.city),listValue(body.languages),
+        [user.id,body.type,cleanText(body.name),cleanText(body.country),cleanText(body.city),cleanText(body.region).slice(0,120)||null,listValue(body.languages),
          body.experience === "" || body.experience == null ? null : Number(body.experience),listValue(body.services),
          cleanText(body.about),cleanText(body.petName) || null,body.petType || null,
          body.petAge === "" || body.petAge == null ? null : Number(body.petAge),
@@ -287,11 +287,11 @@ const server = http.createServer(async (req, res) => {
       }
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[request.country]);
       const saved = await pool.query(
-        `insert into requests(owner_profile_id,owner_user_id,owner_name,pet_name,pet_type,service,title,details,country_code,city_name,district,location_type,preferred_date,budget_min_ft,budget_max_ft)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) returning *`,
+        `insert into requests(owner_profile_id,owner_user_id,owner_name,pet_name,pet_type,service,title,details,country_code,city_name,region,district,location_type,preferred_date,budget_min_ft,budget_max_ft)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) returning *`,
         [profileRows.rows[0].id,user.id,profile.name,cleanText(request.petName),request.petType,request.service,
          cleanText(request.title),cleanText(request.details),request.country,cleanText(request.city),
-         cleanText(request.district)||null,request.locationType,request.date||null,Number(request.budgetMin),Number(request.budgetMax)]
+         cleanText(request.region).slice(0,120)||null,cleanText(request.district)||null,request.locationType,request.date||null,Number(request.budgetMin),Number(request.budgetMax)]
       );
       return send(res,201,{request:requestFromRow(saved.rows[0])},origin);
     }

@@ -20,13 +20,14 @@ Authorization: Bearer <token>
 - `GET /api/auth/me`
 
 Passwords need at least 10 characters and are hashed with Node crypto scrypt. Login returns a signed HS256 JWT. The API also stores a hashed session record so logout revokes the token.
+`GET /api/auth/me` returns the user as `{id, email, emailVerified}`. The portable API has no Google or Apple provider, and `emailVerified` is false because no portable email confirmation flow sets `users.email_verified_at` yet. Account linking rules in short: `canAutoLinkAccount({existingVerified, providerVerified, sameEmail})` is true only when the same email is verified on both sides; the portable API never auto-links, and a different email is always a separate account. Google and Apple sign-in with verified-email linking is hosted Supabase Auth only; see `docs/SUPABASE_SETUP.md` section 3d.
 
 ## Profiles and pets
 
 - `GET /api/profiles`
 - `GET /api/profiles/me`
 - `GET /api/profiles/me?type=owner`
-- `PUT /api/profiles/me`
+- `PUT /api/profiles/me` (accepts optional `region`, the county or region; up to 120 characters)
 - `GET /api/pets`
 - `POST /api/pets`
 - `DELETE /api/pets/:id`
@@ -37,7 +38,7 @@ One user can hold one profile per profile type.
 ## Requests and offers
 
 - `GET /api/requests`
-- `POST /api/requests`
+- `POST /api/requests` (accepts optional `region`, the county or region; up to 120 characters)
 - `GET /api/requests/:id`
 - `POST /api/requests/:id/accept` with `offerId`
 - `GET /api/offers`

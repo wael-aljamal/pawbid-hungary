@@ -23,6 +23,16 @@
       <a href="#reviews" data-i18n="navReviews">Reviews</a>
       <a href="#dashboard" data-i18n="navDashboard">My dashboard</a>
     </nav>
+    <details class="mobile-nav">
+      <summary data-i18n="menu">Menu</summary>
+      <nav aria-label="Main navigation" data-i18n-aria="mainNav">
+        <a href="#marketplace" data-i18n="navMarketplace">Marketplace</a>
+        <a href="#profiles" data-i18n="navProfiles">Profiles</a>
+        <a href="#how" data-i18n="navHow">How it works</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a href="#dashboard" data-i18n="navDashboard">My dashboard</a>
+      </nav>
+    </details>
     <div class="header-actions">
       <label class="language-picker">
         <span class="sr-only" data-i18n="language">Language</span>
@@ -46,11 +56,13 @@
         <h1 data-i18n="heroTitle">Post what your pet needs. Compare real offers. Know the full price first.</h1>
         <p class="hero-lead" data-i18n="heroLead">Owners create a pet profile and request. Vets, trainers, groomers, breeders and sitters in their city compete with transparent prices, extras and experience.</p>
         <form class="hero-search" id="heroSearch">
+          <label id="heroCountyField"><span data-i18n="county">County or region</span><select id="heroCounty"></select></label>
           <label><span data-i18n="city">City</span><select id="heroCity"></select></label>
           <label><span data-i18n="service">Service</span><select id="heroService"></select></label>
           <label><span data-i18n="pet">Pet</span><select id="heroPet"></select></label>
           <button class="button button-primary" type="submit" data-i18n="searchOffers">Find requests</button>
         </form>
+        <p class="location-row"><button class="button button-ghost-light button-small" type="button" id="useMyLocation" data-i18n="useMyLocation">Use my location</button></p>
         <div class="hero-actions">
           <button class="button button-light" data-open-request data-i18n="postRequest">Post a request</button>
           <button class="button button-ghost-light" data-open-profile data-i18n="createProfile">Create my profile</button>
@@ -118,11 +130,14 @@
       <form class="filters" id="filters">
         <label class="search-field"><span data-i18n="search">Search</span><input id="filterSearch" type="search" autocomplete="off"></label>
         <label><span data-i18n="country">Country</span><select id="filterCountry"></select></label>
+        <label id="filterCountyField"><span data-i18n="county">County or region</span><select id="filterCounty"></select></label>
+        <label id="filterCountyTextField" hidden><span data-i18n="county">County or region</span><input id="filterCountyText" type="text" maxlength="120" autocomplete="off"></label>
         <label><span data-i18n="city">City</span><select id="filterCity"></select></label>
         <label><span data-i18n="service">Service</span><select id="filterService"></select></label>
         <label><span data-i18n="pet">Pet</span><select id="filterPet"></select></label>
         <label><span data-i18n="sort">Sort</span><select id="filterSort">
           <option value="newest" data-i18n="sortNewest">Newest first</option>
+          <option value="nearest" data-i18n="nearestFirst">Nearest first</option>
           <option value="budgetHigh" data-i18n="sortBudgetHigh">Highest budget</option>
           <option value="budgetLow" data-i18n="sortBudgetLow">Lowest budget</option>
           <option value="offers" data-i18n="sortOffers">Most offers</option>
@@ -180,6 +195,7 @@
         <article class="dashboard-card"><h3 data-i18n="myOffers">My offers</h3><div id="dashboardOffers"></div></article>
         <article class="dashboard-card"><h3 data-i18n="myReviews">My reviews</h3><div id="dashboardReviews"></div></article>
         <article class="dashboard-card"><h3 data-i18n="myPets">My pets</h3><div id="dashboardPets"></div></article>
+        <article class="dashboard-card dashboard-card-wide"><h3 data-i18n="signInMethods">Sign-in methods</h3><div id="dashboardSignIn"></div></article>
       </div>
     </section>
 
@@ -255,6 +271,8 @@
         <label><span data-i18n="displayName">Display name</span><input name="name" required maxlength="80" autocomplete="name"></label>
         <label><span data-i18n="country">Country</span><select name="country" id="profileCountry" required></select></label>
         <label><span data-i18n="city">City</span><input name="city" id="profileCity" list="cityOptions" required maxlength="80" autocomplete="address-level2"></label>
+        <label id="profileCountyField"><span data-i18n="county">County or region</span><select name="region" id="profileCounty"></select></label>
+        <label id="profileCountyTextField" hidden><span data-i18n="county">County or region</span><input name="regionText" id="profileCountyText" maxlength="120" autocomplete="address-level1"></label>
         <label><span data-i18n="languagesSpoken">Languages spoken</span><input name="languages" maxlength="120" placeholder="English, Magyar, العربية"></label>
         <label class="provider-field"><span data-i18n="experienceYears">Experience, years</span><input name="experience" type="number" min="0" max="70" step="1"></label>
         <label class="full"><span data-i18n="servicesOffered">Services needed or offered</span><input name="services" maxlength="180"></label>
@@ -266,6 +284,7 @@
         <label class="full pet-field"><span data-i18n="petTemperament">Pet temperament</span><input name="petTemperament" maxlength="160"></label>
       </div>
       <p class="form-note" data-i18n="profileFormNote">Complete the minimum profile before posting a request or sending an offer. Signed-in profiles sync to your account.</p>
+      <p class="form-error" data-dialog-error role="alert" hidden></p>
       <div class="dialog-actions"><button class="button button-secondary" value="cancel" formnovalidate data-i18n="cancel">Cancel</button><button class="button button-primary" value="default" data-i18n="saveProfile">Save profile</button></div>
     </form>
   </dialog>
@@ -280,6 +299,8 @@
         <label><span data-i18n="service">Service</span><select name="service" id="requestService" required></select></label>
         <label><span data-i18n="country">Country</span><select name="country" id="requestCountry" required></select></label>
         <label><span data-i18n="city">City</span><input name="city" id="requestCity" list="cityOptions" required maxlength="80"></label>
+        <label id="requestCountyField"><span data-i18n="county">County or region</span><select name="region" id="requestCounty"></select></label>
+        <label id="requestCountyTextField" hidden><span data-i18n="county">County or region</span><input name="regionText" id="requestCountyText" maxlength="120"></label>
         <label><span data-i18n="district">District or area</span><input name="district" maxlength="80"></label>
         <label><span data-i18n="preferredDate">Preferred date</span><input name="date" type="date"></label>
         <label><span data-i18n="locationType">Location</span><select name="locationType" id="requestLocation"></select></label>
@@ -288,6 +309,7 @@
         <label class="full"><span data-i18n="details">Details professionals should know</span><textarea name="details" rows="5" maxlength="1000" required></textarea></label>
       </div>
       <p class="form-note" data-i18n="requestFormNote">Do not post an emergency here. Contact an emergency veterinarian immediately for urgent symptoms.</p>
+      <p class="form-error" data-dialog-error role="alert" hidden></p>
       <div class="dialog-actions"><button class="button button-secondary" value="cancel" formnovalidate data-i18n="cancel">Cancel</button><button class="button button-primary" value="default" data-i18n="publishRequest">Publish request</button></div>
     </form>
   </dialog>
@@ -295,6 +317,12 @@
   <dialog id="authDialog" class="dialog">
     <form class="dialog-shell" id="authForm">
       <div class="dialog-head"><div><p class="eyebrow dark" data-i18n="authEyebrow">Real account</p><h2><span id="authTitleText">Sign in to PawBid</span></h2></div><button class="icon-button" type="button" id="closeAuth" aria-label="Close" data-i18n-aria="close">×</button></div>
+      <div class="oauth-buttons" id="oauthButtons" hidden>
+        <button type="button" class="oauth-button oauth-google" data-oauth="google"><span class="oauth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-.9 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-5 6.7-5z"/></svg></span><span data-i18n="continueGoogle" data-oauth-label>Continue with Google</span></button>
+        <button type="button" class="oauth-button oauth-apple" data-oauth="apple"><span class="oauth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-4zM14 5.4c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg></span><span data-i18n="continueApple" data-oauth-label>Continue with Apple</span></button>
+        <p class="auth-divider"><span data-i18n="oauthOr">or use email</span></p>
+        <p class="oauth-status" id="oauthStatus" hidden></p>
+      </div>
       <div class="auth-tabs" role="tablist" aria-label="Account">
         <button type="button" class="auth-tab active" data-auth-mode="signin" data-i18n="signIn">Sign in</button>
         <button type="button" class="auth-tab" data-auth-mode="signup" data-i18n="createAccount">Create account</button>
@@ -308,6 +336,7 @@
       <label class="terms-field" id="signupTermsField" hidden><input type="checkbox" name="terms" id="authTerms"> <span data-i18n="termsAgree">I agree to use PawBid honestly, with real details and fair prices.</span></label>
       <div class="auth-links"><button type="button" class="auth-link" id="forgotPassword" data-i18n="forgotPassword">Forgot password?</button><button type="button" class="auth-link" id="resendConfirmation" data-i18n="resendConfirmation">Resend confirmation email</button></div>
       <p class="form-note" id="authNote" data-i18n="authNote">Your account keeps profiles, requests, offers and reviews synced. PawBid never stores your password in the browser.</p>
+      <p class="auth-alert" id="authAlert" role="alert" hidden></p>
       <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancelAuth" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit" id="authSubmit" data-i18n="signIn">Sign in</button></div>
     </form>
   </dialog>

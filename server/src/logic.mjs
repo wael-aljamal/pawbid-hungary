@@ -130,6 +130,12 @@ export function verifyToken(token, secret) {
   }
 }
 
+// Account linking rule shared with the hosted app: an external provider identity is linked to an
+// existing account automatically only when both sides confirm the same email address. A different
+// email stays a separate account, and an unverified side is never auto-linked.
+export function canAutoLinkAccount({ existingVerified = false, providerVerified = false, sameEmail = false } = {}) {
+  return Boolean(existingVerified) && Boolean(providerVerified) && Boolean(sameEmail);
+}
 export function tokenHash(token) {
   return crypto.createHash("sha256").update(String(token)).digest("hex");
 }

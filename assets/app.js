@@ -20,6 +20,85 @@ const countries = [
 
 const hungarianCities = ["Budapest","Debrecen","Szeged","Miskolc","Pécs","Győr","Nyíregyháza","Kecskemét","Székesfehérvár","Szombathely","Érd","Szolnok","Tatabánya","Kaposvár","Veszprém","Békéscsaba","Zalaegerszeg","Sopron","Eger","Nagykanizsa","Dunakeszi","Hódmezővásárhely","Dunaújváros","Szigetszentmiklós","Cegléd","Baja","Salgótarján","Mosonmagyaróvár","Gödöllő","Vác","Pápa","Gyöngyös","Ajka","Ózd","Szekszárd","Esztergom","Hajdúböszörmény","Kiskunfélegyháza","Kazincbarcika","Orosháza","Szentendre","Szentes","Makó","Keszthely","Paks","Fót","Balatonfüred","Siófok"];
 
+// All 19 Hungarian counties and the capital, which is also a county. Names are proper nouns
+// and stay the same in every language. Other countries use a free text region until we have
+// a verified list for them, so no place data is invented.
+const hungarianCounties = ["Bács-Kiskun","Baranya","Békés","Borsod-Abaúj-Zemplén","Budapest","Csongrád-Csanád","Fejér","Győr-Moson-Sopron","Hajdú-Bihar","Heves","Jász-Nagykun-Szolnok","Komárom-Esztergom","Nógrád","Pest","Somogy","Szabolcs-Szatmár-Bereg","Tolna","Vas","Veszprém","Zala"];
+const cityCounty = {
+  "Budapest":"Budapest","Debrecen":"Hajdú-Bihar","Szeged":"Csongrád-Csanád","Miskolc":"Borsod-Abaúj-Zemplén","Pécs":"Baranya","Győr":"Győr-Moson-Sopron",
+  "Nyíregyháza":"Szabolcs-Szatmár-Bereg","Kecskemét":"Bács-Kiskun","Székesfehérvár":"Fejér","Szombathely":"Vas","Érd":"Pest","Szolnok":"Jász-Nagykun-Szolnok",
+  "Tatabánya":"Komárom-Esztergom","Kaposvár":"Somogy","Veszprém":"Veszprém","Békéscsaba":"Békés","Zalaegerszeg":"Zala","Sopron":"Győr-Moson-Sopron",
+  "Eger":"Heves","Nagykanizsa":"Zala","Dunakeszi":"Pest","Hódmezővásárhely":"Csongrád-Csanád","Dunaújváros":"Fejér","Szigetszentmiklós":"Pest",
+  "Cegléd":"Pest","Baja":"Bács-Kiskun","Salgótarján":"Nógrád","Mosonmagyaróvár":"Győr-Moson-Sopron","Gödöllő":"Pest","Vác":"Pest","Pápa":"Veszprém",
+  "Gyöngyös":"Heves","Ajka":"Veszprém","Ózd":"Borsod-Abaúj-Zemplén","Szekszárd":"Tolna","Esztergom":"Komárom-Esztergom","Hajdúböszörmény":"Hajdú-Bihar",
+  "Kiskunfélegyháza":"Bács-Kiskun","Kazincbarcika":"Borsod-Abaúj-Zemplén","Orosháza":"Békés","Szentendre":"Pest","Szentes":"Csongrád-Csanád","Makó":"Csongrád-Csanád",
+  "Keszthely":"Zala","Paks":"Tolna","Fót":"Pest","Balatonfüred":"Veszprém","Siófok":"Somogy"
+};
+// Approximate coordinates of the listed Hungarian cities, used only when the visitor taps
+// "Use my location" to pick the nearest county and city. Nothing is sent anywhere.
+const hungarianCoords = {
+  "Budapest":[47.4979,19.0402],"Debrecen":[47.5316,21.6273],"Szeged":[46.2530,20.1414],"Miskolc":[48.1035,20.7784],"Pécs":[46.0727,18.2323],
+  "Győr":[47.6875,17.6504],"Nyíregyháza":[47.9554,21.7167],"Kecskemét":[46.8964,19.6897],"Székesfehérvár":[47.1860,18.4221],"Szombathely":[47.2307,16.6218],
+  "Érd":[47.3919,18.9136],"Szolnok":[47.1621,20.1825],"Tatabánya":[47.5846,18.3937],"Kaposvár":[46.3594,17.7968],"Veszprém":[47.0929,17.9086],
+  "Békéscsaba":[46.6736,21.0877],"Zalaegerszeg":[46.8417,16.8416],"Sopron":[47.6817,16.5845],"Eger":[47.9025,20.3772],"Nagykanizsa":[46.4590,16.9910],
+  "Dunakeszi":[47.6326,19.1386],"Hódmezővásárhely":[46.4181,20.3292],"Dunaújváros":[46.9619,18.9355],"Szigetszentmiklós":[47.3466,19.0479],"Cegléd":[47.1726,19.7983],
+  "Baja":[46.1746,18.9564],"Salgótarján":[48.1035,19.8079],"Mosonmagyaróvár":[47.8700,17.2680],"Gödöllő":[47.5965,19.3595],"Vác":[47.7759,19.1347],
+  "Pápa":[47.3301,17.4674],"Gyöngyös":[47.7826,19.9237],"Ajka":[47.1019,17.5565],"Ózd":[48.2167,20.2917],"Szekszárd":[46.3500,18.7038],
+  "Esztergom":[47.7859,18.7406],"Hajdúböszörmény":[47.6725,21.5090],"Kiskunfélegyháza":[46.7122,19.8445],"Kazincbarcika":[48.2532,20.6208],"Orosháza":[46.5667,20.6667],
+  "Szentendre":[47.6694,19.0756],"Szentes":[46.6589,20.2622],"Makó":[46.2167,20.4833],"Keszthely":[46.7681,17.2432],"Paks":[46.6265,18.8563],
+  "Fót":[47.6179,19.1897],"Balatonfüred":[46.9585,17.8895],"Siófok":[46.9041,18.0580]
+};
+const timezoneCountries = {
+  "Europe/Budapest":"HU","Europe/Vienna":"AT","Europe/Berlin":"DE","Europe/Bratislava":"SK","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Zagreb":"HR",
+  "Europe/Kyiv":"UA","Europe/Kiev":"UA","Asia/Damascus":"SY","Asia/Dubai":"AE","Europe/London":"GB","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US"
+};
+const languageCountries = {hu:"HU",sk:"SK",ro:"RO",hr:"HR",sr:"RS",uk:"UA",de:"DE"};
+const DEFAULT_COUNTRY = "HU";
+const COUNTRY_KEY = "pawbid-country";
+// Country suggestion without any permission popup: browser timezone first, then interface language,
+// then the launch market. The visitor can always change it and the manual choice is remembered.
+function detectCountry(info) {
+  const timezone = cleanText(info?.timezone);
+  const language = cleanText(info?.language).toLowerCase().split("-")[0];
+  if (timezone && timezoneCountries[timezone]) return timezoneCountries[timezone];
+  if (language && languageCountries[language]) return languageCountries[language];
+  return DEFAULT_COUNTRY;
+}
+function browserCountry() {
+  let timezone = "";
+  let language = "";
+  try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+  try { language = typeof navigator !== "undefined" ? (navigator.language || "") : ""; } catch {}
+  return detectCountry({timezone, language});
+}
+function preferredCountry() {
+  const saved = cleanText(localStorage.getItem(COUNTRY_KEY)).toUpperCase();
+  return countries.some(([code]) => code === saved) ? saved : browserCountry();
+}
+function rememberCountry(code) {
+  const value = cleanText(code).toUpperCase();
+  if (countries.some(([id]) => id === value)) localStorage.setItem(COUNTRY_KEY, value);
+}
+function countyForCity(city) { return cityCounty[cleanText(city)] || ""; }
+function distanceKm(a, b) {
+  const toRad = value => value * Math.PI / 180;
+  const dLat = toRad(b[0] - a[0]);
+  const dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return Math.round(6371 * 2 * Math.asin(Math.sqrt(h)));
+}
+function nearestHungarianPlace(latitude, longitude) {
+  let best = null;
+  Object.entries(hungarianCoords).forEach(([city, coords]) => {
+    const km = distanceKm([latitude, longitude], coords);
+    if (!best || km < best.km) best = {city, region:countyForCity(city), km};
+  });
+  return best;
+}
+// The city list is only 48 Hungarian cities. Beyond roughly 60 km from the nearest listed city the
+// visitor is outside the launch market (for example Vienna or Bratislava), so do not guess a county.
+const LOCATION_RADIUS_KM = 60;
+
 const profileTypes = [
   ["owner","O",{en:"Pet owner",hu:"Állattartó",ar:"صاحب حيوان أليف"},{en:"Post requests and compare offers for your pet.",hu:"Adj fel kérést, és hasonlítsd össze az ajánlatokat.",ar:"انشر طلبا وقارن العروض لحيوانك الأليف."}],
   ["vet","V",{en:"Veterinarian",hu:"Állatorvos",ar:"طبيب بيطري"},{en:"Offer examinations, vaccination, treatment and home visits.",hu:"Kínálj vizsgálatot, oltást, kezelést és házhoz menést.",ar:"قدّم الفحص واللقاح والعلاج والزيارات المنزلية."}],
@@ -217,7 +296,8 @@ const extraTranslations = {
     reviewNote:"Be specific and fair. Mention price clarity, timing, communication and how your pet was treated.",noReviewsTitle:"No reviews yet.",noReviewsText:"The first honest review helps the whole city choose better.",
     reviewPublished:"Review published.",reviewInvalid:"Add your name, provider, a 1 to 5 rating, a title and at least 20 characters of review text.",averageRating:"average rating",reviewsCount:"reviews",myReviews:"My reviews",noMyReviews:"No reviews written yet.",
     heroChipCity:"Budapest to Debrecen, city by city",heroChipReview:"Reviews only after completed care",realRequest:"Real request",localRequest:"Local demo request",synced:"Synced",profileSynced:"Profile saved and synced.",requestSynced:"Request published and synced.",offerSynced:"Offer sent and synced."
-    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider",signupTitle:"Create your PawBid account",accountRole:"I am joining as",termsAgree:"I agree to use PawBid honestly, with real details and fair prices.",termsRequired:"Please agree to use PawBid honestly first.",demoExamplesTitle:"Demo examples",demoExamplesLead:"These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.",reviewGate:"Reviews open only after a completed booking, from that booking. Sign in to see your bookings.",productSpec:"Product spec",architecture:"Architecture",mainNav:"Main navigation",footerNav:"Footer",changeLanguage:"Change language"
+    ,syncFailed:"Could not save to PawBid. Check your connection and try again. Nothing was stored.",authResetSent:"Password reset email sent. Check your inbox.",forgotPassword:"Forgot password?",sendReset:"Send reset link",resendConfirmation:"Resend confirmation email",confirmationResent:"Confirmation email sent again.",passwordTooShort:"Password must be at least 10 characters.",passwordHint:"At least 10 characters.",bookings:"Bookings",noBookings:"No bookings yet.",bookingPending:"Waiting for confirmation",bookingConfirmed:"Confirmed",bookingCompleted:"Completed",bookingCancelled:"Cancelled",confirmBooking:"Confirm booking",completeBooking:"Mark completed",cancelBooking:"Cancel booking",cancelRequest:"Cancel request",withdrawOffer:"Withdraw offer",declineOffer:"Decline offer",offerDeclined:"Offer declined.",myPets:"My pets",noPets:"No pets saved yet.",addPet:"Add pet",petSaved:"Pet saved.",careInstructions:"Care instructions",careInstructionsPlaceholder:"Feeding, medicine, behaviour and access notes for this booking.",saveCare:"Save care instructions",careSaved:"Care instructions saved.",savePassword:"Save new password",resetTitle:"Set a new password",reviewNeedsBooking:"Reviews are only possible after a completed booking.",selectBooking:"Completed booking",loading:"Loading...",reportContent:"Report",reportReason:"What is wrong?",reportSent:"Report sent to moderation.",offerWithdrawn:"Offer withdrawn.",requestCancelled:"Request cancelled.",bookingUpdated:"Booking updated.",notSignedIn:"Sign in to continue.",localOnly:"Saved on this device only. Sign in to sync with PawBid.",signedOutLocal:"Signed out. Local data stays on this device.",paymentNote:"PawBid does not take payment yet. Owner and provider agree payment directly and confirm the total before care starts.",cancellationTerms:"Cancellation and rescheduling terms",cancellationTermsPlaceholder:"For example: free cancellation up to 24 hours before. One free reschedule.",cancellationMissing:"Add your cancellation and rescheduling terms, at least 10 characters.",cancellationNotStated:"Not stated by the provider",signupTitle:"Create your PawBid account",accountRole:"I am joining as",termsAgree:"I agree to use PawBid honestly, with real details and fair prices.",termsRequired:"Please agree to use PawBid honestly first.",demoExamplesTitle:"Demo examples",demoExamplesLead:"These labelled examples show how requests and competing offers look. They are not real listings and never mix with the marketplace above.",reviewGate:"Reviews open only after a completed booking, from that booking. Sign in to see your bookings.",productSpec:"Product spec",architecture:"Architecture",mainNav:"Main navigation",footerNav:"Footer",changeLanguage:"Change language",
+    county:"County or region",countyPlaceholder:"County, state or region",allCounties:"All counties",useMyLocation:"Use my location",locating:"Finding your city...",locationFound:"Location set to {place}. You can change it any time.",locationDenied:"Location was not shared. Choose your country, county and city manually.",locationUnavailable:"Location is not available in this browser. Choose your country, county and city manually.",locationFar:"You seem to be about {km} km from {place}. Choose your city manually.",nearestFirst:"Nearest first",oauthOr:"or use email",continueGoogle:"Continue with Google",continueApple:"Continue with Apple",oauthGoogleOff:"Google sign-in is not enabled yet. Use email and password for now.",oauthAppleOff:"Apple sign-in is not enabled yet. Use email and password for now.",oauthFailed:"Could not start {provider} sign-in. Use email and password for now.",oauthOpening:"Opening {provider}...",oauthCancelled:"Sign-in was cancelled. Try again or use email and password.",oauthProfilePrompt:"Signed in. Check your county and city to finish your profile.",signInMethods:"Sign-in methods",methodEmail:"Email and password",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"Linked",verifiedBadge:"Verified",unverifiedBadge:"Not verified",linkGoogle:"Link Google",linkApple:"Link Apple",linkNote:"Linking a Google or Apple account with a different email signs it in to this same account and keeps your profiles, pets, requests and offers.",linkNeedsVerifiedEmail:"Verify your email first, then link Google or Apple here. Check your inbox for the confirmation link, or resend it below.",linkNotEnabled:"Linking Google or Apple is not enabled yet in PawBid settings.",linkAlreadyLinked:"This Google or Apple account is already linked to a PawBid account.",linkFailed:"Could not link {provider}. Try again or use email and password.",linkSuccess:"{provider} is now linked. You can sign in with it to this same account.",oauthExistingUnverified:"An account with this email already exists, but its email is not verified yet. Sign in with your email and password, or verify your email, then link Google or Apple from Account settings.",oauthProviderUnverified:"{provider} did not confirm this email address, so it was not linked. Sign in with your email and password first, then link {provider} from Account settings.",oauthEmailExists:"An account with this email already exists. Sign in with your email and password first, then link Google or Apple from Account settings.",oauthLinkBlocked:"We could not link Google or Apple automatically. If an account with this email already exists but its email is not verified yet, sign in with your email and password, or verify your email first, then link Google or Apple from Account settings.",menu:"Menu"
   },
   hu:{
     navReviews:"Értékelések",signIn:"Bejelentkezés",signOut:"Kijelentkezés",createAccount:"Fiók létrehozása",email:"Email",password:"Jelszó",authEyebrow:"Valódi fiók",authTitle:"Bejelentkezés a PawBidbe",
@@ -233,7 +313,8 @@ const extraTranslations = {
     writeReview:"Értékelés írása",yourName:"Neved",providerName:"Szolgáltató vagy vállalkozás",reviewContext:"Kérés vagy szolgáltatás",rating:"Értékelés",reviewTitle:"Értékelés címe",reviewBody:"Értékelésed",publishReview:"Értékelés közzététele",
     reviewNote:"Légy konkrét és igazságos. Írj az ár átláthatóságáról, időzítésről, kommunikációról és arról, hogyan bántak a kedvenceddel.",noReviewsTitle:"Még nincs értékelés.",noReviewsText:"Az első őszinte értékelés segít az egész városnak jobban választani.",
     reviewPublished:"Értékelés közzétéve.",reviewInvalid:"Add meg a neved, a szolgáltatót, 1 és 5 közötti értékelést, címet és legalább 20 karakteres szöveget.",averageRating:"átlagos értékelés",reviewsCount:"értékelés",myReviews:"Értékeléseim",noMyReviews:"Még nem írtál értékelést.",
-    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg",signupTitle:"PawBid fiók létrehozása",accountRole:"Így csatlakozom",termsAgree:"Vállalom, hogy a PawBidet őszintén, valódi adatokkal és tisztességes árakkal használom.",termsRequired:"Először vállald az őszinte használatot.",demoExamplesTitle:"Demópéldák",demoExamplesLead:"Ezek a jelölt példák mutatják, hogyan néznek ki a kérések és a versengő ajánlatok. Nem valódi hirdetések, és sosem keverednek a fenti piactérrel.",reviewGate:"Értékelés csak befejezett foglalás után, abból a foglalásból nyílik. Jelentkezz be a foglalásaidhoz.",productSpec:"Termékleírás",architecture:"Architektúra",mainNav:"Fő navigáció",footerNav:"Lábléc",changeLanguage:"Nyelv váltása"
+    heroChipCity:"Budapesttől Debrecenig, városonként",heroChipReview:"Értékelés csak teljesített gondozás után",realRequest:"Valódi kérés",localRequest:"Helyi demókérés",synced:"Szinkronizálva",profileSynced:"Profil mentve és szinkronizálva.",requestSynced:"Kérés közzétéve és szinkronizálva.",offerSynced:"Ajánlat elküldve és szinkronizálva.",syncFailed:"Nem sikerült menteni a PawBidbe. Ellenőrizd a kapcsolatot, és próbáld újra. Semmi sem lett elmentve.",authResetSent:"Jelszó-visszaállítási e-mail elküldve. Nézd meg a postaládádat.",forgotPassword:"Elfelejtett jelszó?",sendReset:"Visszaállítási link küldése",resendConfirmation:"Megerősítő e-mail újraküldése",confirmationResent:"A megerősítő e-mailt újra elküldtük.",passwordTooShort:"A jelszónak legalább 10 karakter hosszúnak kell lennie.",passwordHint:"Legalább 10 karakter.",bookings:"Foglalások",noBookings:"Még nincs foglalás.",bookingPending:"Megerősítésre vár",bookingConfirmed:"Megerősítve",bookingCompleted:"Befejezve",bookingCancelled:"Törölve",confirmBooking:"Foglalás megerősítése",completeBooking:"Megjelölés befejezettként",cancelBooking:"Foglalás törlése",cancelRequest:"Kérés törlése",withdrawOffer:"Ajánlat visszavonása",declineOffer:"Ajánlat elutasítása",offerDeclined:"Ajánlat elutasítva.",myPets:"Kedvenceim",noPets:"Még nincs mentett kedvenc.",addPet:"Kedvenc hozzáadása",petSaved:"Kedvenc mentve.",careInstructions:"Gondozási utasítások",careInstructionsPlaceholder:"Etetés, gyógyszer, viselkedés és bejutás ehhez a foglaláshoz.",saveCare:"Gondozási utasítások mentése",careSaved:"Gondozási utasítások elmentve.",savePassword:"Új jelszó mentése",resetTitle:"Új jelszó beállítása",reviewNeedsBooking:"Értékelés csak befejezett foglalás után lehetséges.",selectBooking:"Befejezett foglalás",loading:"Betöltés...",reportContent:"Jelentés",reportReason:"Mi a probléma?",reportSent:"A jelentést elküldtük a moderálásnak.",offerWithdrawn:"Ajánlat visszavonva.",requestCancelled:"Kérés törölve.",bookingUpdated:"Foglalás frissítve.",notSignedIn:"Jelentkezz be a folytatáshoz.",localOnly:"Csak ezen az eszközön mentve. Jelentkezz be a PawBid szinkronhoz.",signedOutLocal:"Kijelentkezve. A helyi adatok ezen az eszközön maradnak.",paymentNote:"A PawBid még nem szed be fizetést. A gazdi és a szolgáltató közvetlenül egyeztetik a fizetést, és a gondozás megkezdése előtt megerősítik a teljes összeget.",cancellationTerms:"Lemondási és időpont-módosítási feltételek",cancellationTermsPlaceholder:"Például: ingyenes lemondás legkésőbb 24 órával előtte. Egy ingyenes átütemezés.",cancellationMissing:"Add meg a lemondási és időpont-módosítási feltételeket, legalább 10 karakter.",cancellationNotStated:"A szolgáltató nem adta meg",signupTitle:"PawBid fiók létrehozása",accountRole:"Így csatlakozom",termsAgree:"Vállalom, hogy a PawBidet őszintén, valódi adatokkal és tisztességes árakkal használom.",termsRequired:"Először vállald az őszinte használatot.",demoExamplesTitle:"Demópéldák",demoExamplesLead:"Ezek a jelölt példák mutatják, hogyan néznek ki a kérések és a versengő ajánlatok. Nem valódi hirdetések, és sosem keverednek a fenti piactérrel.",reviewGate:"Értékelés csak befejezett foglalás után, abból a foglalásból nyílik. Jelentkezz be a foglalásaidhoz.",productSpec:"Termékleírás",architecture:"Architektúra",mainNav:"Fő navigáció",footerNav:"Lábléc",changeLanguage:"Nyelv váltása",
+    county:"Vármegye vagy régió",countyPlaceholder:"Megye, állam vagy régió",allCounties:"Minden vármegye",useMyLocation:"Saját helyzet használata",locating:"Város keresése...",locationFound:"Helyzet beállítva: {place}. Bármikor módosíthatod.",locationDenied:"A helyzetet nem osztottad meg. Válaszd ki kézzel az országot, megyét és várost.",locationUnavailable:"A helyzetmeghatározás nem elérhető ebben a böngészőben. Válaszd ki kézzel az országot, megyét és várost.",locationFar:"Úgy tűnik, körülbelül {km} km-re vagy ettől: {place}. Válaszd ki kézzel a várost.",nearestFirst:"Legközelebbi elöl",oauthOr:"vagy használj emailt",continueGoogle:"Folytatás Google-fiókkal",continueApple:"Folytatás Apple-fiókkal",oauthGoogleOff:"A Google-bejelentkezés még nincs bekapcsolva. Egyelőre használd az emailt és a jelszót.",oauthAppleOff:"Az Apple-bejelentkezés még nincs bekapcsolva. Egyelőre használd az emailt és a jelszót.",oauthFailed:"Nem sikerült elindítani a(z) {provider} bejelentkezést. Egyelőre használd az emailt és a jelszót.",oauthOpening:"{provider} megnyitása...",oauthCancelled:"A bejelentkezést megszakítottad. Próbáld újra, vagy használj emailt és jelszót.",oauthProfilePrompt:"Bejelentkeztél. Ellenőrizd a megyét és a várost a profil befejezéséhez.",signInMethods:"Bejelentkezési módok",methodEmail:"Email és jelszó",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"Összekapcsolva",verifiedBadge:"Megerősítve",unverifiedBadge:"Nincs megerősítve",linkGoogle:"Google összekapcsolása",linkApple:"Apple összekapcsolása",linkNote:"Ha egy másik email-címmel létrehozott Google- vagy Apple-fiókot kapcsolsz ide, azzal is ebbe a fiókba jelentkezel be, és megmaradnak a profiljaid, kedvenceid, kéréseid és ajánlataid.",linkNeedsVerifiedEmail:"Először erősítsd meg az emailed, utána kapcsolhatsz ide Google- vagy Apple-fiókot. Keresd a megerősítő linket a postaládádban, vagy kérj újat alább.",linkNotEnabled:"A Google- vagy Apple-fiók összekapcsolása még nincs bekapcsolva a PawBid beállításaiban.",linkAlreadyLinked:"Ez a Google- vagy Apple-fiók már egy PawBid-fiókhoz van kapcsolva.",linkFailed:"Nem sikerült összekapcsolni: {provider}. Próbáld újra, vagy használj emailt és jelszót.",linkSuccess:"{provider} összekapcsolva. Ezzel is ebbe a fiókba jelentkezhetsz be.",oauthExistingUnverified:"Ezzel az email-címmel már létezik fiók, de az email még nincs megerősítve. Jelentkezz be az emaileddel és jelszavaddal, vagy erősítsd meg az emailed, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",oauthProviderUnverified:"A(z) {provider} nem erősítette meg ezt az email-címet, ezért nem kapcsoltuk össze. Először jelentkezz be az emaileddel és jelszavaddal, majd kapcsold össze a(z) {provider} fiókot a fiókbeállításokban.",oauthEmailExists:"Ezzel az email-címmel már létezik fiók. Először jelentkezz be az emaileddel és jelszavaddal, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",oauthLinkBlocked:"Nem sikerült a Google- vagy Apple-fiók automatikus összekapcsolása. Ha ezzel az email-címmel már létezik fiók, de az email még nincs megerősítve, jelentkezz be az emaileddel és jelszavaddal, vagy előbb erősítsd meg az emailed, majd kapcsold össze a Google- vagy Apple-fiókot a fiókbeállításokban.",menu:"Menü"
   },
   ar:{
     navReviews:"التقييمات",signIn:"تسجيل الدخول",signOut:"تسجيل الخروج",createAccount:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور",authEyebrow:"حساب حقيقي",authTitle:"تسجيل الدخول إلى PawBid",
@@ -249,7 +330,8 @@ const extraTranslations = {
     writeReview:"اكتب تقييما",yourName:"اسمك",providerName:"مقدم الخدمة أو النشاط",reviewContext:"سياق الطلب أو الخدمة",rating:"التقييم",reviewTitle:"عنوان التقييم",reviewBody:"تقييمك",publishReview:"انشر التقييم",
     reviewNote:"كن محددا وعادلا. اذكر وضوح السعر والتوقيت والتواصل وكيف عومل حيوانك.",noReviewsTitle:"لا تقييمات بعد.",noReviewsText:"أول تقييم صادق يساعد المدينة كلها على الاختيار بشكل أفضل.",
     reviewPublished:"تم نشر التقييم.",reviewInvalid:"أضف اسمك ومقدم الخدمة وتقييما من 1 إلى 5 وعنوانا ونصا لا يقل عن 20 حرفا.",averageRating:"متوسط التقييم",reviewsCount:"تقييمات",myReviews:"تقييماتي",noMyReviews:"لم تكتب تقييمات بعد.",
-    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة",signupTitle:"أنشئ حسابك على PawBid",accountRole:"أنضم بصفتي",termsAgree:"أوافق على استخدام PawBid بصدق، بتفاصيل حقيقية وأسعار عادلة.",termsRequired:"يرجى الموافقة أولا على الاستخدام الصادق.",demoExamplesTitle:"أمثلة تجريبية",demoExamplesLead:"تظهر هذه الأمثلة الموسومة شكل الطلبات والعروض المتنافسة. ليست قوائم حقيقية ولا تختلط أبدا بالسوق في الأعلى.",reviewGate:"يفتح التقييم فقط بعد حجز مكتمل، من ذلك الحجز. سجل الدخول لرؤية حجوزاتك.",productSpec:"مواصفات المنتج",architecture:"المعمارية",mainNav:"التنقل الرئيسي",footerNav:"التذييل",changeLanguage:"تغيير اللغة"
+    heroChipCity:"من بودابست إلى ديبريتسن، مدينة بعد مدينة",heroChipReview:"تقييمات فقط بعد رعاية مكتملة",realRequest:"طلب حقيقي",localRequest:"طلب تجريبي محلي",synced:"متزامن",profileSynced:"تم حفظ الملف ومزامنته.",requestSynced:"تم نشر الطلب ومزامنته.",offerSynced:"تم إرسال العرض ومزامنته.",syncFailed:"تعذر الحفظ في PawBid. تحقق من الاتصال وحاول مرة أخرى. لم يتم حفظ أي شيء.",authResetSent:"تم إرسال بريد إعادة تعيين كلمة المرور. تحقق من بريدك.",forgotPassword:"نسيت كلمة المرور؟",sendReset:"إرسال رابط إعادة التعيين",resendConfirmation:"إعادة إرسال بريد التأكيد",confirmationResent:"تم إرسال بريد التأكيد مرة أخرى.",passwordTooShort:"يجب أن تكون كلمة المرور 10 أحرف على الأقل.",passwordHint:"10 أحرف على الأقل.",bookings:"الحجوزات",noBookings:"لا حجوزات بعد.",bookingPending:"بانتظار التأكيد",bookingConfirmed:"مؤكد",bookingCompleted:"مكتمل",bookingCancelled:"ملغى",confirmBooking:"تأكيد الحجز",completeBooking:"تحديد كمكتمل",cancelBooking:"إلغاء الحجز",cancelRequest:"إلغاء الطلب",withdrawOffer:"سحب العرض",declineOffer:"رفض العرض",offerDeclined:"تم رفض العرض.",myPets:"حيواناتي",noPets:"لا حيوانات محفوظة بعد.",addPet:"إضافة حيوان",petSaved:"تم حفظ الحيوان.",careInstructions:"تعليمات الرعاية",careInstructionsPlaceholder:"ملاحظات الطعام والدواء والسلوك والوصول لهذا الحجز.",saveCare:"حفظ تعليمات الرعاية",careSaved:"تم حفظ تعليمات الرعاية.",savePassword:"حفظ كلمة المرور الجديدة",resetTitle:"تعيين كلمة مرور جديدة",reviewNeedsBooking:"التقييم متاح فقط بعد اكتمال الحجز.",selectBooking:"حجز مكتمل",loading:"جار التحميل...",reportContent:"إبلاغ",reportReason:"ما المشكلة؟",reportSent:"تم إرسال البلاغ إلى المراجعة.",offerWithdrawn:"تم سحب العرض.",requestCancelled:"تم إلغاء الطلب.",bookingUpdated:"تم تحديث الحجز.",notSignedIn:"سجل الدخول للمتابعة.",localOnly:"محفوظ على هذا الجهاز فقط. سجل الدخول للمزامنة مع PawBid.",signedOutLocal:"تم تسجيل الخروج. البيانات المحلية تبقى على هذا الجهاز.",paymentNote:"لا يتقاضى PawBid الدفع بعد. يتفق صاحب الحيوان ومقدم الخدمة على الدفع مباشرة ويؤكدان المبلغ الكامل قبل بدء الرعاية.",cancellationTerms:"شروط الإلغاء وتغيير الموعد",cancellationTermsPlaceholder:"مثال: إلغاء مجاني حتى 24 ساعة قبل الموعد. تغيير الموعد مرة واحدة مجانا.",cancellationMissing:"أضف شروط الإلغاء وتغيير الموعد، 10 أحرف على الأقل.",cancellationNotStated:"لم يذكرها مقدم الخدمة",signupTitle:"أنشئ حسابك على PawBid",accountRole:"أنضم بصفتي",termsAgree:"أوافق على استخدام PawBid بصدق، بتفاصيل حقيقية وأسعار عادلة.",termsRequired:"يرجى الموافقة أولا على الاستخدام الصادق.",demoExamplesTitle:"أمثلة تجريبية",demoExamplesLead:"تظهر هذه الأمثلة الموسومة شكل الطلبات والعروض المتنافسة. ليست قوائم حقيقية ولا تختلط أبدا بالسوق في الأعلى.",reviewGate:"يفتح التقييم فقط بعد حجز مكتمل، من ذلك الحجز. سجل الدخول لرؤية حجوزاتك.",productSpec:"مواصفات المنتج",architecture:"المعمارية",mainNav:"التنقل الرئيسي",footerNav:"التذييل",changeLanguage:"تغيير اللغة",
+    county:"المقاطعة أو المنطقة",countyPlaceholder:"المقاطعة أو الولاية أو المنطقة",allCounties:"كل المقاطعات",useMyLocation:"استخدم موقعي",locating:"جار تحديد مدينتك...",locationFound:"تم تحديد الموقع: {place}. يمكنك تغييره في أي وقت.",locationDenied:"لم تتم مشاركة الموقع. اختر الدولة والمقاطعة والمدينة يدويا.",locationUnavailable:"تحديد الموقع غير متاح في هذا المتصفح. اختر الدولة والمقاطعة والمدينة يدويا.",locationFar:"يبدو أنك على بعد نحو {km} كم من {place}. اختر مدينتك يدويا.",nearestFirst:"الأقرب أولا",oauthOr:"أو استخدم البريد الإلكتروني",continueGoogle:"المتابعة باستخدام Google",continueApple:"المتابعة باستخدام Apple",oauthGoogleOff:"تسجيل الدخول عبر Google غير مفعل بعد. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthAppleOff:"تسجيل الدخول عبر Apple غير مفعل بعد. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthFailed:"تعذر بدء تسجيل الدخول عبر {provider}. استخدم البريد الإلكتروني وكلمة المرور حاليا.",oauthOpening:"جار فتح {provider}...",oauthCancelled:"تم إلغاء تسجيل الدخول. حاول مجددا أو استخدم البريد الإلكتروني وكلمة المرور.",oauthProfilePrompt:"تم تسجيل الدخول. تحقق من المقاطعة والمدينة لإكمال ملفك.",signInMethods:"طرق تسجيل الدخول",methodEmail:"البريد الإلكتروني وكلمة المرور",methodGoogle:"Google",methodApple:"Apple",linkedBadge:"مرتبط",verifiedBadge:"موثق",unverifiedBadge:"غير موثق",linkGoogle:"ربط Google",linkApple:"ربط Apple",linkNote:"ربط حساب Google أو Apple ببريد مختلف يسجل الدخول إلى هذا الحساب نفسه ويحافظ على ملفاتك وحيواناتك وطلباتك وعروضك.",linkNeedsVerifiedEmail:"أكد بريدك الإلكتروني أولا، ثم اربط Google أو Apple من هنا. ابحث عن رابط التأكيد في بريدك، أو أعد إرساله أدناه.",linkNotEnabled:"ربط Google أو Apple غير مفعل بعد في إعدادات PawBid.",linkAlreadyLinked:"حساب Google أو Apple هذا مرتبط بالفعل بحساب PawBid.",linkFailed:"تعذر ربط {provider}. حاول مجددا أو استخدم البريد الإلكتروني وكلمة المرور.",linkSuccess:"تم ربط {provider}. يمكنك تسجيل الدخول به إلى هذا الحساب نفسه.",oauthExistingUnverified:"يوجد حساب بهذا البريد الإلكتروني بالفعل، لكن بريده لم يتم تأكيده بعد. سجل الدخول ببريدك وكلمة المرور، أو أكد بريدك، ثم اربط Google أو Apple من إعدادات الحساب.",oauthProviderUnverified:"لم يؤكد {provider} هذا البريد الإلكتروني، لذلك لم يتم الربط. سجل الدخول أولا ببريدك وكلمة المرور، ثم اربط {provider} من إعدادات الحساب.",oauthEmailExists:"يوجد حساب بهذا البريد الإلكتروني بالفعل. سجل الدخول أولا ببريدك وكلمة المرور، ثم اربط Google أو Apple من إعدادات الحساب.",oauthLinkBlocked:"تعذر ربط Google أو Apple تلقائيا. إذا كان هناك حساب بهذا البريد الإلكتروني لكن بريده لم يتم تأكيده بعد، سجل الدخول ببريدك وكلمة المرور، أو أكد بريدك أولا، ثم اربط Google أو Apple من إعدادات الحساب.",menu:"القائمة"
   }
 };
 Object.keys(extraTranslations).forEach(code => Object.assign(translations[code], extraTranslations[code]));
@@ -311,7 +393,7 @@ let authMode = "signin";
 let supabaseClient = null;
 let apiToken = localStorage.getItem("pawbid-api-token") || "";
 let authSession = null;
-let backendStatus = "demo";
+let backendStatus = backendMode(window.PAWBID_CONFIG) === "demo" ? "demo" : "loading";
 let remoteRequests = [];
 let remoteOffers = [];
 let remoteReviews = [];
@@ -400,6 +482,44 @@ function setOptions(select, options, includeAllLabel) {
   });
   if ([...select.options].some(option => option.value === current)) select.value = current;
 }
+function setCountySelect(select, allLabel) {
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = allLabel ? "all" : "";
+  first.textContent = allLabel || t("county");
+  select.append(first);
+  hungarianCounties.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    select.append(option);
+  });
+  if ([...select.options].some(option => option.value === current)) select.value = current;
+}
+// Hungary lists all 19 counties plus Budapest in a select. Other countries type the county or
+// region as free text until a verified list exists for them.
+function applyCountyMode(country, select, text) {
+  const hungarian = country === "HU";
+  if (select) {
+    select.hidden = !hungarian; select.disabled = !hungarian;
+    const wrap = document.querySelector(`#${select.id}Field`);
+    if (wrap) wrap.hidden = !hungarian;
+  }
+  if (text) {
+    text.hidden = hungarian; text.disabled = hungarian; text.placeholder = t("countyPlaceholder");
+    const wrap = document.querySelector(`#${text.id}Field`);
+    if (wrap) wrap.hidden = hungarian;
+  }
+}
+function countyFilterValue(country, select, text) {
+  if (country === "HU" || country === "all" || !country) return select?.value || "all";
+  return cleanText(text?.value).toLowerCase();
+}
+function regionFromFormData(data) {
+  return data.country === "HU" ? cleanText(data.region) : cleanText(data.regionText).slice(0, 120);
+}
 function populateControls() {
   const countryOptions = countries.map(([code,names]) => [code, localized(names)]);
   const serviceOptions = services.map(([id,names]) => [id, localized(names)]);
@@ -412,7 +532,11 @@ function populateControls() {
   setOptions(document.querySelector("#heroCity"), citySelectOptions, t("allCities"));
   setOptions(document.querySelector("#heroService"), serviceOptions, t("allServices"));
   setOptions(document.querySelector("#heroPet"), petOptions, t("allPets"));
-  setOptions(document.querySelector("#filterCountry"), countryOptions, t("allCountries"));
+  const filterCountry = document.querySelector("#filterCountry");
+  setOptions(filterCountry, countryOptions, t("allCountries"));
+  if (filterCountry.dataset.userChosen !== "1") filterCountry.value = preferredCountry();
+  setCountySelect(document.querySelector("#heroCounty"), t("allCounties"));
+  setCountySelect(document.querySelector("#filterCounty"), t("allCounties"));
   setOptions(document.querySelector("#filterCity"), citySelectOptions, t("allCities"));
   setOptions(document.querySelector("#filterService"), serviceOptions, t("allServices"));
   setOptions(document.querySelector("#filterPet"), petOptions, t("allPets"));
@@ -425,8 +549,12 @@ function populateControls() {
   setOptions(document.querySelector("#profilePetType"), petOptions);
   const authRole = document.querySelector("#authRole");
   if (authRole) setOptions(authRole, profileOptions);
-  document.querySelector("#profileCountry").value = state.profile?.country || "HU";
-  document.querySelector("#requestCountry").value = "HU";
+  const profileCountry = document.querySelector("#profileCountry");
+  if (!profileCountry.dataset.userChosen) profileCountry.value = state.profile?.country || preferredCountry();
+  const requestCountry = document.querySelector("#requestCountry");
+  if (!requestCountry.dataset.userChosen) requestCountry.value = state.profile?.country || preferredCountry();
+  setCountySelect(document.querySelector("#profileCounty"), "");
+  setCountySelect(document.querySelector("#requestCounty"), "");
   document.querySelector("#cityOptions").innerHTML = cityOptions.map(city => `<option value="${escapeHtml(city)}"></option>`).join("");
   document.querySelector("#filterSearch").placeholder = t("searchPlaceholder");
   document.querySelector("[name='services']").placeholder = t("servicesPlaceholder");
@@ -435,6 +563,21 @@ function populateControls() {
   document.querySelector("[name='details']").placeholder = t("detailsPlaceholder");
   const reviewBody = document.querySelector("#reviewForm [name='body']");
   if (reviewBody) reviewBody.placeholder = t("reviewNote");
+  const locationButton = document.querySelector("#useMyLocation");
+  if (locationButton) locationButton.textContent = t("useMyLocation");
+  const heroCountyLabel = document.querySelector("#heroCountyField");
+  if (heroCountyLabel) {
+    heroCountyLabel.hidden = filterCountry.value !== "HU" && filterCountry.value !== "all";
+    const heroCounty = document.querySelector("#heroCounty");
+    if (heroCounty) heroCounty.disabled = heroCountyLabel.hidden;
+  }
+  applyCountyMode(filterCountry.value === "all" ? "HU" : filterCountry.value, document.querySelector("#filterCounty"), document.querySelector("#filterCountyText"));
+  applyCountyMode(profileCountry.value, document.querySelector("#profileCounty"), document.querySelector("#profileCountyText"));
+  applyCountyMode(requestCountry.value, document.querySelector("#requestCounty"), document.querySelector("#requestCountyText"));
+  document.querySelectorAll("#filterSort option[value='nearest']").forEach(option => { option.textContent = t("nearestFirst"); });
+  const sortSelect = document.querySelector("#filterSort");
+  if (sortSelect && !sortSelect.dataset.userChosen) sortSelect.value = visitorLocation() ? "nearest" : "newest";
+  renderOAuthButtons();
 }
 function applyLanguage() {
   document.documentElement.lang = language;
@@ -470,29 +613,67 @@ function renderProfiles() {
     });
   });
 }
+function visitorLocation() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("pawbid-location") || "null");
+    if (saved && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude)) return saved;
+  } catch {}
+  return null;
+}
+function requestDistance(request) {
+  const here = visitorLocation();
+  const coords = hungarianCoords[request.city];
+  if (!here || !coords || request.country !== "HU") return null;
+  return distanceKm([here.latitude, here.longitude], coords);
+}
+// County is matched from the request's own region, or derived from the city for older Hungarian
+// requests saved before counties existed, so existing requests keep working.
+function requestRegion(request) {
+  return cleanText(request.region) || (request.country === "HU" ? countyForCity(request.city) : "");
+}
 function filteredRequests() {
   const query = document.querySelector("#filterSearch").value.trim().toLowerCase();
   const country = document.querySelector("#filterCountry").value;
+  const regionSelect = document.querySelector("#filterCounty");
+  const regionText = document.querySelector("#filterCountyText");
+  const region = countyFilterValue(country, regionSelect, regionText);
   const city = document.querySelector("#filterCity").value;
   const service = document.querySelector("#filterService").value;
   const pet = document.querySelector("#filterPet").value;
   const sort = document.querySelector("#filterSort").value;
   let requests = allRequests().filter(request => {
     if (isBackendConfigured(window.PAWBID_CONFIG) && !request.remote) return false;
-    const haystack = [localized(request.title),localized(request.details),request.petName,request.city,request.district,labelFor(services,request.service),labelFor(petTypes,request.petType)].join(" ").toLowerCase();
+    const haystack = [localized(request.title),localized(request.details),request.petName,request.city,request.region,requestRegion(request),request.district,labelFor(services,request.service),labelFor(petTypes,request.petType)].join(" ").toLowerCase();
+    const requestCounty = requestRegion(request).toLowerCase();
     return (!query || haystack.includes(query)) &&
       (country === "all" || request.country === country) &&
+      (region === "all" || !region || (country !== "all" && country !== "HU" ? requestCounty.includes(region) : requestCounty === region.toLowerCase())) &&
       (city === "all" || request.city === city) &&
       (service === "all" || request.service === service) &&
       (pet === "all" || request.petType === pet);
   });
   requests.sort((a,b) => {
+    // Nearest first ranks by distance; requests without coordinates, or at the same distance, fall back to newest.
+    if (sort === "nearest") {
+      const da = requestDistance(a), db = requestDistance(b);
+      if (da != null && db != null && da !== db) return da - db;
+      if (da != null && db == null) return -1;
+      if (da == null && db != null) return 1;
+    }
     if (sort === "budgetHigh") return b.budgetMax - a.budgetMax;
     if (sort === "budgetLow") return a.budgetMin - b.budgetMin;
     if (sort === "offers") return b.offers.length - a.offers.length;
-    return new Date(b.createdAt) - new Date(a.createdAt);
+    const newest = new Date(b.createdAt) - new Date(a.createdAt);
+    if (newest) return newest;
+    return (a.id || "").localeCompare(b.id || "");
   });
   return requests;
+}
+function requestPlaceLabel(request) {
+  const region = requestRegion(request);
+  const city = cleanText(request.city);
+  const place = region && region !== city ? `${city}, ${region}` : city;
+  return `${place} · ${countryLabel(request.country)}`;
 }
 function renderRequests() {
   const requests = filteredRequests();
@@ -504,7 +685,7 @@ function renderRequests() {
         <span class="pet-avatar" aria-hidden="true">${escapeHtml((request.petName || "P").slice(0,1).toUpperCase())}</span>
         <div>
           <h3>${escapeHtml(localized(request.title))}</h3>
-          <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(request.city)}${request.district ? `, ${escapeHtml(request.district)}` : ""} · ${escapeHtml(countryLabel(request.country))}</div>
+          <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(requestPlaceLabel(request))}${request.district ? ` · ${escapeHtml(request.district)}` : ""}</div>
         </div>
         <span class="badge ${request.status === "accepted" || request.status === "completed" ? "badge-accepted" : request.demo ? "badge-demo" : "badge-open"}">${request.status === "accepted" ? t("accepted") : request.status === "completed" ? t("bookingCompleted") : request.demo ? t("demo") : request.remote ? t("realRequest") : t("open")}</span>
       </div>
@@ -536,7 +717,7 @@ function renderDemoRequests() {
         <span class="pet-avatar" aria-hidden="true">${escapeHtml((request.petName || "P").slice(0,1).toUpperCase())}</span>
         <div>
           <h3>${escapeHtml(localized(request.title))}</h3>
-          <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(request.city)}${request.district ? `, ${escapeHtml(request.district)}` : ""} · ${escapeHtml(countryLabel(request.country))}</div>
+          <div class="request-meta">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}<br>${escapeHtml(requestPlaceLabel(request))}${request.district ? ` · ${escapeHtml(request.district)}` : ""}</div>
         </div>
         <span class="badge badge-demo">${t("demo")}</span>
       </div>
@@ -562,7 +743,7 @@ function renderDashboard() {
   const profileBox = document.querySelector("#dashboardProfile");
   const completion = profileCompletion(state.profile, state.profile?.type === "owner" ? "owner" : "provider");
   profileBox.innerHTML = state.profile ? `
-    <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml(state.profile.city)}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small></div>` :
+    <div class="dashboard-item"><strong>${escapeHtml(state.profile.name)}</strong><small>${escapeHtml(profileLabel(state.profile.type))} · ${escapeHtml([state.profile.city, state.profile.region].filter(Boolean).join(", "))}, ${escapeHtml(countryLabel(state.profile.country))}</small><small>${escapeHtml(state.profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small></div>` :
     `<p class="dashboard-empty">${t("noProfile")}</p><button class="button button-primary button-small" data-open-profile>${t("createProfile")}</button>`;
 
   // In demo mode the dashboard lists what this browser stored. With a real backend it lists
@@ -572,7 +753,8 @@ function renderDashboard() {
   const myRequests = demo || !me ? state.requests : remoteRequests.filter(request => request.ownerUserId === me);
   const myOffers = demo || !me ? state.offers : remoteOffers.filter(offer => offer.providerUserId === me);
   const myReviews = demo || !me ? state.reviews : remoteReviews.filter(review => review.reviewerUserId === me);
-  const signInCta = !demo && !me ? `<button class="button button-primary button-small" type="button" data-open-signin>${t("signIn")}</button>` : "";
+  const signedIn = Boolean(authSession?.user);
+  const signInCta = !demo && !signedIn ? `<button class="button button-primary button-small" type="button" data-open-signin>${t("signIn")}</button>` : "";
   document.querySelector("#dashboardRequests").innerHTML = myRequests.length ? myRequests.map(request => `
     <div class="dashboard-item"><strong>${escapeHtml(localized(request.title))}</strong><small>${escapeHtml(request.city)} · ${money(request.budgetMin)} - ${money(request.budgetMax)}</small></div>`).join("") :
     `<p class="dashboard-empty">${t("noRequests")}</p>${signInCta}`;
@@ -613,10 +795,16 @@ function renderDashboard() {
       catch (error) { console.error(error); toastError(error); }
     });
   }
+  renderSignInMethods();
   bindOpenButtons();
+}
+function clearDialogError(dialog) {
+  const alert = dialog?.querySelector("[data-dialog-error]");
+  if (alert) { alert.textContent = ""; alert.hidden = true; }
 }
 function openProfile(type) {
   const dialog = document.querySelector("#profileDialog");
+  clearDialogError(dialog);
   const form = document.querySelector("#profileForm");
   if (state.profile) {
     Object.entries(state.profile).forEach(([key,value]) => {
@@ -624,13 +812,24 @@ function openProfile(type) {
     });
   }
   if (type) document.querySelector("#profileType").value = type;
+  const country = document.querySelector("#profileCountry").value || "HU";
+  const regionSelect = document.querySelector("#profileCounty");
+  const regionText = document.querySelector("#profileCountyText");
+  const saved = state.profile?.region || "";
+  setCountySelect(regionSelect, "");
+  regionSelect.value = country === "HU" && hungarianCounties.includes(saved) ? saved : (country === "HU" ? countyForCity(state.profile?.city) : "");
+  regionText.value = country === "HU" ? "" : saved;
+  applyCountyMode(country, regionSelect, regionText);
   updateProfileProgress();
   if (!dialog.open) dialog.showModal();
 }
 function profileFromForm() {
   const data = Object.fromEntries(new FormData(document.querySelector("#profileForm")).entries());
+  const country = data.country || preferredCountry();
+  const city = cleanText(data.city);
   return {
-    type:data.type || "owner", name:cleanText(data.name), country:data.country || "HU", city:cleanText(data.city),
+    type:data.type || "owner", name:cleanText(data.name), country, city,
+    region:country === "HU" ? (countyForCity(city) || cleanText(data.region)) : cleanText(data.regionText).slice(0, 120),
     languages:cleanText(data.languages), experience:data.experience === "" ? "" : Number(data.experience || 0),
     services:cleanText(data.services), about:cleanText(data.about), petName:cleanText(data.petName), petType:data.petType || "dog",
     petAge:data.petAge === "" ? "" : Number(data.petAge), petWeight:data.petWeight === "" ? "" : Number(data.petWeight),
@@ -668,8 +867,14 @@ function requireMinimumProfile(mode) {
 function openRequest() {
   if (!requireMinimumProfile("owner")) return;
   const dialog = document.querySelector("#requestDialog");
-  document.querySelector("#requestCountry").value = state.profile.country || "HU";
+  clearDialogError(dialog);
+  const country = state.profile.country || preferredCountry();
+  document.querySelector("#requestCountry").value = country;
+  document.querySelector("#requestCountry").dataset.userChosen = "1";
   document.querySelector("#requestCity").value = state.profile.city || "";
+  document.querySelector("#requestCounty").value = state.profile.region || countyForCity(state.profile.city) || "";
+  document.querySelector("#requestCountyText").value = country === "HU" ? "" : (state.profile.region || "");
+  applyCountyMode(country, document.querySelector("#requestCounty"), document.querySelector("#requestCountyText"));
   document.querySelector("#requestForm [name='petName']").value = state.profile.petName || "";
   document.querySelector("#requestPetType").value = state.profile.petType || "dog";
   if (!dialog.open) dialog.showModal();
@@ -702,7 +907,7 @@ function renderDetail(id) {
       <span class="tag">${request.demo ? t("demoRequest") : isOwner ? t("yourRequest") : t("realRequest")}</span>
       <span class="tag">${escapeHtml(request.petName)} · ${escapeHtml(labelFor(petTypes,request.petType))}</span>
       <span class="tag">${escapeHtml(labelFor(services,request.service))}</span>
-      <span class="tag">${escapeHtml(request.city)}, ${escapeHtml(countryLabel(request.country))}</span>
+      <span class="tag">${escapeHtml(requestPlaceLabel(request))}</span>
       <span class="tag">${escapeHtml(labelFor(locationTypes,request.locationType))}</span>
       ${request.date ? `<span class="tag">${escapeHtml(request.date)}</span>` : ""}
     </div>
@@ -806,7 +1011,7 @@ function bindDetailHandlers(request) {
       if (!isBackendConfigured(window.PAWBID_CONFIG) || request.demo) {
         state.accepted[request.id] = button.dataset.acceptOffer;
         saveState();
-        renderRequests(); renderDemoRequests();
+        renderRequests(); renderDemoRequests(); renderDashboard();
         renderDetail(request.id);
         showToast(t("offerAccepted"));
       }
@@ -950,12 +1155,270 @@ function renderAuthState() {
   status.textContent = authSession?.user?.email ? `${t("signedInAs")}: ${authSession.user.email}` : configured ? "" : t("guestMode");
   button.textContent = authSession ? t("signOut") : t("signIn");
   document.querySelectorAll("[data-open-signup]").forEach(joinButton => { joinButton.hidden = Boolean(authSession); });
-  banner.textContent = backendStatus === "live" ? t("backendLive") : backendStatus === "error" ? t("backendError") : t("backendDemo");
+  banner.textContent = backendStatus === "live" ? t("backendLive") : backendStatus === "error" ? t("backendError") : backendStatus === "loading" ? "" : t("backendDemo");
+  banner.hidden = backendStatus === "loading";
   banner.dataset.status = backendStatus;
 }
 let passwordRecovery = false;
+let oauthProviders = {google:null, apple:null};
+let oauthPending = false;
+let oauthGuardBlocked = false;
+function oauthLabel(provider) { return provider === "google" ? "Google" : provider === "apple" ? "Apple" : "Google / Apple"; }
+// Which identity provider an account was created or signed in with, as far as the public user object shows.
+function authRedirectProvider(session) {
+  const user = session?.user;
+  const meta = user?.app_metadata?.provider;
+  if (meta && meta !== "email" && meta !== "phone") return meta;
+  const external = (Array.isArray(user?.identities) ? user.identities : []).filter(item => item.provider && item.provider !== "email" && item.provider !== "phone");
+  return external.length ? external[external.length - 1].provider : "google";
+}
+// Account linking rule as one pure function (tested in tests/validate.mjs):
+// "linked" means the provider sign-in landed in an acceptable account (a brand new one, or an existing one
+// whose email is verified). "provider-unverified" means the provider did not confirm the email.
+// "existing-unverified" means an older account was merged even though its email was not verified.
+function oauthLinkVerdict(provider, user, identities) {
+  const list = Array.isArray(identities) ? identities : (Array.isArray(user?.identities) ? user.identities : []);
+  const providerIdentity = list.find(item => item && item.provider === provider);
+  if (!providerIdentity) return "none";
+  const providerVerified = providerIdentity.identity_data?.email_verified === true;
+  if (!providerVerified) return "provider-unverified";
+  const emailIdentity = list.find(item => item && item.provider === "email");
+  if (emailIdentity) {
+    const emailVerified = emailIdentity.identity_data?.email_verified === true || Boolean(user?.email_confirmed_at);
+    return emailVerified ? "linked" : "existing-unverified";
+  }
+  // No email identity: a returning Google or Apple user is fine. A password account created earlier and merged by
+  // the provider sign-in shows up as a provider identity created well after the user row itself.
+  const userCreated = Date.parse(user?.created_at || "");
+  const identityCreated = Date.parse(providerIdentity.created_at || "");
+  if (Number.isFinite(userCreated) && Number.isFinite(identityCreated) && identityCreated - userCreated > 60000) return "existing-unverified";
+  return "linked";
+}
+function oauthErrorKey(code, description, error) {
+  const c = String(code || "").toLowerCase();
+  const d = String(description || "");
+  const e = String(error || "").toLowerCase();
+  if (c === "provider_email_needs_verification") return "oauthProviderUnverified";
+  if (c === "email_exists") return "oauthEmailExists";
+  if (c === "identity_already_exists") return "linkAlreadyLinked";
+  if (c === "manual_linking_disabled") return "linkNotEnabled";
+  if (/error creating identity|existing email is not verified|provider email is not verified/i.test(d)) return "oauthLinkBlocked";
+  if (/unverified email with/i.test(d)) return "oauthProviderUnverified";
+  if (/already linked/i.test(d)) return "linkAlreadyLinked";
+  if (/manual linking is disabled/i.test(d)) return "linkNotEnabled";
+  if (/cancel|denied/i.test(d) || e === "access_denied") return "oauthCancelled";
+  return "oauthFailed";
+}
+function authErrorCopy(params, provider) {
+  const key = oauthErrorKey(params.get("error_code"), params.get("error_description") || params.get("error"), params.get("error"));
+  return t(key).replace(/\{provider\}/g, oauthLabel(provider));
+}
+function oauthModeAvailable() { return backendMode(window.PAWBID_CONFIG) === "supabase" && Boolean(window.supabase?.createClient); }
+// Ask Supabase which external providers are switched on. /auth/v1/settings is public. When the
+// provider is off, the button says so plainly instead of sending the visitor to an error page.
+async function refreshOAuthProviders() {
+  if (!oauthModeAvailable()) { renderOAuthButtons(); return; }
+  try {
+    const base = window.PAWBID_CONFIG.supabaseUrl.replace(/\/$/, "");
+    const response = await fetch(`${base}/auth/v1/settings`, {headers:{apikey:window.PAWBID_CONFIG.supabaseAnonKey}});
+    const settings = await response.json();
+    const external = settings.external || {};
+    oauthProviders = {google:external.google === true, apple:external.apple === true};
+  } catch { oauthProviders = {google:null, apple:null}; }
+  renderOAuthButtons();
+  renderSignInMethods();
+}
+function renderOAuthButtons() {
+  const box = document.querySelector("#oauthButtons");
+  if (!box) return;
+  const available = oauthModeAvailable() && !passwordRecovery;
+  box.hidden = !available;
+  box.querySelectorAll("[data-oauth]").forEach(button => {
+    const provider = button.dataset.oauth;
+    const on = oauthProviders[provider];
+    button.disabled = oauthPending || !available;
+    button.classList.toggle("oauth-off", on === false);
+    const label = button.querySelector("[data-oauth-label]");
+    if (label) label.textContent = t(provider === "google" ? "continueGoogle" : "continueApple");
+  });
+  const status = document.querySelector("#oauthStatus");
+  if (status) {
+    const notes = [oauthProviders.google === false ? t("oauthGoogleOff") : "", oauthProviders.apple === false ? t("oauthAppleOff") : ""].filter(Boolean);
+    status.textContent = notes.join(" ");
+    status.hidden = !available || notes.length === 0;
+  }
+}
+async function startOAuth(provider) {
+  if (!oauthModeAvailable()) { showToast(t("backendDemo")); return; }
+  if (oauthPending) return;
+  const key = provider === "google" ? "oauthGoogleOff" : "oauthAppleOff";
+  if (oauthProviders[provider] === false) { showToast(t(key)); return; }
+  // Remember the role and name chosen in the join form so the profile dialog can open prefilled after the redirect.
+  const role = document.querySelector("#authRole")?.value || localStorage.getItem("pawbid-pending-profile-type") || "owner";
+  localStorage.setItem("pawbid-pending-profile-type", role);
+  const name = cleanText(document.querySelector("#authForm [name='name']")?.value);
+  if (name) localStorage.setItem("pawbid-pending-profile-name", name);
+  localStorage.setItem("pawbid-oauth-return", provider);
+  oauthPending = true;
+  renderOAuthButtons();
+  try {
+    const result = await supabaseClient.auth.signInWithOAuth({provider, options:{redirectTo:SITE_URL}});
+    if (result?.error) throw result.error;
+    if (result?.data?.url) {
+      // Some browsers block the automatic redirect; navigating explicitly keeps the flow honest.
+      window.location.assign(result.data.url);
+      // If the browser refuses to leave the page, unlock the buttons after a while.
+      setTimeout(() => { if (oauthPending) { oauthPending = false; localStorage.removeItem("pawbid-oauth-return"); renderOAuthButtons(); } }, 15000);
+      return;
+    }
+    // Nothing to open: unlock the buttons and say so instead of leaving them stuck.
+    localStorage.removeItem("pawbid-oauth-return");
+    oauthPending = false;
+    renderOAuthButtons();
+    showToast(t("oauthFailed").replace("{provider}", oauthLabel(provider)));
+  } catch (error) {
+    console.error("OAuth start failed", error);
+    const message = String(error?.message || "");
+    localStorage.removeItem("pawbid-oauth-return");
+    oauthPending = false;
+    renderOAuthButtons();
+    if (/not enabled|unsupported provider/i.test(message)) { oauthProviders[provider] = false; renderOAuthButtons(); showToast(t(key)); }
+    else showToast(t("oauthFailed").replace("{provider}", oauthLabel(provider)));
+  }
+}
+// Coming back with the browser's back button restores the page from cache; unlock the buttons.
+if (typeof window.addEventListener === "function") window.addEventListener("pageshow", event => {
+  if (!event.persisted || !oauthPending) return;
+  oauthPending = false;
+  localStorage.removeItem("pawbid-oauth-return");
+  renderOAuthButtons();
+});
+// After an OAuth redirect the visitor lands on the live site with a session. Load the existing
+// PawBid profile, or open the profile dialog prefilled with the name from the provider.
+let authRedirect = {mode:null, provider:""};
+function readAuthRedirectParams() {
+  return new URLSearchParams((window.location.hash || "").replace(/^#/, "") + "&" + (window.location.search || "").replace(/^\?/, ""));
+}
+function clearAuthRedirectUrl() {
+  if (window.history?.replaceState) window.history.replaceState(null, "", window.location.pathname);
+}
+function handleOAuthReturn(session) {
+  const oauthFlag = localStorage.getItem("pawbid-oauth-return");
+  const linkFlag = localStorage.getItem("pawbid-link-return");
+  const params = readAuthRedirectParams();
+  const hasError = Boolean(params.get("error") || params.get("error_description") || params.get("error_code"));
+  const urlReturn = /[?#&](code|error|error_description)=/.test(window.location.search + window.location.hash);
+  const returned = Boolean(oauthFlag) || urlReturn;
+  authRedirect = {mode:null, provider:""};
+  if (!returned && !linkFlag) return false;
+  const provider = (oauthFlag && oauthFlag !== "1" ? oauthFlag : "") || linkFlag || authRedirectProvider(session);
+  localStorage.removeItem("pawbid-oauth-return");
+  localStorage.removeItem("pawbid-link-return");
+  if (hasError) {
+    clearAuthRedirectUrl();
+    showToast(authErrorCopy(params, provider));
+    return false;
+  }
+  if (linkFlag) {
+    clearAuthRedirectUrl();
+    if (!session) return false;
+    authRedirect = {mode:"link", provider};
+    return true;
+  }
+  if (!oauthFlag && !urlReturn) { clearAuthRedirectUrl(); return false; }
+  clearAuthRedirectUrl();
+  if (!session) return false;
+  authRedirect = {mode:"oauth", provider};
+  return true;
+}
+// Signed-in sign-in methods: which providers are linked and which can still be linked from account settings.
+function signInMethodsFor(user) {
+  const identities = Array.isArray(user?.identities) ? user.identities : [];
+  const emailIdentity = identities.find(item => item && item.provider === "email");
+  const emailVerified = Boolean(user?.email_confirmed_at) || Boolean(emailIdentity && emailIdentity.identity_data?.email_verified === true);
+  const methods = [];
+  if (emailIdentity || user?.email) {
+    methods.push({provider:"email", label:t("methodEmail"), email:(emailIdentity && emailIdentity.identity_data?.email) || user?.email || "", verified:emailIdentity ? Boolean(emailIdentity.identity_data?.email_verified === true || user?.email_confirmed_at) : emailVerified, linked:Boolean(emailIdentity)});
+  }
+  for (const provider of ["google","apple"]) {
+    const identity = identities.find(item => item && item.provider === provider);
+    if (identity) methods.push({provider, label:t(provider === "google" ? "methodGoogle" : "methodApple"), email:identity.identity_data?.email || "", verified:identity.identity_data?.email_verified === true, linked:true});
+  }
+  return {emailVerified, methods, identities};
+}
+let linkPending = false;
+function renderSignInMethods() {
+  const box = document.querySelector("#dashboardSignIn");
+  if (!box) return;
+  if (backendMode(window.PAWBID_CONFIG) !== "supabase" || !authSession?.user) {
+    box.innerHTML = `<p class="dashboard-empty">${t("notSignedIn")}</p>`;
+    return;
+  }
+  const info = signInMethodsFor(authSession.user);
+  const rows = info.methods.map(method => {
+    const isEmail = method.provider === "email";
+    const badgeClass = isEmail ? (method.verified ? "badge-open" : "badge-demo") : "badge-accepted";
+    const badgeText = isEmail ? (method.verified ? t("verifiedBadge") : t("unverifiedBadge")) : t("linkedBadge");
+    return `
+    <div class="dashboard-item sign-in-method"><strong>${escapeHtml(method.label)}</strong><small>${escapeHtml(method.email || "")}</small><span class="badge ${badgeClass}">${badgeText}</span></div>`;
+  }).join("");
+  const linkable = ["google","apple"].filter(provider => !info.methods.some(method => method.provider === provider && method.linked));
+  const buttons = linkable.map(provider => {
+    const off = oauthProviders[provider] === false;
+    const disabled = !info.emailVerified || off || linkPending;
+    return `<button class="button button-secondary button-small" type="button" data-link-provider="${provider}" ${disabled ? "disabled" : ""}>${t(provider === "google" ? "linkGoogle" : "linkApple")}</button>`;
+  }).join(" ");
+  const notes = [];
+  if (!info.emailVerified) notes.push(t("linkNeedsVerifiedEmail"));
+  else {
+    notes.push(t("linkNote"));
+    if (linkable.some(provider => oauthProviders[provider] === false)) notes.push(t("linkNotEnabled"));
+  }
+  box.innerHTML = `${rows}${buttons ? `<div class="link-actions">${buttons}</div>` : ""}<p class="form-note" id="signInMethodsNote">${escapeHtml(notes.join(" "))}</p>`;
+  box.querySelectorAll("[data-link-provider]").forEach(button => button.addEventListener("click", () => startLinkIdentity(button.dataset.linkProvider)));
+}
+async function startLinkIdentity(provider) {
+  if (!oauthModeAvailable() || !authSession) { showToast(t("notSignedIn")); return; }
+  if (linkPending) return;
+  const info = signInMethodsFor(authSession.user);
+  if (!info.emailVerified) { showToast(t("linkNeedsVerifiedEmail")); return; }
+  if (oauthProviders[provider] === false) { showToast(t("linkNotEnabled")); return; }
+  localStorage.setItem("pawbid-link-return", provider);
+  linkPending = true;
+  renderSignInMethods();
+  try {
+    const result = await supabaseClient.auth.linkIdentity({provider, options:{redirectTo:SITE_URL}});
+    if (result?.error) throw result.error;
+    if (result?.data?.url) {
+      window.location.assign(result.data.url);
+      setTimeout(() => { if (linkPending) { linkPending = false; localStorage.removeItem("pawbid-link-return"); renderSignInMethods(); } }, 15000);
+      return;
+    }
+    localStorage.removeItem("pawbid-link-return");
+    linkPending = false;
+    renderSignInMethods();
+    showToast(t("linkFailed").replace(/\{provider\}/g, oauthLabel(provider)));
+  } catch (error) {
+    console.error("Link identity failed", error);
+    localStorage.removeItem("pawbid-link-return");
+    linkPending = false;
+    renderSignInMethods();
+    const message = String(error?.message || "");
+    const code = String(error?.code || error?.error_code || "");
+    if (code === "manual_linking_disabled" || /manual linking is disabled/i.test(message)) showToast(t("linkNotEnabled"));
+    else if (code === "identity_already_exists" || /already linked/i.test(message)) showToast(t("linkAlreadyLinked"));
+    else showToast(t("linkFailed").replace(/\{provider\}/g, oauthLabel(provider)));
+  }
+}
+function setAuthAlert(message) {
+  const alert = document.querySelector("#authAlert");
+  if (!alert) return;
+  alert.textContent = message || "";
+  alert.hidden = !message;
+}
 function openAuth(mode, pendingType) {
   authMode = mode || authMode;
+  setAuthAlert("");
   if (pendingType) localStorage.setItem("pawbid-pending-profile-type", pendingType);
   const role = document.querySelector("#authRole");
   const pending = pendingType || localStorage.getItem("pawbid-pending-profile-type");
@@ -986,6 +1449,9 @@ function renderAuthMode() {
   document.querySelector("#forgotPassword").hidden = recovery || authMode === "signup" || backendMode(window.PAWBID_CONFIG) !== "supabase";
   document.querySelector("#resendConfirmation").hidden = recovery || backendMode(window.PAWBID_CONFIG) !== "supabase" || !localStorage.getItem("pawbid-confirmation-pending");
   document.querySelector("#authNote").textContent = t("authNote");
+  const oauthBox = document.querySelector("#oauthButtons");
+  if (oauthBox) oauthBox.hidden = !oauthModeAvailable() || recovery;
+  renderOAuthButtons();
 }
 async function apiRequest(path, options = {}) {
   const base = window.PAWBID_CONFIG.apiBaseUrl.replace(/\/$/, "");
@@ -1043,7 +1509,7 @@ async function syncProfileToSupabase() {
   // minimum_complete and verification_status are computed by the database, never sent by the browser.
   const payload = {
     user_id:authSession.user.id, profile_type:profile.type, display_name:profile.name, country_code:profile.country,
-    city_name:profile.city, languages:profile.languages.split(",").map(item => item.trim()).filter(Boolean),
+    city_name:profile.city, region:cleanText(profile.region) || null, languages:profile.languages.split(",").map(item => item.trim()).filter(Boolean),
     experience_years:profile.experience === "" ? null : Number(profile.experience),
     services:profile.services.split(",").map(item => item.trim()).filter(Boolean), about:profile.about,
     pet_name:profile.petName || null, pet_type:profile.petType || null,
@@ -1063,11 +1529,11 @@ async function loadRemoteProfile() {
   const data = Array.isArray(rows) ? rows[0] : rows;
   if (error || !data) return;
   remoteProfileId = data.id;
-  state.profile = {type:data.profile_type,name:data.display_name,country:data.country_code,city:data.city_name,languages:(data.languages || []).join(", "),experience:data.experience_years ?? "",services:(data.services || []).join(", "),about:data.about || "",petName:data.pet_name || "",petType:data.pet_type || "dog",petAge:data.pet_age_years ?? "",petWeight:data.pet_weight_kg ?? "",petTemperament:data.pet_temperament || ""};
+  state.profile = {type:data.profile_type,name:data.display_name,country:data.country_code,city:data.city_name,region:data.region || "",languages:(data.languages || []).join(", "),experience:data.experience_years ?? "",services:(data.services || []).join(", "),about:data.about || "",petName:data.pet_name || "",petType:data.pet_type || "dog",petAge:data.pet_age_years ?? "",petWeight:data.pet_weight_kg ?? "",petTemperament:data.pet_temperament || ""};
   saveState();
 }
 function mapRemoteRequest(row) {
-  return {id:row.id,remote:true,demo:false,owner:row.owner_name || "Owner",ownerUserId:row.owner_user_id || null,title:row.title,details:row.details,petName:row.pet_name,petType:row.pet_type,service:row.service,country:row.country_code,city:row.city_name,district:row.district || "",date:row.preferred_date || "",locationType:row.location_type,budgetMin:Number(row.budget_min_ft),budgetMax:Number(row.budget_max_ft),status:row.status,acceptedOfferId:row.accepted_offer_id,createdAt:row.created_at,offers:[]};
+  return {id:row.id,remote:true,demo:false,owner:row.owner_name || "Owner",ownerUserId:row.owner_user_id || null,title:row.title,details:row.details,petName:row.pet_name,petType:row.pet_type,service:row.service,country:row.country_code,city:row.city_name,region:row.region || "",district:row.district || "",date:row.preferred_date || "",locationType:row.location_type,budgetMin:Number(row.budget_min_ft),budgetMax:Number(row.budget_max_ft),status:row.status,acceptedOfferId:row.accepted_offer_id,createdAt:row.created_at,offers:[]};
 }
 function mapRemoteOffer(row) {
   return {id:row.id,remote:true,requestId:row.request_id,provider:row.provider_name,profileType:row.profile_type,experience:row.experience_years || 0,base:Number(row.base_ft),extras:Number(row.extras_ft),medicine:Number(row.medicine_ft),travel:Number(row.travel_ft),available:row.available_text || "",note:row.included_text,cancellation:row.cancellation_terms || "",status:row.status || "submitted",providerUserId:row.provider_user_id || null,createdAt:row.created_at};
@@ -1131,6 +1597,8 @@ async function initBackend() {
     if (error) throw error;
     authSession = data.session;
     supabaseClient.auth.onAuthStateChange(async (event,session) => {
+      if (oauthGuardBlocked && event === "SIGNED_IN") return;
+      if (event === "SIGNED_OUT") oauthGuardBlocked = false;
       authSession = session;
       if (event === "PASSWORD_RECOVERY") { passwordRecovery = true; openAuth("signin"); renderAuthMode(); }
       if (session) await loadRemoteProfile();
@@ -1140,6 +1608,49 @@ async function initBackend() {
     await loadRemoteData();
     if (authSession) await loadRemoteProfile();
     backendStatus = "live";
+    refreshOAuthProviders();
+    // Provider errors and cancelled sign-ins come back without a session, so check before requiring one.
+    const oauthReturned = handleOAuthReturn(authSession);
+    if (authSession && oauthReturned) {
+      const provider = authRedirect.provider || authRedirectProvider(authSession);
+      // Account linking guard: auto-link only when both the existing account email and the provider email are verified.
+      // A verified provider email for an unverified existing account, or an unverified provider email, is not linked:
+      // the session is closed at once and nothing is written, so no duplicate profile, pet, request or offer is created.
+      if (authRedirect.mode === "oauth") {
+        const verdict = oauthLinkVerdict(provider, authSession.user, authSession.user.identities);
+        if (verdict === "provider-unverified" || verdict === "existing-unverified") {
+          oauthGuardBlocked = true;
+          try { await supabaseClient.auth.signOut(); } catch (signOutError) { console.error(signOutError); }
+          authSession = null; remoteProfileId = null; remoteBookings = []; remotePets = [];
+          const dialog = document.querySelector("#authDialog");
+          if (dialog?.open) dialog.close();
+          renderAuthState(); renderDashboard(); updateProfileProgress(); populateControls();
+          showToast(t(verdict === "provider-unverified" ? "oauthProviderUnverified" : "oauthExistingUnverified").replace(/\{provider\}/g, oauthLabel(provider)));
+          return;
+        }
+      }
+      document.querySelector("#authDialog").close();
+      if (authRedirect.mode === "link") {
+        try {
+          const userResult = await supabaseClient.auth.getUser();
+          if (userResult?.data?.user) authSession = {...authSession, user:userResult.data.user};
+        } catch (userError) { console.error(userError); }
+        await refreshRemote();
+        renderSignInMethods();
+        showToast(t("linkSuccess").replace(/\{provider\}/g, oauthLabel(provider)));
+        return;
+      }
+      await refreshRemote();
+      if (state.profile) { showToast(t("authWelcome")); }
+      else {
+        const meta = authSession.user.user_metadata || {};
+        const providerName = cleanText(meta.full_name || meta.name || (authSession.user.email || "").split("@")[0]);
+        if (providerName && !localStorage.getItem("pawbid-pending-profile-name")) localStorage.setItem("pawbid-pending-profile-name", providerName);
+        if (!localStorage.getItem("pawbid-pending-profile-type")) localStorage.setItem("pawbid-pending-profile-type", "owner");
+        showToast(t("oauthProfilePrompt"));
+        finishAuthProfile();
+      }
+    }
   } catch (error) {
     console.error("PawBid backend init failed", error);
     backendStatus = "error";
@@ -1156,7 +1667,8 @@ async function syncRequestToSupabase(request) {
   }
   if (!supabaseClient || !authSession) throw userError(t("notSignedIn"));
   await syncProfileToSupabase();
-  const payload = {owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,owner_name:state.profile.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF"};
+  if (!remoteProfileId) throw userError(t("profileIncomplete"));
+  const payload = {owner_profile_id:remoteProfileId,owner_user_id:authSession.user.id,owner_name:state.profile.name,pet_name:request.petName,pet_type:request.petType,service:request.service,title:request.title,details:request.details,country_code:request.country,city_name:request.city,region:cleanText(request.region) || null,district:request.district || null,location_type:request.locationType,preferred_date:request.date || null,budget_min_ft:request.budgetMin,budget_max_ft:request.budgetMax,currency:"HUF"};
   const {data,error} = await supabaseClient.from("requests").insert(payload).select("*").single();
   if (error) throw error;
   remoteRequests.unshift(mapRemoteRequest(data));
@@ -1282,15 +1794,31 @@ async function submitReport(targetType, targetId, reason) {
 }
 function showToast(message) {
   const toast = document.querySelector("#toast");
+  if (!toast) return;
+  // A modal dialog sits in the browser top layer above any z-index, so the toast joins the open dialog while one is open.
+  const openDialog = document.querySelector("dialog[open]");
+  const host = openDialog || document.body;
+  if (host && toast.parentElement !== host) host.appendChild(toast);
   toast.textContent = message;
   toast.hidden = false;
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => { toast.hidden = true; }, 3600);
+  showToast.timer = setTimeout(() => { toast.hidden = true; }, 4200);
+}
+function errorMessage(error) {
+  if (!error) return t("syncFailed");
+  if (error.userFacing && error.message) return error.message;
+  const detail = [error.message, error.details, error.hint].filter(Boolean).join(" ");
+  if (detail) return `${t("syncFailed")} ${detail}${error.code ? ` (${error.code})` : ""}`;
+  return t("syncFailed");
 }
 // Show the server's own explanation for rule errors (for example a too short offer note)
 // instead of a connection message. Technical backend errors stay generic.
 function toastError(error) {
-  showToast(error?.userFacing && error.message ? error.message : t("syncFailed"));
+  const message = errorMessage(error);
+  const alert = document.querySelector("dialog[open] [data-dialog-error]");
+  if (alert) { alert.textContent = message; alert.hidden = false; }
+  showToast(message);
+  return message;
 }
 function bindOpenButtons() {
   document.querySelectorAll("[data-open-signup]").forEach(button => {
@@ -1325,21 +1853,122 @@ document.querySelector("#languageSelect").addEventListener("change", event => {
 });
 document.querySelector("#heroSearch").addEventListener("submit", event => {
   event.preventDefault();
+  const country = document.querySelector("#filterCountry").value;
+  if (country === "HU" || country === "all") {
+    const heroCounty = document.querySelector("#heroCounty").value;
+    document.querySelector("#filterCounty").value = heroCounty || "all";
+    document.querySelector("#filterCountyText").value = "";
+  }
   document.querySelector("#filterCity").value = document.querySelector("#heroCity").value;
   document.querySelector("#filterService").value = document.querySelector("#heroService").value;
   document.querySelector("#filterPet").value = document.querySelector("#heroPet").value;
   renderRequests();
   document.querySelector("#marketplace").scrollIntoView({behavior:"smooth"});
 });
-["filterSearch","filterCountry","filterCity","filterService","filterPet","filterSort"].forEach(id => {
+["filterSearch","filterCity","filterService","filterPet","filterCounty"].forEach(id => {
   document.querySelector(`#${id}`).addEventListener("input", renderRequests);
   document.querySelector(`#${id}`).addEventListener("change", renderRequests);
+});
+document.querySelector("#filterCountyText").addEventListener("input", renderRequests);
+document.querySelector("#filterCountry").addEventListener("change", event => {
+  const country = event.target.value;
+  event.target.dataset.userChosen = "1";
+  if (country !== "all") rememberCountry(country);
+  const countySelect = document.querySelector("#filterCounty");
+  const countyText = document.querySelector("#filterCountyText");
+  setCountySelect(countySelect, t("allCounties"));
+  countySelect.value = "all";
+  countyText.value = "";
+  applyCountyMode(country === "all" ? "HU" : country, countySelect, countyText);
+  const heroField = document.querySelector("#heroCountyField");
+  if (heroField) heroField.hidden = country !== "HU" && country !== "all";
+  const heroCountySelect = document.querySelector("#heroCounty");
+  if (heroCountySelect) heroCountySelect.disabled = country !== "HU" && country !== "all";
+  renderRequests();
+});
+document.querySelector("#filterSort").addEventListener("change", event => { event.target.dataset.userChosen = "1"; renderRequests(); });
+document.querySelector("#filterSort").addEventListener("input", renderRequests);
+document.querySelector("#useMyLocation").addEventListener("click", () => {
+  const button = document.querySelector("#useMyLocation");
+  if (typeof navigator === "undefined" || !navigator.geolocation) { showToast(t("locationUnavailable")); return; }
+  button.disabled = true;
+  button.textContent = t("locating");
+  const restore = () => { button.disabled = false; button.textContent = t("useMyLocation"); };
+  navigator.geolocation.getCurrentPosition(position => {
+    restore();
+    const {latitude, longitude} = position.coords;
+    const place = nearestHungarianPlace(latitude, longitude);
+    if (!place) { showToast(t("locationUnavailable")); return; }
+    if (place.km > LOCATION_RADIUS_KM) { showToast(t("locationFar").replace("{km}", String(place.km)).replace("{place}", `${place.city}, ${place.region}`)); return; }
+    try { localStorage.setItem("pawbid-location", JSON.stringify({latitude, longitude})); } catch {}
+    rememberCountry("HU");
+    const filterCountry = document.querySelector("#filterCountry");
+    filterCountry.value = "HU";
+    filterCountry.dataset.userChosen = "1";
+    const countySelect = document.querySelector("#filterCounty");
+    const countyText = document.querySelector("#filterCountyText");
+    applyCountyMode("HU", countySelect, countyText);
+    setCountySelect(countySelect, t("allCounties"));
+    countySelect.value = place.region;
+    countyText.value = "";
+    const heroField = document.querySelector("#heroCountyField");
+    if (heroField) heroField.hidden = false;
+    const heroCounty = document.querySelector("#heroCounty");
+    heroCounty.disabled = false;
+    setCountySelect(heroCounty, t("allCounties"));
+    heroCounty.value = place.region;
+    const citySelect = document.querySelector("#filterCity");
+    if ([...citySelect.options].some(option => option.value === place.city)) citySelect.value = place.city;
+    const sortSelect = document.querySelector("#filterSort");
+    sortSelect.value = "nearest";
+    sortSelect.dataset.userChosen = "1";
+    renderRequests();
+    showToast(t("locationFound").replace("{place}", `${place.city}, ${place.region}`));
+  }, error => {
+    restore();
+    showToast(error && error.code === 1 ? t("locationDenied") : t("locationUnavailable"));
+  }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+});
+document.querySelector("#profileCountry").addEventListener("change", event => {
+  const country = event.target.value;
+  event.target.dataset.userChosen = "1";
+  const countySelect = document.querySelector("#profileCounty");
+  const countyText = document.querySelector("#profileCountyText");
+  setCountySelect(countySelect, "");
+  countySelect.value = "";
+  countyText.value = "";
+  applyCountyMode(country, countySelect, countyText);
+  updateProfileProgress();
+});
+document.querySelector("#profileCity").addEventListener("input", event => {
+  if (document.querySelector("#profileCountry").value !== "HU") return;
+  const county = countyForCity(event.target.value);
+  if (county) document.querySelector("#profileCounty").value = county;
+});
+document.querySelector("#requestCountry").addEventListener("change", event => {
+  const country = event.target.value;
+  event.target.dataset.userChosen = "1";
+  const countySelect = document.querySelector("#requestCounty");
+  const countyText = document.querySelector("#requestCountyText");
+  setCountySelect(countySelect, "");
+  countySelect.value = "";
+  countyText.value = "";
+  applyCountyMode(country, countySelect, countyText);
+});
+document.querySelector("#requestCity").addEventListener("input", event => {
+  if (document.querySelector("#requestCountry").value !== "HU") return;
+  const county = countyForCity(event.target.value);
+  if (county) document.querySelector("#requestCounty").value = county;
 });
 document.querySelector("#profileForm").addEventListener("input", updateProfileProgress);
 document.querySelector("#profileForm").addEventListener("change", updateProfileProgress);
 document.querySelector("#profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const dialog = document.querySelector("#profileDialog");
   const submitter = event.submitter;
-  if (submitter && submitter.value === "cancel") return;
+  if (submitter && submitter.value === "cancel") { dialog.close(); return; }
+  clearDialogError(dialog);
+  const previous = state.profile;
   state.profile = profileFromForm();
   saveState();
   const result = profileCompletion(state.profile, state.profile.type === "owner" ? "owner" : "provider");
@@ -1347,7 +1976,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
   if (isBackendConfigured(window.PAWBID_CONFIG)) {
     if (!authSession) {
       renderDashboard(); populateControls(); updateProfileProgress();
-      showToast(t("localOnly"));
+      toastError(userError(t("localOnly")));
       return;
     }
     try {
@@ -1355,6 +1984,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
       saveState();
     } catch (error) {
       console.error(error);
+      // Keep the dialog open with the visitor's input and say exactly what the server refused.
       renderDashboard(); populateControls(); updateProfileProgress();
       toastError(error);
       return;
@@ -1362,6 +1992,7 @@ document.querySelector("#profileForm").addEventListener("submit", async event =>
   } else {
     saveState();
   }
+  if (dialog.open) dialog.close();
   renderDashboard();
   populateControls();
   updateProfileProgress();
@@ -1372,15 +2003,16 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
   const form = event.currentTarget;
   const submitter = event.submitter;
   if (submitter && submitter.value === "cancel") return;
+  clearDialogError(document.querySelector("#requestDialog"));
   if (!requireMinimumProfile("owner")) return;
   const data = Object.fromEntries(new FormData(form).entries());
   if (Number(data.budgetMax) < Number(data.budgetMin)) {
-    showToast(t("invalidBudget"));
+    toastError(userError(t("invalidBudget")));
     return;
   }
   const request = {
     id:`request-${Date.now()}`, demo:false, owner:state.profile.name, title:cleanText(data.title), petName:cleanText(data.petName),
-    petType:data.petType, service:data.service, country:data.country, city:cleanText(data.city), district:cleanText(data.district),
+    petType:data.petType, service:data.service, country:data.country, city:cleanText(data.city), region:regionFromFormData(data), district:cleanText(data.district),
     date:data.date, locationType:data.locationType, budgetMin:Number(data.budgetMin), budgetMax:Number(data.budgetMax),
     details:cleanText(data.details), createdAt:new Date().toISOString(), status:"open"
   };
@@ -1393,6 +2025,7 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
       return;
     }
     form.reset();
+    document.querySelector("#requestCountry").dataset.userChosen = "";
     document.querySelector("#requestDialog").close();
     populateControls();
     renderRequests(); renderDashboard();
@@ -1401,6 +2034,7 @@ document.querySelector("#requestForm").addEventListener("submit", async event =>
     state.requests.unshift(request);
     saveState();
     form.reset();
+    document.querySelector("#requestCountry").dataset.userChosen = "";
     document.querySelector("#requestDialog").close();
     populateControls();
     renderRequests(); renderDashboard();
@@ -1429,6 +2063,7 @@ document.querySelector("#authButton").addEventListener("click", async () => {
     showToast(t("authSignedOut"));
   } else if (authSession && supabaseClient) {
     await supabaseClient.auth.signOut();
+    oauthGuardBlocked = false;
     authSession = null;
     remoteProfileId = null;
     remoteBookings = [];
@@ -1442,23 +2077,34 @@ document.querySelector("#authButton").addEventListener("click", async () => {
   }
 });
 document.querySelectorAll("[data-auth-mode]").forEach(button => button.addEventListener("click", () => openAuth(button.dataset.authMode)));
+document.querySelectorAll("[data-oauth]").forEach(button => button.addEventListener("click", () => startOAuth(button.dataset.oauth)));
 document.querySelector("#closeAuth").addEventListener("click", () => document.querySelector("#authDialog").close());
 document.querySelector("#cancelAuth").addEventListener("click", () => document.querySelector("#authDialog").close());
+function authFailureCopy(error) {
+  const code = String(error?.code || error?.error_code || "");
+  const message = String(error?.message || "");
+  if (code === "email_not_confirmed" || /email not confirmed/i.test(message)) return t("authCheckEmail");
+  if (code === "invalid_credentials" || /invalid login credentials/i.test(message)) return t("authFailed");
+  if (/already registered|already exists|user_already_exists/i.test(message) || code === "user_already_exists") return t("oauthEmailExists");
+  if (/rate limit|too many/i.test(message)) return t("authFailed");
+  return t("authFailed");
+}
 document.querySelector("#authForm").addEventListener("submit", async event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(event.currentTarget).entries());
   const email = cleanText(data.email).toLowerCase();
   const password = String(data.password || "");
+  setAuthAlert("");
   if (authMode === "signup" && !passwordRecovery) {
-    if (!data.terms) { showToast(t("termsRequired")); return; }
+    if (!data.terms) { setAuthAlert(t("termsRequired")); showToast(t("termsRequired")); return; }
     if (data.role) localStorage.setItem("pawbid-pending-profile-type", data.role);
     if (cleanText(data.name)) localStorage.setItem("pawbid-pending-profile-name", cleanText(data.name));
   }
   if (passwordRecovery) {
     if (!supabaseClient) { showToast(t("backendDemo")); return; }
-    if (password.length < 10) { showToast(t("passwordTooShort")); return; }
+    if (password.length < 10) { setAuthAlert(t("passwordTooShort")); showToast(t("passwordTooShort")); return; }
     const {error} = await supabaseClient.auth.updateUser({password});
-    if (error) { console.error(error); showToast(t("authFailed")); return; }
+    if (error) { console.error(error); setAuthAlert(errorMessage(error)); showToast(errorMessage(error)); return; }
     passwordRecovery = false;
     document.querySelector("#authForm").reset();
     document.querySelector("#authDialog").close();
@@ -1477,11 +2123,11 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
       await refreshRemote();
       showToast(t("authWelcome"));
       finishAuthProfile();
-    } catch (error) { console.error(error); showToast(t("authFailed")); }
+    } catch (error) { console.error(error); setAuthAlert(t("authFailed")); showToast(t("authFailed")); }
     return;
   }
   if (!supabaseClient) { showToast(t("backendDemo")); return; }
-  if (authMode === "signup" && password.length < 10) { showToast(t("passwordTooShort")); return; }
+  if (authMode === "signup" && password.length < 10) { setAuthAlert(t("passwordTooShort")); showToast(t("passwordTooShort")); return; }
   try {
     const result = authMode === "signup"
       ? await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:SITE_URL}})
@@ -1502,7 +2148,9 @@ document.querySelector("#authForm").addEventListener("submit", async event => {
     renderAuthState(); renderDashboard();
   } catch (error) {
     console.error(error);
-    showToast(t("authFailed"));
+    const message = authFailureCopy(error);
+    setAuthAlert(message);
+    showToast(message);
   }
 });
 document.querySelector("#forgotPassword").addEventListener("click", async () => {
@@ -1562,5 +2210,5 @@ applyLanguage();
 initBackend();
 
 if (typeof module !== "undefined") {
-  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews, offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating};
+  module.exports = {translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews, offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating, hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity, countyFilterValue, oauthLinkVerdict, oauthErrorKey};
 }

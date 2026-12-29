@@ -87,7 +87,9 @@ vm.createContext(sandbox);
 vm.runInContext(js, sandbox, {filename:"app.js"});
 const {
   translations, countries, profileTypes, services, petTypes, demoRequests, demoReviews,
-  offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating
+  offerTotal, isBackendConfigured, backendMode, profileCompletion, validateReview, averageRating,
+  hungarianCities, hungarianCounties, cityCounty, hungarianCoords, detectCountry, nearestHungarianPlace, distanceKm, countyForCity,
+  oauthLinkVerdict, oauthErrorKey
 } = sandbox.module.exports;
 
 const englishKeys = Object.keys(translations.en).sort();
@@ -148,11 +150,134 @@ assert.equal(validateReview({reviewerName:"Owner",providerName:"Dr Test",rating:
 assert.equal(averageRating([{rating:5},{rating:4},{rating:4}]), 4.3);
 assert.equal(averageRating([]), 0);
 
-for (const file of ["db/schema.sql","db/migrations/0001_initial.sql","db/migrations/0002_reviews_bookings.sql","db/migrations/0003_state_machine.sql","db/migrations/0004_offer_terms.sql","db/seeds.sql","server/src/server.mjs","compose.yaml",".env.example","docs/SELF_HOSTING.md","docs/DATABASE.md","docs/API.md","docs/DEPLOYMENT.md","docs/BACKUP_RESTORE.md","docs/SECURITY.md"]) {
+for (const file of ["db/schema.sql","db/migrations/0001_initial.sql","db/migrations/0002_reviews_bookings.sql","db/migrations/0003_state_machine.sql","db/migrations/0004_offer_terms.sql","db/migrations/0005_region.sql","docs/migrations/0005_region_hosted.sql","db/seeds.sql","server/src/server.mjs","compose.yaml",".env.example","docs/SELF_HOSTING.md","docs/DATABASE.md","docs/API.md","docs/DEPLOYMENT.md","docs/BACKUP_RESTORE.md","docs/SECURITY.md"]) {
   assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), `${file} must exist`);
 }
 const portableSql = fs.readFileSync(new URL("../db/migrations/0001_initial.sql", import.meta.url), "utf8");
 assert.match(portableSql, /create table if not exists users/);
 assert.doesNotMatch(portableSql, /auth\.users/);
 
+// Country, county or region, city: data, detection, manual choice and search filters.
+assert.equal(hungarianCounties.length, 20, "19 counties plus Budapest");
+assert.ok(hungarianCounties.includes("Budapest") && hungarianCounties.includes("Pest") && hungarianCounties.includes("Hajdú-Bihar"));
+assert.equal(new Set(hungarianCounties).size, 20);
+for (const city of hungarianCities) {
+  assert.ok(cityCounty[city] && hungarianCounties.includes(cityCounty[city]), `${city} has a valid county`);
+  assert.ok(Array.isArray(hungarianCoords[city]) && hungarianCoords[city].length === 2, `${city} has coordinates`);
+  const [lat, lng] = hungarianCoords[city];
+  assert.ok(lat > 45.5 && lat < 48.7 && lng > 16 && lng < 23, `${city} coordinates are inside Hungary`);
+}
+assert.equal(hungarianCities.length, 48);
+assert.equal(cityCounty["Budapest"], "Budapest");
+assert.equal(cityCounty["Debrecen"], "Hajdú-Bihar");
+assert.equal(countyForCity("Szeged"), "Csongrád-Csanád");
+assert.equal(countyForCity("Unknown Town"), "");
+assert.equal(detectCountry({timezone:"Europe/Budapest", language:"en-US"}), "HU", "timezone wins over interface language");
+assert.equal(detectCountry({timezone:"Europe/Vienna", language:"en-US"}), "AT");
+assert.equal(detectCountry({timezone:"America/New_York", language:"ar"}), "US");
+assert.equal(detectCountry({timezone:"", language:"hu-HU"}), "HU", "language fallback when timezone is unknown");
+assert.equal(detectCountry({timezone:"Mars/Olympus", language:"de-DE"}), "DE");
+assert.equal(detectCountry({timezone:"", language:""}), "HU", "safe default");
+assert.equal(detectCountry(undefined), "HU");
+assert.equal(detectCountry({timezone:"Europe/London", language:"ar"}), "GB");
+const nearBudapest = nearestHungarianPlace(47.5, 19.04);
+assert.equal(nearBudapest.city, "Budapest");
+assert.equal(nearBudapest.region, "Budapest");
+assert.ok(nearBudapest.km <= 5);
+const nearDebrecen = nearestHungarianPlace(47.53, 21.62);
+assert.equal(nearDebrecen.city, "Debrecen");
+assert.equal(nearDebrecen.region, "Hajdú-Bihar");
+assert.ok(distanceKm([47.4979,19.0402],[47.5316,21.6273]) > 190 && distanceKm([47.4979,19.0402],[47.5316,21.6273]) < 250);
+for (const key of ["county","countyPlaceholder","allCounties","useMyLocation","locationFound","locationDenied","locationUnavailable","locationFar","nearestFirst","oauthOr","continueGoogle","continueApple","oauthGoogleOff","oauthAppleOff","oauthFailed","oauthCancelled","oauthProfilePrompt"]) {
+  for (const code of ["en","hu","ar"]) assert.ok(translations[code][key] && translations[code][key].trim(), `${code}.${key} exists`);
+}
+assert.equal((html.match(/data-oauth="google"/g) || []).length, 1);
+assert.equal((html.match(/data-oauth="apple"/g) || []).length, 1);
+for (const id of ["heroCounty","heroCountyField","filterCounty","filterCountyText","filterCountyTextField","profileCounty","profileCountyText","requestCounty","requestCountyText","useMyLocation","oauthButtons","oauthStatus"]) {
+  assert.ok(html.includes(`id="${id}"`), `index.html has #${id}`);
+}
+assert.match(html, /<option value="nearest" data-i18n="nearestFirst">/, "sort has nearest first");
+assert.match(js, /signInWithOAuth\(\{provider, options:\{redirectTo:SITE_URL\}\}\)/, "OAuth uses the real Supabase redirect to the live site");
+assert.match(js, /\/auth\/v1\/settings/, "provider state is read from Supabase settings");
+assert.match(js, /oauthGoogleOff/, "honest Google not-enabled message");
+assert.match(js, /oauthAppleOff/, "honest Apple not-enabled message");
+assert.match(js, /navigator\.geolocation\.getCurrentPosition/, "location only requested on tap");
+assert.doesNotMatch(js, /watchPosition/, "no background location tracking");
+assert.match(js, /pawbid-country/, "manual country choice is remembered");
+assert.match(css, /\.oauth-button/);
+assert.match(css, /\.location-row/);
+for (const needle of ["region text","latitude numeric(9,6) check (latitude is null or latitude between -90 and 90)","longitude numeric(9,6) check (longitude is null or longitude between -180 and 180)","region text check (region is null or char_length(region) <= 120)"]) {
+  assert.ok(schema.includes(needle), `hosted schema includes ${needle}`);
+  assert.ok(portableSchema.includes(needle), `portable schema includes ${needle}`);
+}
+const hostedView = schema.slice(schema.indexOf("create or replace view public.public_profiles"), schema.indexOf("create or replace view public.public_profiles") + 700);
+assert.match(hostedView, /region/, "public_profiles exposes region");
+const hostedMigration = fs.readFileSync(new URL("../docs/migrations/0005_region_hosted.sql", import.meta.url), "utf8");
+assert.match(hostedMigration, /add column if not exists region text/);
+assert.match(hostedMigration, /add column if not exists latitude/);
+assert.match(hostedMigration, /add column if not exists longitude/);
+assert.match(hostedMigration, /drop view if exists public\.public_profiles/);
+for (const needle of ["cities_latitude_range","cities_longitude_range","profiles_region_len","requests_region_len"]) assert.ok(hostedMigration.includes(needle), `hosted migration includes ${needle}`);
+assert.equal((hostedMigration.match(/\('HU','[^']+','[^']+',-?[0-9.]+,-?[0-9.]+\)/g) || []).length, 96, "48 cities updated and inserted for Hungary");
+const portableMigration = fs.readFileSync(new URL("../db/migrations/0005_region.sql", import.meta.url), "utf8");
+assert.match(portableMigration, /add column if not exists region text/);
+assert.doesNotMatch(portableMigration, /auth\.users|row level security/);
+for (const needle of ["Google Cloud Console","Apple Developer","Services ID","https://iwozmbzwyeccmcjhwrxh.supabase.co/auth/v1/callback","https://wael-aljamal.github.io/pawbid-hungary/**","0005_region_hosted.sql","Never ask for or paste"]) {
+  assert.ok(setup.includes(needle), `setup docs include ${needle}`);
+}
+assert.match(js, /region:cleanText\(profile\.region\) \|\| null/, "profile sync sends region");
+assert.match(js, /region:cleanText\(request\.region\) \|\| null/, "request sync sends region");
+assert.match(js, /function requestRegion\(request\)/, "older Hungarian requests resolve their county from the city");
+
+// Account linking and sign-in methods
+const linkingKeys = ["signInMethods","methodEmail","methodGoogle","methodApple","linkedBadge","verifiedBadge","unverifiedBadge","linkGoogle","linkApple","linkNote","linkNeedsVerifiedEmail","linkNotEnabled","linkAlreadyLinked","linkFailed","linkSuccess","oauthExistingUnverified","oauthProviderUnverified","oauthEmailExists","oauthLinkBlocked"];
+for (const key of linkingKeys) {
+  for (const code of ["en","hu","ar"]) assert.ok(translations[code][key] && translations[code][key].trim(), `${code}.${key} exists`);
+  assert.ok(englishKeys.includes(key), `${key} is in the English key set`);
+}
+for (const id of ["dashboardSignIn","authAlert"]) assert.ok(html.includes(`id="${id}"`), `index.html has #${id}`);
+assert.ok((html.match(/data-dialog-error/g) || []).length >= 2, "profile and request dialogs have an inline error slot");
+assert.match(js, /linkIdentity\(\{provider, options:\{redirectTo:SITE_URL\}\}\)/, "linking uses Supabase linkIdentity with the live site redirect");
+assert.match(js, /function oauthLinkVerdict\(/, "client guard decides whether a provider return may stay signed in");
+assert.match(js, /oauthGuardBlocked/, "unverified link sessions are signed out before any write");
+assert.match(js, /pawbid-link-return/, "link return is tracked separately from sign-in");
+assert.match(js, /renderSignInMethods\(\)/, "dashboard renders sign-in methods");
+assert.match(css, /\.sign-in-method/);
+assert.match(css, /\.auth-alert/);
+assert.match(css, /\.form-error/);
+assert.match(html, /class="mobile-nav"/, "narrow screens keep a reachable menu");
+assert.match(css, /\.mobile-nav:not\(\[open\]\) nav\{display:none\}/, "closed mobile menu is not laid out off screen");
+const now = Date.now();
+const iso = ms => new Date(ms).toISOString();
+const emailId = (verified, created) => ({ provider: "email", identity_data: { email: "wael619g@gmail.com", email_verified: verified }, created_at: iso(created) });
+const extId = (provider, verified, created) => ({ provider, identity_data: { email: "wael619g@gmail.com", email_verified: verified }, created_at: iso(created) });
+const baseUser = (confirmed, created) => ({ id: "u1", email: "wael619g@gmail.com", email_confirmed_at: confirmed ? iso(created) : null, created_at: iso(created) });
+assert.equal(oauthLinkVerdict("google", baseUser(true, now - 9e6), [emailId(true, now - 9e6), extId("google", true, now)]), "linked", "verified password account plus verified Google same email links");
+assert.equal(oauthLinkVerdict("apple", baseUser(true, now - 9e6), [emailId(true, now - 9e6), extId("apple", true, now)]), "linked", "verified password account plus verified Apple same email links");
+assert.equal(oauthLinkVerdict("google", baseUser(false, now - 9e6), [emailId(false, now - 9e6), extId("google", true, now)]), "existing-unverified", "unverified existing email is never auto-linked");
+assert.equal(oauthLinkVerdict("google", baseUser(false, now - 9e6), [extId("google", true, now)]), "existing-unverified", "provider identity added long after an unconfirmed account without email identity is not auto-linked");
+assert.equal(oauthLinkVerdict("google", baseUser(true, now - 9e6), [emailId(true, now - 9e6), extId("google", false, now)]), "provider-unverified", "unverified provider email is never auto-linked");
+assert.equal(oauthLinkVerdict("google", baseUser(false, now), [extId("google", true, now)]), "linked", "fresh provider-only account is a normal new account");
+assert.equal(oauthLinkVerdict("google", baseUser(true, now), [emailId(true, now)]), "none", "no provider identity means nothing to guard");
+assert.equal(oauthErrorKey("provider_email_needs_verification"), "oauthProviderUnverified");
+assert.equal(oauthErrorKey("email_exists"), "oauthEmailExists");
+assert.equal(oauthErrorKey("identity_already_exists"), "linkAlreadyLinked");
+assert.equal(oauthErrorKey("manual_linking_disabled"), "linkNotEnabled");
+assert.equal(oauthErrorKey("", "Error creating identity"), "oauthLinkBlocked");
+assert.equal(oauthErrorKey("", "Existing email is not verified"), "oauthLinkBlocked");
+assert.equal(oauthErrorKey("", "Unverified email with google. A confirmation email has been sent"), "oauthProviderUnverified");
+assert.equal(oauthErrorKey("", "User denied access", "access_denied"), "oauthCancelled");
+assert.equal(oauthErrorKey("", "Something odd"), "oauthFailed");
+for (const needle of ["## 3d. Account linking and sign-in methods","Allow manual linking","Confirm email stays ON","privaterelay.appleid.com","0006_identity_link_guard_hosted.sql","provider_email_needs_verification","GOTRUE_EXPERIMENTAL_REJECT_UNVERIFIED_EMAIL_IN_USE_ENABLED"]) {
+  assert.ok(setup.includes(needle), `setup docs include ${needle}`);
+}
+const migration0006 = fs.readFileSync(new URL("../docs/migrations/0006_identity_link_guard_hosted.sql", import.meta.url), "utf8");
+for (const needle of ["security definer","set search_path = ''","before insert on auth.identities","PAWBID_PROVIDER_EMAIL_UNVERIFIED","PAWBID_EXISTING_EMAIL_UNVERIFIED","errcode = 'PT422'","drop trigger if exists"]) assert.ok(migration0006.includes(needle), `0006 includes ${needle}`);
+assert.doesNotMatch(migration0006, /—/);
+const database = fs.readFileSync(new URL("../docs/DATABASE.md", import.meta.url), "utf8");
+assert.ok(database.includes("Account linking and sign-in methods"));
+const api = fs.readFileSync(new URL("../docs/API.md", import.meta.url), "utf8");
+assert.ok(api.includes("canAutoLinkAccount"));
+const portableLogic = fs.readFileSync(new URL("../server/src/logic.mjs", import.meta.url), "utf8");
+assert.match(portableLogic, /export function canAutoLinkAccount/);
 console.log(`Validated ${englishKeys.length} translation keys, ${profileTypes.length} profile types, ${demoRequests.length} demo requests, minimum-profile gates, reviews, portable API mode and public config safety.`);

@@ -12,7 +12,7 @@ Hosted Supabase is optional. The portable own-server path in `SELF_HOSTING.md` i
 
 1. Open **SQL Editor**.
 2. Create a new query.
-3. Paste the complete contents of [`schema.sql`](schema.sql). This one file is the final state after 0001, 0002, 0003 and 0004.
+3. Paste the complete contents of [`schema.sql`](schema.sql). This one file is the final state after 0001, 0002, 0003, 0004 and 0005.
 4. Run it once. Do not run any file in `docs/migrations/` or `supabase_data_api_grants.sql` on a fresh or reset test database.
 5. Confirm these tables exist: `countries`, `cities`, `profiles`, `pets`, `requests`, `offers`, `bookings`, `reviews`, `reports`, plus view `public_profiles`.
 6. Confirm Row Level Security is enabled on every table.
@@ -70,6 +70,65 @@ In **Authentication** settings:
 4. Add the same address to redirect URLs.
 5. For local testing, also add `http://localhost:8080/` if needed.
 6. Customize confirmation and password-reset emails in English, Hungarian and Arabic before public launch.
+
+## 3b. Upgrade an existing database with region data (0005)
+
+If the hosted database already holds real data and you are not resetting it, run [`migrations/0005_region_hosted.sql`](migrations/0005_region_hosted.sql) once in the SQL Editor after 0004. It is safe to run again. It adds `region` to `profiles`, `requests` and `public_profiles`, adds `region`, `latitude` and `longitude` to `cities`, fills all 19 Hungarian counties and Budapest for the 48 seeded Hungarian cities, and keeps every existing request and profile working. Existing Hungarian requests without a county are matched by their city's county in the app.
+
+## 3c. Sign in with Google and Apple
+
+The sign-in dialog shows **Continue with Google** and **Continue with Apple** in hosted mode. The browser asks Supabase `GET /auth/v1/settings` which providers are enabled. While a provider is off, the button stays visible, the dialog says plainly that it is not enabled yet, and a click shows the same honest message. Nothing pretends to succeed. Email and password sign-in stays available either way.
+
+### Supabase URL configuration (both providers)
+
+1. Open **Authentication > URL Configuration**.
+2. Site URL: `https://wael-aljamal.github.io/pawbid-hungary/`
+3. Redirect URLs: add `https://wael-aljamal.github.io/pawbid-hungary/**`
+4. For local testing also add `http://localhost:8010/**` (or the local port you use).
+5. The app always sends `redirectTo` the live site root, so an allowed redirect brings the visitor back signed in to `https://wael-aljamal.github.io/pawbid-hungary/`.
+
+### Google (Google Cloud Console)
+
+1. Open https://console.cloud.google.com and create or pick a project for PawBid.
+2. **APIs and Services > OAuth consent screen**: choose External, set app name PawBid, support email, developer email. Add scopes `openid`, `email`, `profile`. Publish the app (Testing mode limits sign-in to listed test users).
+3. **APIs and Services > Credentials > Create credentials > OAuth client ID > Web application**.
+4. Authorized JavaScript origins: `https://wael-aljamal.github.io` and, for local testing, `http://localhost:8010`.
+5. Authorized redirect URIs: `https://iwozmbzwyeccmcjhwrxh.supabase.co/auth/v1/callback`
+6. Create it and keep the Client ID and Client Secret private.
+7. In Supabase: **Authentication > Providers > Google**, switch it on, paste the Client ID and Client Secret, save. Do not put the secret in GitHub, browser code or this chat.
+
+### Apple (Apple Developer, paid account)
+
+1. Open https://developer.apple.com/account and note the **Team ID** (10 characters, top right).
+2. **Certificates, Identifiers & Profiles > Identifiers**: create an App ID (for example `hu.pawbid.app`) and enable Sign in with Apple for it. A native app ID is only needed for a future iPhone app; for web sign-in the Services ID below is what matters.
+3. Still under Identifiers, click **+** and choose **Services IDs**. Use for example `hu.pawbid.web`, enable Sign in with Apple, then **Configure**.
+4. In Configure: Domains and Subdomains `iwozmbzwyeccmcjhwrxh.supabase.co`, Return URLs `https://iwozmbzwyeccmcjhwrxh.supabase.co/auth/v1/callback`. Save.
+5. **Keys > +**: create a key with Sign in with Apple enabled, download the `AuthKey_XXXXXXXXXX.p8` file once and note the Key ID. Keep the file private.
+6. In Supabase: **Authentication > Providers > Apple**, switch it on. Client IDs: the Services ID, for example `hu.pawbid.web`. Team ID: from step 1. Key ID: from step 5. Private Key: the contents of the `.p8` file. Save.
+7. Apple's web sign-in secret is generated from that key and expires every 6 months. Set a reminder to rotate it in Supabase (the provider page has a Generate secret tool) or sign-in fails after it expires.
+8. Apple only sends the user's name on the first sign-in and Supabase does not receive it from Apple's identity token. PawBid therefore asks for a display name in the profile dialog after the first Apple sign-in, prefilled from the email when no name is available.
+
+### What the visitor sees after a provider is enabled
+
+1. Click **Continue with Google** or **Continue with Apple** on sign in or create account.
+2. Supabase redirects to the provider, then back to `https://wael-aljamal.github.io/pawbid-hungary/` with a session.
+3. PawBid loads the existing profile for that account, or opens the profile dialog prefilled with the provider name (or email prefix for Apple) and the detected country so the visitor completes county, city and pet details.
+4. If the visitor cancels at the provider, the app says sign-in was cancelled and keeps email sign-in available.
+
+Never ask for or paste Client Secret, Apple private key or any provider secret in the group chat. They go only into the Supabase provider form.
+
+## 3d. Account linking and sign-in methods
+These settings keep one PawBid account per person, with no duplicate profile, pet, request or offer history.
+1. **Confirm email stays ON.** In **Authentication > Sign In / Providers > Email**, keep Confirm email enabled and never turn on auto-confirm for the live project. The app relies on the difference between a verified and an unverified email.
+2. **Allow manual linking.** In **Authentication > Sign In / Providers**, switch on Allow manual linking. This lets a signed-in visitor connect Google or Apple from the Sign-in methods card on the dashboard. While it is off, the link button shows a plain "not enabled yet" note and no account changes.
+3. **Verified email, same address.** When the visitor signs in with Google or Apple and the provider confirms that email, Supabase Auth links the provider identity to the existing email account with the same address. The visitor lands in the same account: same user id, same profiles, pets, requests, offers, bookings and reviews. PawBid writes nothing new and shows no profile dialog.
+4. **Unverified existing account.** Supabase Auth's automatic link also covers an existing account whose own email was never confirmed, and during that link it removes the password and the email identity. PawBid does not allow that: after the return, the app detects the unverified existing account, signs that session out at once without writing anything, and tells the visitor in their language to sign in with the password first or confirm the email and then link Google or Apple from Sign-in methods. Nothing is merged, no profile is created.
+5. **Unverified provider email.** If the provider does not confirm the email, Supabase returns `provider_email_needs_verification` or an error, and the app signs out, writes nothing and explains that the provider did not confirm that email address. The visitor should confirm it with Google or Apple, or use email and password.
+6. **Different email.** A Google or Apple sign-in with a different verified email is a separate account by default. A visitor who wants both in one account signs in with email and password first, opens Sign-in methods on the dashboard and links Google or Apple there; this is the only path that links a different-email provider, and it requires a signed-in session. Apple's Hide My Email addresses (`@privaterelay.appleid.com`) are verified but different, so they start as a separate account unless linked from a signed-in session.
+7. **Provider email later changes.** The provider identity is matched by its subject id, not by email, so a changed Gmail or Apple email does not create a second account.
+8. **Database guard (0006).** Run [`migrations/0006_identity_link_guard_hosted.sql`](migrations/0006_identity_link_guard_hosted.sql) once in the SQL Editor after 0005. It is safe to run again. The trigger on `auth.identities` refuses, at the database, an identity whose provider email is not verified and an automatic link onto an unconfirmed password account. GoTrue reports that refusal as a generic "Error creating identity" redirect, which the app shows as its plain "could not link this sign-in" message; the app's own check in step 4 stays the friendly first line.
+9. **Optional hardening.** If your Supabase project offers `GOTRUE_EXPERIMENTAL_REJECT_UNVERIFIED_EMAIL_IN_USE_ENABLED`, turning it on makes an unverified provider email that matches an existing account fail earlier with `email_exists` instead of creating an empty account. The app already handles both.
+10. **Self-hosted API.** The portable API (`server/`) has email and password only, no Google or Apple provider, and every portable user has `users.email_verified_at` empty (unverified). Auto-linking never applies there, and a different email is always a separate account. See `docs/API.md`.
 
 ## 4. Add public browser configuration
 

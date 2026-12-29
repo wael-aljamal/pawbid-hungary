@@ -67,7 +67,7 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
   });
 
   const ownerProfile = {
-    type: "owner", name: "Test Owner", country: "HU", city: "Budapest", languages: "en, hu",
+    type: "owner", name: "Test Owner", country: "HU", city: "Budapest", region: "Budapest", languages: "en, hu",
     services: "vaccination", about: "I have a friendly dog and need help with calm home care.",
     petName: "Mokka", petType: "dog", petAge: 3, petWeight: 12.5, petTemperament: "calm and friendly"
   };
@@ -84,6 +84,7 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     assert.equal(saved.status, 200);
     assert.equal(saved.body.profile.minimumComplete, true);
     assert.equal(saved.body.profile.verificationStatus, "unverified");
+    assert.equal(saved.body.profile.region, "Budapest", "county or region is saved with the profile");
     const vetSaved = await call("PUT", "/api/profiles/me", { ...vetProfile, verificationStatus: "verified", minimumComplete: true }, vet);
     assert.equal(vetSaved.body.profile.verificationStatus, "unverified");
     assert.equal(vetSaved.body.profile.minimumComplete, true);
@@ -126,11 +127,13 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
   await t.test("owner posts a request that starts open", async () => {
     const created = await call("POST", "/api/requests", {
       title: "Vaccination for Mokka", details: "Annual vaccination, home visit preferred.", petName: "Mokka",
-      petType: "dog", service: "vaccination", country: "HU", city: "Budapest", district: "XI",
+      petType: "dog", service: "vaccination", country: "HU", city: "Budapest", region: "Budapest", district: "XI",
       locationType: "home", budgetMin: 8000, budgetMax: 20000, status: "completed"
     }, owner);
     assert.equal(created.status, 201);
     assert.equal(created.body.request.status, "open");
+    assert.equal(created.body.request.region, "Budapest", "region (county) is stored with the request");
+    assert.equal(created.body.request.city, "Budapest");
     assert.equal(created.body.request.acceptedOfferId, null);
     assert.equal(created.body.request.date, "", "no preferred date stays empty");
     requestId = created.body.request.id;
