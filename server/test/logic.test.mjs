@@ -57,7 +57,7 @@ test("review validation", () => {
 
 test("portable migrations and seeds exist without vendor auth dependency", () => {
   const files = fs.readdirSync(path.join(root,"db/migrations")).sort();
-  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql","0003_state_machine.sql","0004_offer_terms.sql","0005_region.sql"]);
+  assert.deepEqual(files, ["0001_initial.sql","0002_reviews_bookings.sql","0003_state_machine.sql","0004_offer_terms.sql","0005_region.sql","0006_centers.sql"]);
   const sql = files.map(file => fs.readFileSync(path.join(root,"db/migrations",file),"utf8")).join("\n");
   assert.match(sql, /create table if not exists users/);
   assert.match(sql, /create table if not exists reviews/);

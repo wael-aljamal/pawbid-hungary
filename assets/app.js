@@ -365,6 +365,21 @@ const extraTranslations = {
   }
 };
 Object.keys(extraTranslations).forEach(code => Object.assign(translations[code], extraTranslations[code]));
+const centerTranslations = {
+  en:{
+    roleFilter:"Role",allRoles:"All roles",
+    centerLink:"Part of a center or clinic",centerNone:"Not linked to a center",centerSpecialists:"Specialists at this center",noCenterSpecialists:"No linked specialists yet. Add a specialist role and choose this center."
+  },
+  hu:{
+    roleFilter:"Szerep",allRoles:"Minden szerep",
+    centerLink:"Központ vagy klinika tagja",centerNone:"Nincs központhoz kapcsolva",centerSpecialists:"Szakemberek ebben a központban",noCenterSpecialists:"Még nincs kapcsolt szakember. Adj hozzá szakemberi szerepet, és válaszd ezt a központot."
+  },
+  ar:{
+    roleFilter:"الدور",allRoles:"كل الأدوار",
+    centerLink:"تتبع مركزا أو عيادة",centerNone:"غير مرتبط بمركز",centerSpecialists:"المختصون في هذا المركز",noCenterSpecialists:"لا مختصين مرتبطين بعد. أضف دور مختص واختر هذا المركز."
+  }
+};
+Object.keys(centerTranslations).forEach(code => Object.assign(translations[code], centerTranslations[code]));
 
 const demoReviews = [
   {id:"demo-review-1",demo:true,reviewerName:"Demo owner",providerName:"Dr. Anna K.",context:"Budapest vaccination",rating:5,title:{en:"Clear total, calm visit",hu:"Világos teljes ár, nyugodt látogatás",ar:"سعر كامل واضح وزيارة هادئة"},body:{en:"Demo review. The vaccine, travel and total were clear before I accepted, and my dog stayed relaxed at home.",hu:"Demóértékelés. Az oltóanyag, kiszállás és teljes ár elfogadás előtt világos volt, a kutyám nyugodt maradt otthon.",ar:"تقييم تجريبي. كان اللقاح والتنقل والسعر الكامل واضحا قبل القبول، وبقي كلبي مرتاحا في المنزل."},createdAt:"2026-12-28T08:00:00+01:00"},
@@ -461,6 +476,13 @@ function allProfiles() {
   return Object.values(state.profiles).filter(Boolean);
 }
 function profileByType(type) { return allProfiles().find(profile => profile.type === type) || null; }
+function centerProfile() { return profileByType("center"); }
+function centerLinkValue() { return remoteProfileIds.center || "center"; }
+function isLinkedToCenter(profile) {
+  const value = cleanText(profile?.centerId);
+  if (!value || !profile || profile.type === "owner" || profile.type === "center") return false;
+  return value === "center" || value === remoteProfileIds.center;
+}
 function ownerProfile() { return profileByType("owner"); }
 function providerProfile() { return allProfiles().find(profile => profile.type !== "owner") || null; }
 function profileForMode(mode) { return mode === "owner" ? ownerProfile() : providerProfile(); }
@@ -650,6 +672,17 @@ function populateControls() {
   setOptions(document.querySelector("#requestCountry"), countryOptions);
   setOptions(document.querySelector("#requestLocation"), locationOptions);
   setOptions(document.querySelector("#profilePetType"), petOptions);
+  const filterRole = document.querySelector("#filterRole");
+  if (filterRole) {
+    const current = filterRole.value || "all";
+    setOptions(filterRole, profileTypes.filter(([id]) => id !== "owner").map(([id,,names]) => [id, localized(names)]), t("allRoles"));
+    filterRole.value = [...filterRole.options].some(option => option.value === current) ? current : "all";
+  }
+  const centerSelect = document.querySelector("#profileCenter");
+  if (centerSelect) {
+    const center = centerProfile();
+    centerSelect.innerHTML = `<option value="">${escapeHtml(t("centerNone"))}</option>` + (center ? `<option value="${escapeHtml(centerLinkValue())}">${escapeHtml(center.name || profileLabel("center"))}</option>` : "");
+  }
   const authRoles = document.querySelector("#authRoles");
   if (authRoles) {
     const checked = new Set([...authRoles.querySelectorAll("input:checked")].map(input => input.value));
@@ -748,6 +781,7 @@ function filteredRequests() {
   const service = document.querySelector("#filterService").value;
   const pet = document.querySelector("#filterPet").value;
   const mineOnly = document.querySelector("#filterMine")?.checked;
+  const role = document.querySelector("#filterRole")?.value || "all";
   const sort = document.querySelector("#filterSort").value;
   let requests = allRequests().filter(request => {
     if (isBackendConfigured(window.PAWBID_CONFIG) && !request.remote) return false;
@@ -759,7 +793,8 @@ function filteredRequests() {
       (city === "all" || request.city === city) &&
       (service === "all" || request.service === service) &&
       (pet === "all" || request.petType === pet) &&
-      (!mineOnly || requestMatchesMyProfiles(request));
+      (!mineOnly || requestMatchesMyProfiles(request)) &&
+      (role === "all" || (roleServices[role] || []).includes(request.service));
   });
   requests.sort((a,b) => {
     // Nearest first ranks by distance; requests without coordinates, or at the same distance, fall back to newest.
@@ -867,8 +902,12 @@ function renderNotifications() {
   box.querySelectorAll("[data-view-request]").forEach(button => button.addEventListener("click", () => openDetail(button.dataset.viewRequest)));
   box.querySelector("#markNotificationsRead")?.addEventListener("click", async () => {
     try {
-      const result = await supabaseClient.rpc("mark_notifications_read");
-      if (result.error) throw result.error;
+      if (backendMode(window.PAWBID_CONFIG) === "api") {
+        await apiRequest("/api/notifications/read", {method:"POST", body:{}});
+      } else {
+        const result = await supabaseClient.rpc("mark_notifications_read");
+        if (result.error) throw result.error;
+      }
       remoteNotifications = (remoteNotifications || []).map(item => ({...item,readAt:item.readAt || new Date().toISOString()}));
       renderNotifications();
     } catch (error) { console.error(error); toastError(error); }
@@ -877,9 +916,13 @@ function renderNotifications() {
 function renderDashboard() {
   const profileBox = document.querySelector("#dashboardProfile");
   const profiles = allProfiles();
+  const center = centerProfile();
+  const specialists = profiles.filter(profile => isLinkedToCenter(profile));
   const profileCards = profiles.map(profile => {
     const completion = profileCompletion(profile, profile.type === "owner" ? "owner" : "provider");
-    return `<div class="dashboard-item"><strong>${escapeHtml(profile.name)}</strong><small>${escapeHtml(profileLabel(profile.type))} · ${escapeHtml([profile.city, profile.region].filter(Boolean).join(", "))}, ${escapeHtml(countryLabel(profile.country))}</small><small>${escapeHtml(profile.services || "")}</small><div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small><button class="button button-secondary button-small" type="button" data-edit-profile="${escapeHtml(profile.type)}">${t("editProfile")}</button></div>`;
+    const centerLine = isLinkedToCenter(profile) ? `<small>${escapeHtml(t("centerLink"))}: ${escapeHtml(center?.name || profileLabel("center"))}</small>` : "";
+    const centerTeam = profile.type === "center" ? `<small>${escapeHtml(t("centerSpecialists"))}: ${specialists.length ? escapeHtml(specialists.map(item => `${item.name} (${profileLabel(item.type)})`).join(", ")) : escapeHtml(t("noCenterSpecialists"))}</small>` : "";
+    return `<div class="dashboard-item"><strong>${escapeHtml(profile.name)}</strong><small>${escapeHtml(profileLabel(profile.type))} · ${escapeHtml([profile.city, profile.region].filter(Boolean).join(", "))}, ${escapeHtml(countryLabel(profile.country))}</small><small>${escapeHtml(profile.services || "")}</small>${centerLine}${centerTeam}<div class="mini-progress"><span style="width:${completion.percent}%"></span></div><small>${t("minimumProfile")}: ${completion.percent}%</small><button class="button button-secondary button-small" type="button" data-edit-profile="${escapeHtml(profile.type)}">${t("editProfile")}</button></div>`;
   }).join("");
   const addButtons = profileTypes.filter(([id]) => !profileByType(id)).map(([id]) =>
     `<button class="button button-secondary button-small" type="button" data-edit-profile="${id}">${escapeHtml(t("addRoleProfile").replace("{role}", profileLabel(id)))}</button>`
@@ -959,6 +1002,11 @@ function openProfile(type) {
   const draft = existing || (shared ? {name:shared.name,country:shared.country,city:shared.city,region:shared.region,languages:shared.languages,services:"",about:"",experience:"",petName:"",petType:"dog",petAge:"",petWeight:"",petTemperament:""} : null);
   if (draft) Object.entries(draft).forEach(([key,value]) => { if (form.elements[key]) form.elements[key].value = value ?? ""; });
   document.querySelector("#profileType").value = targetType;
+  const centerSelect = document.querySelector("#profileCenter");
+  if (centerSelect) {
+    const desiredCenter = existing?.centerId === "center" ? centerLinkValue() : (existing?.centerId || "");
+    centerSelect.value = [...centerSelect.options].some(option => option.value === desiredCenter) ? desiredCenter : "";
+  }
   const country = document.querySelector("#profileCountry").value || draft?.country || preferredCountry();
   document.querySelector("#profileCountry").value = country;
   const regionSelect = document.querySelector("#profileCounty");
@@ -981,7 +1029,8 @@ function profileFromForm() {
     languages:cleanText(data.languages), experience:data.experience === "" ? "" : Number(data.experience || 0),
     services:cleanText(data.services), about:cleanText(data.about), petName:cleanText(data.petName), petType:data.petType || "dog",
     petAge:data.petAge === "" ? "" : Number(data.petAge), petWeight:data.petWeight === "" ? "" : Number(data.petWeight),
-    petTemperament:cleanText(data.petTemperament)
+    petTemperament:cleanText(data.petTemperament),
+    centerId:["owner","center"].includes(data.type || "owner") ? "" : cleanText(data.center)
   };
 }
 function updateProfileProgress() {
@@ -997,6 +1046,9 @@ function updateProfileProgress() {
   const isOwnerType = (profile?.type || "owner") === "owner";
   document.querySelectorAll(".pet-field").forEach(field => { field.hidden = !isOwnerType; });
   document.querySelectorAll(".provider-field").forEach(field => { field.hidden = isOwnerType; });
+  // A specialist profile can link to the center or clinic profile of the same account.
+  const centerField = document.querySelector("#profileCenterField");
+  if (centerField) centerField.hidden = !(!isOwnerType && profile?.type !== "center" && centerProfile());
 }
 function requireMinimumProfile(mode) {
   if (isBackendConfigured(window.PAWBID_CONFIG) && !authSession) {
@@ -1672,6 +1724,7 @@ async function loadApiData() {
   if (authSession) {
     jobs.push(["bookings", () => apiRequest("/api/bookings"), data => { remoteBookings = data.bookings || []; }]);
     jobs.push(["pets", () => apiRequest("/api/pets"), data => { remotePets = (data.pets || []).map(pet => ({...pet,petType:pet.pet_type})); }]);
+    jobs.push(["notifications", () => apiRequest("/api/notifications"), data => { remoteNotifications = (data.notifications || []).map(row => ({id:row.id,requestId:row.request_id,profileType:row.profile_type,roleTypes:[row.profile_type],title:row.request_title,city:row.city_name,service:row.service,createdAt:row.created_at,readAt:row.read_at})); }]);
   }
   const results = await Promise.allSettled(jobs.map(async ([,run,apply]) => apply(await run())));
   const failures = results.filter(result => result.status === "rejected");
@@ -1685,7 +1738,19 @@ async function syncProfileToSupabase(profile = state.profile) {
   // minimum_complete and verification_status are computed by the database, never sent by the browser.
   // Insert and update are separate so an update never tries to rewrite user_id or profile_type,
   // which column-level grants correctly forbid.
-  const fields = {
+  // A specialist profile can link to the center or clinic profile of the same account. The
+  // local "center" placeholder is replaced by the center profile's real id once synced.
+  let centerIdValue = null;
+  if (profile.type !== "owner" && profile.type !== "center" && profile.centerId) {
+    if (profile.centerId === "center") {
+      if (!remoteProfileIds.center && centerProfile()) await syncProfileToSupabase(centerProfile());
+      setProfile(profile);
+      centerIdValue = remoteProfileIds.center || null;
+    } else {
+      centerIdValue = profile.centerId;
+    }
+  }
+  const baseFields = {
     display_name:profile.name, country_code:profile.country,
     city_name:profile.city, region:cleanText(profile.region) || null, languages:cleanText(profile.languages).split(",").map(item => item.trim()).filter(Boolean),
     experience_years:profile.experience === "" ? null : Number(profile.experience),
@@ -1695,6 +1760,8 @@ async function syncProfileToSupabase(profile = state.profile) {
     pet_weight_kg:profile.petWeight === "" ? null : Number(profile.petWeight),
     pet_temperament:profile.petTemperament || null
   };
+  const withCenter = profile.type !== "owner";
+  const fields = withCenter ? {...baseFields, center_profile_id:centerIdValue} : baseFields;
   // Migration 0007 revoked direct SELECT on profiles (pet columns included), so existence
   // checks and save confirmation go through the my_profiles() RPC, never a table select.
   const findExisting = async () => {
@@ -1706,13 +1773,20 @@ async function syncProfileToSupabase(profile = state.profile) {
   const matchesSaved = row => row && row.display_name === profile.name && row.city_name === profile.city &&
     (row.region || "") === cleanText(profile.region) &&
     (row.services || []).join(", ") === cleanText(profile.services) &&
-    (row.about || "") === cleanText(profile.about);
+    (row.about || "") === cleanText(profile.about) &&
+    (!withCenter || !("center_profile_id" in row) || (row.center_profile_id || null) === centerIdValue);
   const data = await retryNetwork(async () => {
     const existing = await findExisting();
     // No .select() returning: that would need direct SELECT on profiles, revoked by 0007.
-    const result = existing
-      ? await supabaseClient.from("profiles").update(fields).eq("id",existing.id).eq("user_id",authSession.user.id)
-      : await supabaseClient.from("profiles").insert({user_id:authSession.user.id,profile_type:profile.type,...fields});
+    const write = async payload => existing
+      ? supabaseClient.from("profiles").update(payload).eq("id",existing.id).eq("user_id",authSession.user.id)
+      : supabaseClient.from("profiles").insert({user_id:authSession.user.id,profile_type:profile.type,...payload});
+    let result = await write(fields);
+    // Older projects without the center link column reject it; save the rest of the profile instead.
+    if (result.error && withCenter && /center_profile_id/.test(result.error.message || "")) {
+      delete fields.center_profile_id;
+      result = await write(fields);
+    }
     if (result.error) {
       // A concurrent first save can win the unique key. Re-read via RPC and update that row once.
       if (!existing && result.error.code === "23505") {
@@ -1741,7 +1815,7 @@ async function syncProfileToSupabase(profile = state.profile) {
   return true;
 }
 function mapRemoteProfile(row) {
-  return {type:row.profile_type,name:row.display_name,country:row.country_code,city:row.city_name,region:row.region || "",languages:(row.languages || []).join(", "),experience:row.experience_years ?? "",services:(row.services || []).join(", "),about:row.about || "",petName:row.pet_name || "",petType:row.pet_type || "dog",petAge:row.pet_age_years ?? "",petWeight:row.pet_weight_kg ?? "",petTemperament:row.pet_temperament || ""};
+  return {type:row.profile_type,name:row.display_name,country:row.country_code,city:row.city_name,region:row.region || "",languages:(row.languages || []).join(", "),experience:row.experience_years ?? "",services:(row.services || []).join(", "),about:row.about || "",petName:row.pet_name || "",petType:row.pet_type || "dog",petAge:row.pet_age_years ?? "",petWeight:row.pet_weight_kg ?? "",petTemperament:row.pet_temperament || "",centerId:row.center_profile_id || ""};
 }
 async function loadRemoteProfile() {
   if (backendMode(window.PAWBID_CONFIG) === "api") return loadApiProfile();
@@ -2283,7 +2357,7 @@ document.querySelector("#heroSearch").addEventListener("submit", event => {
   renderRequests();
   document.querySelector("#marketplace").scrollIntoView({behavior:"smooth"});
 });
-["filterSearch","filterCity","filterService","filterPet","filterCounty","filterMine"].forEach(id => {
+["filterSearch","filterCity","filterService","filterPet","filterCounty","filterRole","filterMine"].forEach(id => {
   document.querySelector(`#${id}`).addEventListener("input", renderRequests);
   document.querySelector(`#${id}`).addEventListener("change", renderRequests);
 });

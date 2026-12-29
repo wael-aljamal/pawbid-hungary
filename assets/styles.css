@@ -369,3 +369,7 @@ dialog[open] .toast{inset-inline-end:16px;bottom:16px;z-index:120;max-width:calc
 .role-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
 .role-option{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line,#d8e2dc);border-radius:999px;padding:.35rem .7rem;cursor:pointer}
 .check-field input{width:auto}
+/* Multi-role dashboard: add-role buttons wrap inside the card instead of overflowing the screen */
+#dashboardProfile .dialog-actions{flex-wrap:wrap;justify-content:flex-start}
+#dashboardProfile .dialog-actions .button{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+.check-field input{min-height:32px}

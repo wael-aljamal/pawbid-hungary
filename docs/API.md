@@ -27,7 +27,7 @@ Passwords need at least 10 characters and are hashed with Node crypto scrypt. Lo
 - `GET /api/profiles`
 - `GET /api/profiles/me`
 - `GET /api/profiles/me?type=owner`
-- `PUT /api/profiles/me` (accepts optional `region`, the county or region; up to 120 characters)
+- `PUT /api/profiles/me` (accepts optional `region`, the county or region; up to 120 characters, and optional `centerId` for a specialist profile, which must be a center or clinic profile of the same account)
 - `GET /api/pets`
 - `POST /api/pets`
 - `DELETE /api/pets/:id`
@@ -35,6 +35,8 @@ Passwords need at least 10 characters and are hashed with Node crypto scrypt. Lo
 One user can hold one profile per profile type.
 `GET /api/profiles` is the public directory: it lists only profiles with `minimumComplete: true` and never includes owner pet details (pet name, type, age, weight, temperament) or more than 600 characters of `about`. `GET /api/profiles/me` returns the signed-in user's own full profiles, including pet details.
 
+- `GET /api/notifications` (the signed-in user's in-app notifications for open requests matching their specialist profiles)
+- `POST /api/notifications/read` (marks the signed-in user's notifications read)
 ## Requests and offers
 
 - `GET /api/requests`

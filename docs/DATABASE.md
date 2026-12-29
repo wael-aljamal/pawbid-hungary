@@ -4,8 +4,8 @@
 
 The primary portable database is standard PostgreSQL 16. Schema and reference data live in Git:
 
-- `db/schema.sql`: one canonical fresh-install schema, final state after 0001 to 0005, including reference seeds
-- `db/migrations/0001_initial.sql` to `0005_region.sql`: historical production-upgrade records
+- `db/schema.sql`: one canonical fresh-install schema, final state after 0001 to 0006, including reference seeds
+- `db/migrations/0001_initial.sql` to `0006_centers.sql`: historical production-upgrade records
 - `db/seeds.sql`: reference data, also included in `db/schema.sql`
 - `db/README.md`
 
@@ -65,6 +65,9 @@ User password hashes from the portable API cannot be imported into Supabase Auth
 ## Provider-only booking confirmation
 - Provider-only `confirm_booking` and owner `decline_offer` are part of the canonical `docs/schema.sql`. Test databases reset from scratch and run that one schema only, no separate migration.
 
+## Center accounts and in-app notifications
+- `db/migrations/0006_centers.sql` (portable): adds `profiles.center_profile_id`, the `pawbid_profiles_center_guard` trigger (a specialist profile links only to a center or clinic profile of the same account; center and owner profiles stay unlinked), and the `pawbid_notify_matching_providers` trigger that creates one in-app notification per open request for each specialist profile matching role service, country and city or county. The same rules are in `db/schema.sql`.
+- The portable API exposes `GET /api/notifications` and `POST /api/notifications/read` for the signed-in user's own notifications.
 ## Country, county or region, and city included in canonical schemas
 - `profiles.region` and `requests.region`: optional text, up to 120 characters. Hungary stores one of the 19 counties or `Budapest`; other countries store a free text county, state or region until a verified list exists for them.
 - `cities.region`, `cities.latitude` and `cities.longitude`: optional county or region and coordinates for the reference city list. All 48 seeded Hungarian cities have their county and approximate coordinates; `latitude` is checked to -90..90 and `longitude` to -180..180.

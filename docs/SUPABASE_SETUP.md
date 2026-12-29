@@ -165,6 +165,8 @@ Use two test accounts, one owner and one provider:
 - Back up the database and test restoring it.
 
 
+## 3g. Existing project upgrade 0009
+Run `docs/migrations/0009_center_links_hosted.sql` once in the SQL Editor on the existing project, after 0008. It adds `profiles.center_profile_id`, so a specialist profile (vet, trainer, groomer, breeder, sitter, walker) can link to the center or clinic profile of the same account. A trigger refuses a link to another account or to a non-center profile, and refuses a center profile pointing at anything. The public profile view and column grants include the new link. The script is idempotent and can be run again safely. Fresh projects run `docs/schema.sql` alone instead.
 ## 3f. Existing project upgrade 0008
 
 Run `docs/migrations/0008_multi_role_center_notifications_hosted.sql` once in the SQL Editor on the existing project, after 0007. It allows the center profile type, adds in-app notifications for specialist profiles matching a new request by role, service, country and city or county, and adds `submit_offer_as` so a center account offers from its chosen vet, walker or other role profile. Fresh projects run `docs/schema.sql` alone instead. Email notifications still need a mail service choice.

@@ -99,7 +99,7 @@ function profileFromRow(row) {
     city: row.city_name, region: row.region || "", languages: (row.languages || []).join(", "), experience: row.experience_years,
     services: (row.services || []).join(", "), about: row.about || "", petName: row.pet_name || "",
     petType: row.pet_type || "", petAge: row.pet_age_years, petWeight: row.pet_weight_kg,
-    petTemperament: row.pet_temperament || "", minimumComplete: row.minimum_complete,
+    petTemperament: row.pet_temperament || "", centerId: row.center_profile_id || "", minimumComplete: row.minimum_complete,
     verificationStatus: row.verification_status || "unverified"
   };
 }
@@ -221,13 +221,19 @@ const server = http.createServer(async (req, res) => {
         return send(res,400,{error,completion},origin);
       }
       await pool.query("insert into countries(code,name_en,active) values ($1::char(2), $1::text, false) on conflict (code) do nothing",[body.country]);
+      // A specialist profile may link only to a center or clinic profile on the same account (0006 trigger checks it too).
+      let centerId = null;
+      if (body.type !== "owner" && body.type !== "center" && /^[0-9a-f-]{36}$/i.test(cleanText(body.centerId))) {
+        const centerRows = await pool.query("select id from profiles where id=$1 and user_id=$2 and profile_type='center'",[cleanText(body.centerId),user.id]);
+        centerId = centerRows.rows[0]?.id || null;
+      }
       // minimum_complete and verification_status are never taken from input; migration 0003 recomputes the flag too.
       const saved = await pool.query(
-        `insert into profiles(user_id,profile_type,display_name,country_code,city_name,region,languages,experience_years,services,about,pet_name,pet_type,pet_age_years,pet_weight_kg,pet_temperament,updated_at)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,now())
-         on conflict (user_id,profile_type) do update set display_name=excluded.display_name,country_code=excluded.country_code,city_name=excluded.city_name,region=excluded.region,languages=excluded.languages,experience_years=excluded.experience_years,services=excluded.services,about=excluded.about,pet_name=excluded.pet_name,pet_type=excluded.pet_type,pet_age_years=excluded.pet_age_years,pet_weight_kg=excluded.pet_weight_kg,pet_temperament=excluded.pet_temperament,updated_at=now()
+        `insert into profiles(user_id,profile_type,center_profile_id,display_name,country_code,city_name,region,languages,experience_years,services,about,pet_name,pet_type,pet_age_years,pet_weight_kg,pet_temperament,updated_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,now())
+         on conflict (user_id,profile_type) do update set center_profile_id=excluded.center_profile_id,display_name=excluded.display_name,country_code=excluded.country_code,city_name=excluded.city_name,region=excluded.region,languages=excluded.languages,experience_years=excluded.experience_years,services=excluded.services,about=excluded.about,pet_name=excluded.pet_name,pet_type=excluded.pet_type,pet_age_years=excluded.pet_age_years,pet_weight_kg=excluded.pet_weight_kg,pet_temperament=excluded.pet_temperament,updated_at=now()
          returning *`,
-        [user.id,body.type,cleanText(body.name),cleanText(body.country),cleanText(body.city),cleanText(body.region).slice(0,120)||null,listValue(body.languages),
+        [user.id,body.type,centerId,cleanText(body.name),cleanText(body.country),cleanText(body.city),cleanText(body.region).slice(0,120)||null,listValue(body.languages),
          body.experience === "" || body.experience == null ? null : Number(body.experience),listValue(body.services),
          cleanText(body.about),cleanText(body.petName) || null,body.petType || null,
          body.petAge === "" || body.petAge == null ? null : Number(body.petAge),
@@ -536,7 +542,8 @@ const server = http.createServer(async (req, res) => {
       const saved = await pool.query(
         `insert into reviews(id,booking_id,request_id,reviewer_user_id,reviewer_profile_id,reviewer_name,provider_name,context,rating,title,body)
          values (coalesce($1::uuid, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-         on conflict (booking_id,reviewer_user_id) do update set rating=excluded.rating,title=excluded.title,body=excluded.body,context=excluded.context,updated_at=now()
+         on conflict (booking_id,reviewer_user_id) where booking_id is not null do update set rating=excluded.rating,title=excluded.title,body=excluded.body,context=excluded.context,updated_at=now()
+         where reviews.id=excluded.id
          returning *`,
         [reviewId,booking.id,booking.request_id,user.id,profileRows.rows[0]?.id || null,reviewerName,providerName,
          cleanText(body.context)||null,Number(body.rating),cleanText(body.title),cleanText(body.body)]
@@ -544,7 +551,23 @@ const server = http.createServer(async (req, res) => {
         if (error.code === "23505") throw new HttpError(409,"You already reviewed this booking");
         throw error;
       });
+      if (!saved.rows[0]) return send(res,409,{error:"You already reviewed this booking"},origin);
       return send(res,201,{review:reviewFromRow(saved.rows[0])},origin);
+    }
+    if (path === "/api/notifications" && req.method === "GET") {
+      const user = await currentUser(req);
+      if (!user) return send(res,401,{error:"Sign in required"},origin);
+      const rows = await pool.query(
+        `select n.id, n.request_id, n.profile_type, r.title as request_title, r.city_name, r.service, n.created_at, n.read_at
+         from notifications n join requests r on r.id = n.request_id
+         where n.user_id=$1 and r.status='open' order by n.created_at desc limit 50`,[user.id]);
+      return send(res,200,{notifications:rows.rows},origin);
+    }
+    if (path === "/api/notifications/read" && req.method === "POST") {
+      const user = await currentUser(req);
+      if (!user) return send(res,401,{error:"Sign in required"},origin);
+      await pool.query("update notifications set read_at=now() where user_id=$1 and read_at is null",[user.id]);
+      return send(res,200,{ok:true},origin);
     }
     if (path === "/api/reports" && req.method === "POST") {
       const user = await currentUser(req);

@@ -38,6 +38,7 @@ create table if not exists public.profiles (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   profile_type text not null check (profile_type in ('owner','vet','trainer','groomer','breeder','sitter','walker','center')),
+  center_profile_id uuid references public.profiles(id) on delete set null,
   display_name text not null check (char_length(trim(display_name)) >= 2),
   country_code char(2) not null references public.countries(code),
   city_id uuid references public.cities(id),
@@ -410,6 +411,28 @@ $$;
 drop trigger if exists profiles_guard on public.profiles;
 create trigger profiles_guard before insert or update on public.profiles
   for each row execute function public.pawbid_profiles_guard();
+-- 1b. A specialist profile (veterinarian, walker, groomer and so on) may link to the center or
+--     clinic profile of the same account. Every role stays a separate row with its own services.
+create or replace function public.pawbid_profiles_center_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.profile_type in ('center','owner') then
+    new.center_profile_id := null;
+  elsif new.center_profile_id is not null then
+    if not exists (
+      select 1 from public.profiles c
+      where c.id = new.center_profile_id and c.user_id = new.user_id and c.profile_type = 'center'
+    ) then
+      raise exception 'A specialist profile can only link to a center or clinic profile on the same account' using errcode = '23514';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.pawbid_profiles_center_guard() from public, anon, authenticated;
+drop trigger if exists profiles_center_guard on public.profiles;
+create trigger profiles_center_guard before insert or update on public.profiles
+  for each row execute function public.pawbid_profiles_center_guard();
 
 -- 2. Requests: clients may only insert open requests for themselves (with a complete owner profile).
 --    Status, accepted_offer_id and owner columns are fixed at insert; later changes go through RPCs.
@@ -844,7 +867,6 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.my_profile() from public, anon;
 grant execute on function public.my_profile() to authenticated;
-grant execute on function public.my_profiles() to authenticated;
 create or replace function public.my_profiles()
 returns setof public.profiles
 language sql stable security definer set search_path = public as $$
@@ -859,7 +881,7 @@ create or replace view public.public_profiles
 with (security_barrier = true) as
   select id, profile_type, display_name, country_code, city_name, region, languages, experience_years,
          services, left(coalesce(about, ''), 600) as about, minimum_complete, verification_status,
-         created_at, updated_at
+         center_profile_id, created_at, updated_at
   from public.profiles
   where minimum_complete = true;
 revoke all on public.public_profiles from anon, authenticated;
@@ -870,13 +892,13 @@ revoke select on public.profiles from anon, authenticated;
 grant select on public.countries, public.cities, public.requests, public.offers, public.reviews to anon, authenticated;
 -- Profiles: signed-in users may read only the safe public columns (plus their own row via RLS).
 grant select (id, user_id, profile_type, display_name, country_code, city_id, city_name, region, languages,
-  experience_years, services, about, minimum_complete, verification_status, created_at, updated_at)
+  experience_years, services, about, minimum_complete, verification_status, center_profile_id, created_at, updated_at)
   on public.profiles to authenticated;
 grant insert (user_id, profile_type, display_name, country_code, city_id, city_name, region, languages,
-  experience_years, services, about, pet_name, pet_type, pet_age_years, pet_weight_kg, pet_temperament)
+  experience_years, services, about, pet_name, pet_type, pet_age_years, pet_weight_kg, pet_temperament, center_profile_id)
   on public.profiles to authenticated;
 grant update (display_name, country_code, city_id, city_name, region, languages, experience_years, services,
-  about, pet_name, pet_type, pet_age_years, pet_weight_kg, pet_temperament)
+  about, pet_name, pet_type, pet_age_years, pet_weight_kg, pet_temperament, center_profile_id)
   on public.profiles to authenticated;
 grant delete on public.profiles to authenticated;
 grant insert (id, owner_profile_id, owner_user_id, owner_name, pet_id, pet_name, pet_type, service, title, details,

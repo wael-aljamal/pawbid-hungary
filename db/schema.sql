@@ -54,6 +54,7 @@ create table if not exists profiles (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references users(id) on delete cascade,
   profile_type text not null check (profile_type in ('owner','vet','trainer','groomer','breeder','sitter','walker','center')),
+  center_profile_id uuid references profiles(id) on delete set null,
   display_name text not null check (char_length(trim(display_name)) >= 2),
   country_code char(2) not null references countries(code),
   city_id uuid references cities(id),
@@ -247,6 +248,24 @@ end;
 $$;
 drop trigger if exists profiles_guard on profiles;
 create trigger profiles_guard before insert or update on profiles for each row execute function pawbid_profiles_guard();
+-- 1b. A specialist profile may link only to a center or clinic profile of the same account.
+create or replace function pawbid_profiles_center_guard() returns trigger language plpgsql as $$
+begin
+  if new.profile_type in ('center','owner') then
+    new.center_profile_id := null;
+  elsif new.center_profile_id is not null then
+    if not exists (
+      select 1 from profiles c
+      where c.id = new.center_profile_id and c.user_id = new.user_id and c.profile_type = 'center'
+    ) then
+      raise exception 'A specialist profile can only link to a center or clinic profile on the same account' using errcode = '23514';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists profiles_center_guard on profiles;
+create trigger profiles_center_guard before insert or update on profiles for each row execute function pawbid_profiles_center_guard();
 
 -- 2. Requests: new requests always start open with no accepted offer.
 create or replace function pawbid_requests_guard() returns trigger language plpgsql as $$
@@ -404,3 +423,37 @@ create table if not exists notifications (
   unique (profile_id, request_id)
 );
 create index if not exists notifications_user_idx on notifications(user_id, created_at desc);
+-- Which request services each provider role can serve. Keep in step with roleServices in assets/app.js.
+create or replace function pawbid_role_serves(p_profile_type text, p_service text)
+returns boolean language sql immutable as $$
+  select case p_profile_type
+    when 'vet' then p_service in ('vaccination','examination','dental','other')
+    when 'trainer' then p_service in ('training','other')
+    when 'groomer' then p_service in ('grooming','other')
+    when 'breeder' then p_service in ('breeding','other')
+    when 'sitter' then p_service in ('sitting','boarding','other')
+    when 'walker' then p_service in ('walking','other')
+    when 'center' then p_service in ('vaccination','examination','dental','grooming','training','sitting','walking','boarding','breeding','transport','other')
+    else false
+  end;
+$$;
+-- When a request is posted, every complete provider profile whose role serves the service in the
+-- same country and city or county gets one in-app notification.
+create or replace function pawbid_notify_matching_providers() returns trigger language plpgsql as $$
+begin
+  insert into notifications(user_id, profile_id, profile_type, request_id)
+  select p.user_id, p.id, p.profile_type, new.id
+  from profiles p
+  where p.profile_type <> 'owner'
+    and p.minimum_complete = true
+    and p.user_id <> new.owner_user_id
+    and pawbid_role_serves(p.profile_type, new.service)
+    and p.country_code = new.country_code
+    and (lower(p.city_name) = lower(new.city_name)
+         or (p.region is not null and new.region is not null and lower(p.region) = lower(new.region)))
+  on conflict (profile_id, request_id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists pawbid_notify_matching_providers on requests;
+create trigger pawbid_notify_matching_providers after insert on requests for each row execute function pawbid_notify_matching_providers();

@@ -260,7 +260,11 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     const acceptWithdrawn = await call("POST", `/api/requests/${secondRequest}/accept`, { offerId }, owner);
     assert.equal(acceptWithdrawn.status, 409);
     const resubmit = await call("POST", "/api/offers", { requestId: secondRequest, base: 8000, extras: 0, medicine: 0, travel: 0, note: "Try to reopen a withdrawn offer.", cancellation: "Free cancellation up to 24 hours before." }, vet);
-    assert.equal(resubmit.status, 409);
+    // 0007: a withdrawn or declined offer can be resubmitted while the request is still open.
+    assert.equal(resubmit.status, 201);
+    assert.equal(resubmit.body.offer.id, offerId, "resubmitting reopens the same offer row");
+    assert.equal(resubmit.body.offer.status, "submitted");
+    assert.equal(resubmit.body.offer.base, 8000);
     const cancelled = await call("POST", `/api/requests/${secondRequest}/cancel`, {}, owner);
     assert.equal(cancelled.status, 200);
     const offerOnCancelled = await call("POST", "/api/offers", { requestId: secondRequest, base: 9000, extras: 0, medicine: 0, travel: 0, note: "Offer on a cancelled request.", cancellation: "Free cancellation up to 24 hours before." }, groomer);
@@ -269,6 +273,63 @@ test("portable API state machine (integration)", { skip: run ? false : "DATABASE
     assert.equal(cancelAgain.status, 409);
   });
 
+  await t.test("center account holds specialist profiles and gets in-app notifications", async () => {
+    const centerToken = await reg("center");
+    const centerProfile = {
+      type: "center", name: "Happy Paws Clinic", country: "HU", city: "Budapest", region: "Budapest", languages: "en, hu",
+      services: "grooming, walking", experience: 8, about: "A neighborhood pet center with groomers and dog walkers on staff."
+    };
+    const savedCenter = await call("PUT", "/api/profiles/me", centerProfile, centerToken);
+    assert.equal(savedCenter.status, 200);
+    assert.equal(savedCenter.body.profile.minimumComplete, true);
+    const centerId = savedCenter.body.profile.id;
+    // A specialist profile on the same account links to the center; another account cannot link to it.
+    const walkerProfile = { ...centerProfile, type: "walker", name: "Walk with Happy Paws", services: "walking", experience: 3 };
+    const linked = await call("PUT", "/api/profiles/me", { ...walkerProfile, centerId }, centerToken);
+    assert.equal(linked.status, 200);
+    assert.equal(linked.body.profile.centerId, centerId, "walker profile is linked to the center profile");
+    const foreign = await call("PUT", "/api/profiles/me", { ...walkerProfile, centerId }, outsider);
+    assert.equal(foreign.status, 200);
+    assert.equal(foreign.body.profile.centerId, "", "a specialist cannot link to a center on another account");
+    const mine = await call("GET", "/api/profiles/me", undefined, centerToken);
+    assert.deepEqual(mine.body.profiles.map(p => p.type).sort(), ["center", "walker"], "one account holds both role profiles");
+    const noLink = await call("PUT", "/api/profiles/me", { ...centerProfile, centerId }, centerToken);
+    assert.equal(noLink.body.profile.centerId, "", "a center profile never links to a center");
+    // Notifications: an open walking request in Budapest reaches the center and the linked walker
+    // profile, and the same account does not get notified about its own request.
+    const before = await call("GET", "/api/notifications", undefined, centerToken);
+    assert.equal(before.status, 200);
+    const countBefore = before.body.notifications.length;
+    const posted = await call("POST", "/api/requests", {
+      title: "Afternoon walk for Mokka", details: "A calm 45 minute walk around the block.", petName: "Mokka", petType: "dog",
+      service: "walking", country: "HU", city: "Budapest", region: "Budapest", locationType: "home",
+      budgetMin: 3000, budgetMax: 8000
+    }, owner);
+    assert.equal(posted.status, 201);
+    const after = await call("GET", "/api/notifications", undefined, centerToken);
+    const fresh = after.body.notifications.filter(n => n.request_id === posted.body.request.id);
+    assert.equal(fresh.length, 2, "one notification per matching profile (center and walker)");
+    assert.deepEqual(fresh.map(n => n.profile_type).sort(), ["center", "walker"]);
+    assert.equal(fresh[0].request_title, "Afternoon walk for Mokka");
+    assert.equal(fresh[0].read_at, null);
+    const vetNotes = await call("GET", "/api/notifications", undefined, vet);
+    assert.equal(vetNotes.body.notifications.filter(n => n.request_id === posted.body.request.id).length, 0, "a vet is not notified about a walking request");
+    const anonymous = await call("GET", "/api/notifications");
+    assert.equal(anonymous.status, 401);
+    const read = await call("POST", "/api/notifications/read", {}, centerToken);
+    assert.equal(read.status, 200);
+    const marked = await call("GET", "/api/notifications", undefined, centerToken);
+    assert.ok(marked.body.notifications.every(n => n.read_at), "mark read clears every unread notification");
+    assert.ok(marked.body.notifications.length >= countBefore + 2);
+    // Offering as the walker profile: the chosen profile type is used for the offer.
+    const offer = await call("POST", "/api/offers", {
+      requestId: posted.body.request.id, profileType: "walker", base: 4000, extras: 0, medicine: 0, travel: 0,
+      note: "Calm walk with water and a short report.", cancellation: "Free cancellation up to 12 hours before."
+    }, centerToken);
+    assert.equal(offer.status, 201, JSON.stringify(offer.body));
+    assert.equal(offer.body.offer.profileType, "walker");
+    assert.equal(offer.body.offer.provider, "Walk with Happy Paws");
+  });
   await t.test("login rate limit returns 429 after repeated attempts", async () => {
     let last = 0;
     for (let i = 0; i < 25; i += 1) {
